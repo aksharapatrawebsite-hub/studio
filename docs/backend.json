@@ -1,0 +1,29 @@
+
+{
+  "entities": {
+    "MemberLead": {
+      "title": "Member Lead",
+      "description": "Information collected from prospective members and donors via AI query extraction.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the prospect." },
+        "phone": { "type": "string", "description": "Contact number." },
+        "state": { "type": "string", "description": "State of residence." },
+        "country": { "type": "string", "description": "Country of residence." },
+        "rawQuery": { "type": "string", "description": "The original query provided by the user." },
+        "personalizedNote": { "type": "string", "description": "The AI-generated personalized response from Revathi Kamath." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of when the lead was captured." }
+      },
+      "required": ["name", "phone", "createdAt"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/memberLeads/{leadId}": {
+      "schema": "MemberLead",
+      "description": "Collection of prospective members extracted from natural language queries."
+    }
+  }
+}

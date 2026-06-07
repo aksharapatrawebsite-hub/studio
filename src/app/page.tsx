@@ -10,6 +10,7 @@ import { LegacyTimeline } from '@/components/sections/LegacyTimeline';
 import { TransparencyHub } from '@/components/sections/TransparencyHub';
 import { Team } from '@/components/sections/Team';
 import { Journal } from '@/components/sections/Journal';
+import { JoinMovement } from '@/components/sections/JoinMovement';
 import { Footer } from '@/components/sections/Footer';
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
       <Sponsorship />
       <Journal />
       <TransparencyHub />
+      <JoinMovement />
       <Team />
       <Footer />
     </main>

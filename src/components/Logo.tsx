@@ -2,32 +2,33 @@ import React from 'react';
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex items-center gap-3 ${className}`}>
-      <div className="relative h-12 w-12 flex items-center justify-center bg-white rounded-lg shadow-sm border border-primary/10">
-        <svg viewBox="0 0 100 100" className="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
-          {/* Elegant Brass Vessel */}
+    <div className={`flex items-center gap-4 ${className}`}>
+      <div className="relative h-14 w-14 flex items-center justify-center bg-white rounded-sm shadow-sm border border-primary/10">
+        <svg viewBox="0 0 100 100" className="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          {/* Formal Institutional Brass Vessel (Kalasha) */}
           <path 
-            d="M50 85C68 85 82 73 82 55C82 45 72 35 50 35C28 35 18 45 18 55C18 73 32 85 50 85Z" 
+            d="M50 88C70 88 84 76 84 58C84 48 74 38 50 38C26 38 16 48 16 58C16 76 30 88 50 88Z" 
             fill="#B45309"
             className="drop-shadow-sm"
           />
           <path 
-            d="M35 35C35 25 42 20 50 20C58 20 65 25 65 35" 
+            d="M32 38C32 28 40 22 50 22C60 22 68 28 68 38" 
             stroke="#B45309" 
-            strokeWidth="5" 
+            strokeWidth="6" 
             strokeLinecap="round" 
           />
-          {/* Mango Leaves */}
-          <path d="M50 30C50 30 45 10 30 15" stroke="#059669" strokeWidth="4" strokeLinecap="round" />
-          <path d="M50 25V5" stroke="#059669" strokeWidth="4" strokeLinecap="round" />
-          <path d="M50 30C50 30 55 10 70 15" stroke="#059669" strokeWidth="4" strokeLinecap="round" />
-          {/* Center Glow */}
-          <circle cx="50" cy="62" r="10" fill="white" fillOpacity="0.2" />
+          {/* Symbolic Mango Leaves of Knowledge */}
+          <path d="M50 34C50 34 45 8 28 14" stroke="#059669" strokeWidth="5" strokeLinecap="round" />
+          <path d="M50 28V4" stroke="#059669" strokeWidth="5" strokeLinecap="round" />
+          <path d="M50 34C50 34 55 8 72 14" stroke="#059669" strokeWidth="5" strokeLinecap="round" />
+          {/* Center Vessel Detail */}
+          <circle cx="50" cy="65" r="14" fill="white" fillOpacity="0.15" />
+          <rect x="42" y="64" width="16" height="2" fill="white" fillOpacity="0.3" />
         </svg>
       </div>
       <div className="flex flex-col">
-        <span className="font-headline font-bold text-xl leading-none text-primary tracking-tight">Akshara Patra</span>
-        <span className="text-[9px] uppercase tracking-[0.2em] text-accent font-bold mt-0.5">Billion Hopes Initiative</span>
+        <span className="font-headline font-bold text-2xl leading-none text-primary tracking-tight">Akshara Patra</span>
+        <span className="text-[10px] uppercase tracking-[0.3em] text-accent font-black mt-1">Billion Hopes Initiative</span>
       </div>
     </div>
   );

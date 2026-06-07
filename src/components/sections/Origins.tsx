@@ -4,7 +4,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ShieldCheck, CheckCircle2, LayoutGrid, Users, School } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, School } from 'lucide-react';
 
 export function Origins() {
   const whyImg = PlaceHolderImages.find(img => img.id === 'why-akshara-patra');
@@ -18,10 +18,9 @@ export function Origins() {
           {/* Text Content */}
           <div className="lg:col-span-7 space-y-12 animate-in fade-in slide-in-from-left duration-700">
             <div className="space-y-6">
-              <h2 className="text-xl md:text-2xl font-bold text-accent uppercase tracking-[0.4em]">Why Akshara Patra?</h2>
-              <h3 className="font-headline text-4xl md:text-6xl font-bold leading-tight italic">
-                "Empowering Through <span className="text-accent underline decoration-white/20 underline-offset-[12px]">Quality Education"</span>
-              </h3>
+              <h2 className="text-3xl md:text-5xl font-bold text-accent italic font-headline leading-tight">
+                Why Akshara Patra?
+              </h2>
             </div>
 
             <div className="space-y-8 text-lg font-light leading-relaxed opacity-95">
@@ -29,24 +28,28 @@ export function Origins() {
                 Over the years, during our visits to rural schools, we have witnessed the difficult realities faced by thousands of children—lack of quality education, inadequate infrastructure, shortage of teachers, absence of libraries and laboratories, poor sanitation facilities, and limited opportunities to realize their true potential.
               </p>
               
+              <p>
+                Inspired by the remarkable work of Akshaya Patra in feeding millions of children, our vision is to create an educational movement that empowers lakhs of children through access to quality education, learning resources, and a nurturing environment.
+              </p>
+
               <div className="p-8 bg-white/5 border-l-4 border-accent rounded-r-2xl">
                 <p>
-                  Inspired by the remarkable work of Akshaya Patra in feeding millions of children, our vision is to create an educational movement that empowers lakhs of children through access to quality education, learning resources, and a nurturing environment.
+                  Under the leadership of <strong>Revathi Kamath Madam</strong>, mother of Nithin Kamath and Nikhil Kamath of Zerodha, and in association & support of <strong>Billion Hopes Trust</strong>, which has been serving society for the past 14 years, we aim to build a transparent and scalable platform for educational transformation.
                 </p>
               </div>
 
-              <p>
-                Under the leadership of <strong>Revathi Kamath Madam</strong>, mother of Nithin Kamath and Nikhil Kamath of Zerodha, and in association & support of <strong>Billion Hopes Trust</strong>, which has been serving society for the past 14 years, we aim to build a transparent and scalable platform for educational transformation.
-              </p>
+              <div className="pt-6 space-y-6">
+                <p className="text-xl font-headline italic text-accent">Our commitment is simple:</p>
+                <p className="font-bold border-l-2 border-white/20 pl-6">
+                  Every contribution received will be accounted for transparently and utilized solely for the intended cause.
+                </p>
+              </div>
             </div>
 
             <div className="pt-10 space-y-8 border-t border-white/10">
               <h4 className="flex items-center gap-4 text-accent font-black text-sm uppercase tracking-widest">
-                <ShieldCheck size={24} /> Our Radical Commitment
+                <ShieldCheck size={24} /> The website will publicly showcase:
               </h4>
-              <p className="text-base font-light opacity-80">
-                Every contribution received will be accounted for transparently and utilized solely for the intended cause. The website will publicly showcase:
-              </p>
               <div className="grid sm:grid-cols-2 gap-6">
                 {[
                   "Funds received",
@@ -61,12 +64,16 @@ export function Origins() {
                   </div>
                 ))}
               </div>
+              <p className="text-base font-light italic opacity-80 pt-4">
+                Together, we can bring hope, opportunity, and a brighter future to thousands of children.
+              </p>
             </div>
 
             <div className="pt-10 space-y-6 border-t border-white/10">
               <h4 className="flex items-center gap-4 text-accent font-black text-sm uppercase tracking-widest">
                 <School size={24} /> Initial Pilot Schools
               </h4>
+              <p className="text-sm opacity-60">We are beginning with three rural school betterment projects:</p>
               <ul className="grid sm:grid-cols-1 gap-4 text-base font-light">
                 <li className="flex items-center gap-4 py-3 px-6 bg-white/5 rounded-xl border border-white/10 hover:bg-accent hover:border-accent transition-all group">
                    <span className="w-8 h-8 flex items-center justify-center rounded-full bg-accent/20 text-accent font-bold group-hover:bg-white group-hover:text-accent">1</span>

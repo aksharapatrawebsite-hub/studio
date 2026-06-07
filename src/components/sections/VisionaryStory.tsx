@@ -42,7 +42,7 @@ export function VisionaryStory() {
 
           <div className="relative group">
             <div className="absolute -inset-4 border border-slate-100 translate-x-6 translate-y-6 -z-10 rounded-xl transition-transform duration-500 group-hover:translate-x-4 group-hover:translate-y-4"></div>
-            <div className="relative rounded-xl overflow-hidden shadow-xl aspect-[4/3] bg-slate-100 border-[8px] md:border-[12px] border-white">
+            <div className="relative rounded-xl overflow-hidden shadow-xl aspect-[1600/983] bg-slate-100 border-[8px] md:border-[12px] border-white">
               {revathiImg && revathiImg.imageUrl && (
                 <Image 
                   src={revathiImg.imageUrl} 

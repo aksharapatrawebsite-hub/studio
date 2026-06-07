@@ -1,4 +1,3 @@
-
 import React from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -10,45 +9,45 @@ export function Team() {
     {
       name: 'Smt. Revathi Kamath',
       role: 'Founder & Visionary',
-      bio: 'Visionary leader dedicated to nation-building through grassroots education.',
+      bio: 'Lifelong commitment to social upliftment and ecology, guiding the mission of Akshara-Patra.',
       image: PlaceHolderImages.find(img => img.id === 'revathi-kamath')!
-    },
-    {
-      name: 'Navya Raju',
-      role: 'Architect & Sustainability Specialist',
-      bio: 'Harvard Graduate School of Design (2025). Specializes in ecological restoration.',
-      image: PlaceHolderImages.find(img => img.id === 'navya-raju')!
     },
     {
       name: 'Dr. Dayaprasad G Kulkarni',
       role: 'Founder & Director, BHPF',
-      bio: 'Public health expert with two decades of global experience in social impact.',
+      bio: 'Public health expert leading grassroots work in North East India and underserved regions.',
       image: PlaceHolderImages.find(img => img.id === 'dr-dayaprasad')!
     },
     {
       name: 'Anita Dasappa',
       role: 'Project Coordinator',
-      bio: 'Environmental Engineer with the City of Chicago and dedicated community lead.',
+      bio: 'Environmental Engineer with the City of Chicago, building a deeply accountable movement.',
       image: PlaceHolderImages.find(img => img.id === 'anita-dasappa')!
+    },
+    {
+      name: 'Navya Raju',
+      role: 'Architect & Sustainability',
+      bio: 'Harvard GSD Specialist working on measurable impact and ecological school restoration.',
+      image: PlaceHolderImages.find(img => img.id === 'navya-raju')!
     }
   ];
 
   return (
-    <section id="team" className="py-24 bg-white">
+    <section id="team" className="py-24 bg-slate-50">
       <div className="container mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
           <h2 className="text-sm font-bold text-accent uppercase tracking-[0.2em]">Our Core Team</h2>
-          <h3 className="font-headline text-4xl font-bold italic">The Hands Behind the Movement</h3>
+          <h3 className="font-headline text-4xl font-bold italic text-primary">The Hands Behind the Movement</h3>
           <p className="text-muted-foreground font-light">
-            A diverse collective of visionary leaders, architects, and health experts.
+            A diverse collective of visionary leaders, working closely to build an ethical philanthropic movement.
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {team.map((member, i) => (
-            <Card key={i} className="border-none shadow-lg group hover:-translate-y-2 transition-transform duration-300">
+            <Card key={i} className="border-none shadow-lg group hover:-translate-y-2 transition-transform duration-300 bg-white rounded-2xl overflow-hidden">
               <CardContent className="p-0">
-                <div className="relative aspect-square overflow-hidden rounded-t-xl">
+                <div className="relative aspect-square overflow-hidden">
                   <Image 
                     src={member.image.imageUrl} 
                     alt={member.name} 

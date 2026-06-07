@@ -4,7 +4,7 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Bar, BarChart, XAxis, YAxis, ResponsiveContainer, Cell } from 'recharts';
-import { ShieldCheck, FileText, TrendingUp, Users } from 'lucide-react';
+import { ShieldCheck, FileText, TrendingUp, Users, ClipboardCheck } from 'lucide-react';
 
 export function TransparencyHub() {
   const chartData = [
@@ -15,9 +15,9 @@ export function TransparencyHub() {
   ];
 
   const features = [
-    { icon: <FileText className="w-4 h-4" />, title: "Full Reports", desc: "Publicly visible utilization reports." },
+    { icon: <ClipboardCheck className="w-4 h-4" />, title: "Robust M&E", desc: "Structured follow-ups and monitoring." },
     { icon: <TrendingUp className="w-4 h-4" />, title: "Live Progress", desc: "Real-time updates on school restoration." },
-    { icon: <Users className="w-4 h-4" />, title: "Donor Tracking", desc: "Personal impact dashboard for contributors." },
+    { icon: <Users className="w-4 h-4" />, title: "Donor Tracking", desc: "Regular engagement and follow-ups." },
     { icon: <ShieldCheck className="w-4 h-4" />, title: "Zero Leakage", desc: "100% utilized for the intended cause." }
   ];
 
@@ -25,15 +25,15 @@ export function TransparencyHub() {
     <section id="transparency" className="py-24 bg-white">
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
-          <h2 className="text-xs font-bold text-accent uppercase tracking-[0.4em]">Radical Transparency</h2>
-          <h3 className="font-headline text-4xl font-bold text-primary italic">Accountable Stewardship</h3>
+          <h2 className="text-xs font-bold text-accent uppercase tracking-[0.4em]">Measurable Impact</h2>
+          <h3 className="font-headline text-4xl font-bold text-primary italic text-center">Accountable Stewardship</h3>
           <p className="text-slate-500 font-light leading-relaxed">
-            "Every contribution received will be accounted for transparently and utilized solely for the intended cause."
+            Operating under the stewardship of <strong>AarogyaSeva USA</strong> and The Billion Hopes Philanthropic Fund, with a commitment to integrity and Measurable Impact.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-8">
-          <Card className="lg:col-span-7 border border-slate-200 shadow-sm bg-white rounded-lg">
+          <Card className="lg:col-span-7 border border-slate-200 shadow-sm bg-white rounded-2xl">
             <CardHeader>
               <CardTitle className="font-headline text-2xl font-bold text-primary">Financial Distribution</CardTitle>
               <p className="text-slate-400 text-xs uppercase tracking-widest font-bold">Allocation per pilot school</p>
@@ -72,23 +72,23 @@ export function TransparencyHub() {
           </Card>
 
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <Card className="border-none bg-primary text-white rounded-lg shadow-lg flex-1 flex flex-col justify-center p-8">
+            <Card className="border-none bg-primary text-white rounded-2xl shadow-lg flex-1 flex flex-col justify-center p-8">
               <div className="space-y-8">
                 <div className="space-y-1">
-                   <h4 className="font-headline text-3xl font-bold">1 Million Students</h4>
-                   <p className="text-xs text-slate-400 font-bold uppercase tracking-widest">Institutional Goal for 2027</p>
+                   <h4 className="font-headline text-3xl font-bold">Visible Change</h4>
+                   <p className="text-xs text-slate-400 font-bold uppercase tracking-widest">Ethics & Integrity</p>
                 </div>
                 
                 <div className="space-y-3">
                   <div className="flex justify-between text-[10px] font-bold text-accent uppercase tracking-widest">
-                    <span>Progress</span>
-                    <span>12.4%</span>
+                    <span>Accountability Level</span>
+                    <span>100%</span>
                   </div>
-                  <Progress value={12.4} className="h-2 bg-white/10" />
+                  <Progress value={100} className="h-2 bg-white/10" />
                 </div>
 
                 <div className="pt-6 border-t border-white/10 space-y-4">
-                  <h4 className="font-bold text-[10px] uppercase tracking-widest text-slate-400">Compliance & Trust</h4>
+                  <h4 className="font-bold text-[10px] uppercase tracking-widest text-slate-400">Governance</h4>
                   <ul className="space-y-3">
                     <li className="flex gap-3 text-xs font-light text-slate-300">
                        <ShieldCheck className="w-3.5 h-3.5 text-accent shrink-0" />
@@ -96,14 +96,14 @@ export function TransparencyHub() {
                     </li>
                     <li className="flex gap-3 text-xs font-light text-slate-300">
                        <ShieldCheck className="w-3.5 h-3.5 text-accent shrink-0" />
-                       <span>Section 80G NRI Tax Exemptions Applied</span>
+                       <span>Structured M&E for measurable outcomes</span>
                     </li>
                   </ul>
                 </div>
               </div>
             </Card>
 
-            <Card className="bg-accent text-white p-6 rounded-lg">
+            <Card className="bg-accent text-white p-6 rounded-2xl">
                <div className="flex items-center justify-between">
                  <div className="space-y-1">
                    <p className="text-[10px] font-bold uppercase tracking-widest opacity-80">Immediate Milestone</p>

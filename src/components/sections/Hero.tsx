@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -12,15 +11,14 @@ export function Hero() {
 
   return (
     <section className="relative min-h-[90vh] flex items-center pt-32 pb-20 overflow-hidden bg-white">
-      {/* Background Graphic Elements */}
       <div className="absolute top-0 right-0 w-1/2 h-full bg-slate-50 -skew-x-12 translate-x-1/4 z-0"></div>
       
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div className="space-y-10 animate-in fade-in slide-in-from-left duration-1000">
+          <div className="space-y-10">
             <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20">
               <Sparkles size={14} className="animate-pulse" />
-              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Champion of Education</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.3em]">Launching June 12, 2026</span>
             </div>
             
             <div className="space-y-6">
@@ -29,12 +27,12 @@ export function Hero() {
                 <span className="text-primary italic font-normal">has no boundaries.</span>
               </h1>
               <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed border-l-4 border-accent pl-8">
-                Every child has a right to education. Akshara-Patra is a flagship mission dedicated to providing quality education for underserved rural communities and quality education globally.
+                Providing quality education for underserved rural communities globally. One child. One family. One generation at a time.
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-5">
-              <Button size="lg" className="rounded-full px-10 h-16 text-lg shadow-xl hover:scale-105 transition-all group">
+              <Button size="lg" className="rounded-full px-10 h-16 text-lg shadow-xl hover:scale-105 transition-all group bg-primary">
                 Be a Champion
                 <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
               </Button>
@@ -46,23 +44,22 @@ export function Hero() {
             <div className="pt-10 grid grid-cols-3 gap-8 border-t border-slate-100">
               <div className="space-y-1">
                 <p className="text-2xl font-headline font-bold text-primary">1M+</p>
-                <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Students</p>
+                <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Students Target</p>
               </div>
               <div className="space-y-1">
                 <p className="text-2xl font-headline font-bold text-primary">14yr</p>
-                <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Legacy</p>
+                <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Trust Legacy</p>
               </div>
               <div className="space-y-1">
                 <p className="text-2xl font-headline font-bold text-primary">100%</p>
-                <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Trust</p>
+                <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Transparency</p>
               </div>
             </div>
           </div>
 
-          <div className="relative group animate-in fade-in slide-in-from-right duration-1000 delay-200">
-            {/* Elegant Image Frame */}
+          <div className="relative group">
             <div className="absolute -inset-4 bg-primary/5 rounded-[2.5rem] rotate-3 group-hover:rotate-0 transition-transform duration-700"></div>
-            <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-[12px] border-white aspect-[4/5] md:aspect-square bg-slate-200">
+            <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-[12px] border-white aspect-square bg-slate-200">
               {impactImg && (
                 <Image 
                   src={impactImg.imageUrl} 

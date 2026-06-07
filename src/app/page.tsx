@@ -1,9 +1,10 @@
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/sections/Hero';
-import { About } from '@/components/sections/About';
+import { VisionaryStory } from '@/components/sections/VisionaryStory';
+import { Origins } from '@/components/sections/Origins';
 import { Purpose } from '@/components/sections/Purpose';
 import { ImpactGallery } from '@/components/sections/ImpactGallery';
-import { LegacyTimeline } from '@/components/sections/LegacyTimeline';
+import { Sponsorship } from '@/components/sections/Sponsorship';
 import { TransparencyHub } from '@/components/sections/TransparencyHub';
 import { Team } from '@/components/sections/Team';
 import { Journal } from '@/components/sections/Journal';
@@ -14,10 +15,11 @@ export default function Home() {
     <main className="min-h-screen">
       <Navbar />
       <Hero />
-      <About />
-      <LegacyTimeline />
+      <VisionaryStory />
+      <Origins />
       <Purpose />
       <ImpactGallery />
+      <Sponsorship />
       <Journal />
       <TransparencyHub />
       <Team />

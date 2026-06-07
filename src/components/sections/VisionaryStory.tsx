@@ -1,0 +1,59 @@
+import React from 'react';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+
+export function VisionaryStory() {
+  const revathiImg = PlaceHolderImages.find(img => img.id === 'revathi-kamath');
+
+  return (
+    <section id="story" className="py-32 bg-white relative">
+      <div className="container mx-auto px-6">
+        <div className="grid lg:grid-cols-2 gap-24 items-center">
+          <div className="space-y-12">
+            <div className="space-y-6">
+              <h2 className="text-xs font-bold text-accent uppercase tracking-[0.5em]">The Inspiration</h2>
+              <h3 className="font-headline text-5xl md:text-6xl font-bold text-primary leading-tight">
+                Champion of <br/> Social Upliftment
+              </h3>
+            </div>
+            
+            <div className="space-y-8 text-lg text-slate-600 font-light leading-relaxed">
+              <p className="first-letter:text-7xl first-letter:font-headline first-letter:text-primary first-letter:mr-3 first-letter:float-left">
+                The inspiration behind this initiative comes from <strong>Smt. Revathi Kamath</strong>, whose lifelong commitment to social upliftment, sustainable living, and the restoration of Mother Earth has inspired countless individuals and institutions.
+              </p>
+              <p>
+                Through decades of philanthropic and community-centered work, she has consistently championed the values of dignity, education, ecology, and compassionate nation-building.
+              </p>
+              <div className="bg-slate-50 border-l-4 border-accent p-10 shadow-sm relative">
+                <span className="absolute top-4 left-4 text-6xl text-accent/10 font-headline">"</span>
+                <p className="italic text-primary text-xl relative z-10 font-headline">
+                  Akshara-Patra is an initiative designed to transform rural lives through sustained support, empowering a child, uplifting a family, and building an educated nation.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="absolute -inset-4 border-2 border-slate-100 translate-x-8 translate-y-8 -z-10"></div>
+            <div className="relative rounded-sm overflow-hidden shadow-2xl aspect-[4/5] bg-slate-100 group">
+              {revathiImg && (
+                <Image 
+                  src={revathiImg.imageUrl} 
+                  alt={revathiImg.description} 
+                  fill 
+                  className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                  data-ai-hint={revathiImg.imageHint}
+                />
+              )}
+              <div className="absolute inset-0 bg-primary/10"></div>
+            </div>
+            <div className="absolute -bottom-6 -right-6 bg-secondary text-white p-8 shadow-xl max-w-xs">
+               <p className="text-sm font-bold uppercase tracking-widest mb-2">Smt. Revathi Kamath</p>
+               <p className="text-xs font-light opacity-80 leading-loose">Leading the mission to reach 1 Million students globally by 2027.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

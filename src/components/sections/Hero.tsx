@@ -60,10 +60,10 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Image Content - Sized and framed for prestige */}
+          {/* Image Content - Square format for better alignment */}
           <div className="lg:col-span-5 relative group animate-in fade-in slide-in-from-right duration-1000">
             <div className="absolute -inset-4 bg-accent/5 rounded-2xl rotate-1 group-hover:rotate-0 transition-transform duration-1000"></div>
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border-[8px] border-white aspect-[4/5] bg-slate-100">
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl border-[8px] border-white aspect-square bg-slate-100">
               {impactImg && (
                 <Image 
                   src={impactImg.imageUrl} 

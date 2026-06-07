@@ -29,7 +29,7 @@ export function Hero() {
                 <span className="text-primary italic font-normal">has no boundaries.</span>
               </h1>
               <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed border-l-4 border-accent pl-8">
-                Every child has a right to education. Akshara-Patra is a flagship mission dedicated to institutionalizing educational equality for underserved rural communities and providing quality education globally.
+                Every child has a right to education. Akshara-Patra is a flagship mission dedicated to providing quality education for underserved rural communities and quality education globally.
               </p>
             </div>
 

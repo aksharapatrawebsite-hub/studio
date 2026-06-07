@@ -97,6 +97,150 @@
       "imageHint": "happy children"
     },
     {
+      "id": "besse-before-1",
+      "description": "Bessegarhalli School - Before view 1",
+      "imageUrl": "https://picsum.photos/seed/b-b1/800/600",
+      "imageHint": "old building"
+    },
+    {
+      "id": "besse-before-2",
+      "description": "Bessegarhalli School - Before view 2",
+      "imageUrl": "https://picsum.photos/seed/b-b2/800/600",
+      "imageHint": "cracked wall"
+    },
+    {
+      "id": "besse-before-3",
+      "description": "Bessegarhalli School - Before view 3",
+      "imageUrl": "https://picsum.photos/seed/b-b3/800/600",
+      "imageHint": "broken window"
+    },
+    {
+      "id": "besse-wip-1",
+      "description": "Bessegarhalli School - WIP 1",
+      "imageUrl": "https://picsum.photos/seed/b-w1/800/600",
+      "imageHint": "building construction"
+    },
+    {
+      "id": "besse-wip-2",
+      "description": "Bessegarhalli School - WIP 2",
+      "imageUrl": "https://picsum.photos/seed/b-w2/800/600",
+      "imageHint": "cement mixing"
+    },
+    {
+      "id": "besse-wip-3",
+      "description": "Bessegarhalli School - WIP 3",
+      "imageUrl": "https://picsum.photos/seed/b-w3/800/600",
+      "imageHint": "scaffolding"
+    },
+    {
+      "id": "besse-wip-4",
+      "description": "Bessegarhalli School - WIP 4",
+      "imageUrl": "https://picsum.photos/seed/b-w4/800/600",
+      "imageHint": "new walls"
+    },
+    {
+      "id": "besse-wip-5",
+      "description": "Bessegarhalli School - WIP 5",
+      "imageUrl": "https://picsum.photos/seed/b-w5/800/600",
+      "imageHint": "electrical work"
+    },
+    {
+      "id": "besse-wip-6",
+      "description": "Bessegarhalli School - WIP 6",
+      "imageUrl": "https://picsum.photos/seed/b-w6/800/600",
+      "imageHint": "plastering"
+    },
+    {
+      "id": "besse-after-1",
+      "description": "Bessegarhalli School - After 1",
+      "imageUrl": "https://picsum.photos/seed/b-a1/800/600",
+      "imageHint": "bright classroom"
+    },
+    {
+      "id": "besse-after-2",
+      "description": "Bessegarhalli School - After 2",
+      "imageUrl": "https://picsum.photos/seed/b-a2/800/600",
+      "imageHint": "new library"
+    },
+    {
+      "id": "besse-after-3",
+      "description": "Bessegarhalli School - After 3",
+      "imageUrl": "https://picsum.photos/seed/b-a3/800/600",
+      "imageHint": "school entrance"
+    },
+    {
+      "id": "naga-before-1",
+      "description": "Naganayakanahalli School - Before 1",
+      "imageUrl": "https://picsum.photos/seed/n-b1/800/600",
+      "imageHint": "dusty classroom"
+    },
+    {
+      "id": "naga-before-2",
+      "description": "Naganayakanahalli School - Before 2",
+      "imageUrl": "https://picsum.photos/seed/n-b2/800/600",
+      "imageHint": "lack of furniture"
+    },
+    {
+      "id": "naga-before-3",
+      "description": "Naganayakanahalli School - Before 3",
+      "imageUrl": "https://picsum.photos/seed/n-b3/800/600",
+      "imageHint": "poor light"
+    },
+    {
+      "id": "naga-wip-1",
+      "description": "Naganayakanahalli School - WIP 1",
+      "imageUrl": "https://picsum.photos/seed/n-w1/800/600",
+      "imageHint": "new windows"
+    },
+    {
+      "id": "naga-wip-2",
+      "description": "Naganayakanahalli School - WIP 2",
+      "imageUrl": "https://picsum.photos/seed/n-w2/800/600",
+      "imageHint": "painting walls"
+    },
+    {
+      "id": "naga-wip-3",
+      "description": "Naganayakanahalli School - WIP 3",
+      "imageUrl": "https://picsum.photos/seed/n-w3/800/600",
+      "imageHint": "floor tiling"
+    },
+    {
+      "id": "naga-wip-4",
+      "description": "Naganayakanahalli School - WIP 4",
+      "imageUrl": "https://picsum.photos/seed/n-w4/800/600",
+      "imageHint": "new desks"
+    },
+    {
+      "id": "naga-wip-5",
+      "description": "Naganayakanahalli School - WIP 5",
+      "imageUrl": "https://picsum.photos/seed/n-w5/800/600",
+      "imageHint": "water station"
+    },
+    {
+      "id": "naga-wip-6",
+      "description": "Naganayakanahalli School - WIP 6",
+      "imageUrl": "https://picsum.photos/seed/n-w6/800/600",
+      "imageHint": "toilet block"
+    },
+    {
+      "id": "naga-after-1",
+      "description": "Naganayakanahalli School - After 1",
+      "imageUrl": "https://picsum.photos/seed/n-a1/800/600",
+      "imageHint": "clean toilets"
+    },
+    {
+      "id": "naga-after-2",
+      "description": "Naganayakanahalli School - After 2",
+      "imageUrl": "https://picsum.photos/seed/n-a2/800/600",
+      "imageHint": "drinking water"
+    },
+    {
+      "id": "naga-after-3",
+      "description": "Naganayakanahalli School - After 3",
+      "imageUrl": "https://picsum.photos/seed/n-a3/800/600",
+      "imageHint": "happy students"
+    },
+    {
       "id": "navya-raju",
       "description": "Navya Raju, Architect",
       "imageUrl": "https://picsum.photos/seed/navya/400/400",

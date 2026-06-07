@@ -4,7 +4,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ShieldCheck, CheckCircle2, School } from 'lucide-react';
+import { ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export function Origins() {
   const whyImg = PlaceHolderImages.find(img => img.id === 'why-akshara-patra');
@@ -18,7 +18,7 @@ export function Origins() {
           {/* Text Content */}
           <div className="lg:col-span-7 space-y-12 animate-in fade-in slide-in-from-left duration-700">
             <div className="space-y-6">
-              <h2 className="text-3xl md:text-5xl font-bold text-accent italic font-headline leading-tight">
+              <h2 className="text-4xl md:text-7xl font-bold text-accent italic font-headline leading-tight">
                 Why Akshara Patra?
               </h2>
             </div>
@@ -40,7 +40,7 @@ export function Origins() {
 
               <div className="pt-6 space-y-6">
                 <p className="text-xl font-headline italic text-accent">Our commitment is simple:</p>
-                <p className="font-bold border-l-2 border-white/20 pl-6">
+                <p className="font-bold border-l-2 border-white/20 pl-6 text-xl">
                   Every contribution received will be accounted for transparently and utilized solely for the intended cause.
                 </p>
               </div>
@@ -64,30 +64,9 @@ export function Origins() {
                   </div>
                 ))}
               </div>
-              <p className="text-base font-light italic opacity-80 pt-4">
+              <p className="text-lg font-light italic opacity-90 pt-4">
                 Together, we can bring hope, opportunity, and a brighter future to thousands of children.
               </p>
-            </div>
-
-            <div className="pt-10 space-y-6 border-t border-white/10">
-              <h4 className="flex items-center gap-4 text-accent font-black text-sm uppercase tracking-widest">
-                <School size={24} /> Initial Pilot Schools
-              </h4>
-              <p className="text-sm opacity-60">We are beginning with three rural school betterment projects:</p>
-              <ul className="grid sm:grid-cols-1 gap-4 text-base font-light">
-                <li className="flex items-center gap-4 py-3 px-6 bg-white/5 rounded-xl border border-white/10 hover:bg-accent hover:border-accent transition-all group">
-                   <span className="w-8 h-8 flex items-center justify-center rounded-full bg-accent/20 text-accent font-bold group-hover:bg-white group-hover:text-accent">1</span>
-                   <span>Bessegarhalli Village School</span>
-                </li>
-                <li className="flex items-center gap-4 py-3 px-6 bg-white/5 rounded-xl border border-white/10 hover:bg-accent hover:border-accent transition-all group">
-                   <span className="w-8 h-8 flex items-center justify-center rounded-full bg-accent/20 text-accent font-bold group-hover:bg-white group-hover:text-accent">2</span>
-                   <span>Hallegera Village School</span>
-                </li>
-                <li className="flex items-center gap-4 py-3 px-6 bg-white/5 rounded-xl border border-white/10 hover:bg-accent hover:border-accent transition-all group">
-                   <span className="w-8 h-8 flex items-center justify-center rounded-full bg-accent/20 text-accent font-bold group-hover:bg-white group-hover:text-accent">3</span>
-                   <span>Naganayakanahalli Village School</span>
-                </li>
-              </ul>
             </div>
           </div>
 

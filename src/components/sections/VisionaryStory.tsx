@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -29,8 +28,8 @@ export function VisionaryStory() {
       <div className="absolute top-0 right-0 w-1/4 h-full bg-slate-50 -skew-x-12 translate-x-1/2"></div>
       
       <div className="container mx-auto px-8 relative z-10 max-w-7xl">
-        <div className="grid lg:grid-cols-2 gap-16 md:gap-24 items-center">
-          <div className="space-y-10">
+        <div className="grid lg:grid-cols-2 gap-16 md:gap-24 items-start">
+          <div className="space-y-10 pt-10">
             <div className="space-y-4">
               <h2 className="text-[10px] font-bold text-accent uppercase tracking-[0.5em]">The Inspiration</h2>
               <h3 className="font-headline text-3xl md:text-5xl font-bold text-primary leading-tight">
@@ -66,7 +65,7 @@ export function VisionaryStory() {
             </div>
           </div>
 
-          <div className="relative group">
+          <div className="relative group lg:-translate-y-12 transition-transform duration-700">
             <div className="absolute -inset-4 border border-slate-100 translate-x-6 translate-y-6 -z-10 rounded-xl transition-transform duration-500 group-hover:translate-x-4 group-hover:translate-y-4"></div>
             
             <Carousel 

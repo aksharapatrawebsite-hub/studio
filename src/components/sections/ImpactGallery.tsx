@@ -143,7 +143,8 @@ export function ImpactGallery() {
                       <h6 className="font-headline text-3xl font-bold text-secondary leading-tight">{section.subtitle}</h6>
                     </div>
 
-                    <div className={`grid gap-10 md:grid-cols-2 lg:grid-cols-${Math.min(section.images.length, 4)}`}>
+                    {/* Fixed to 3 columns for better visual balance as per user preference */}
+                    <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
                       {section.images.map((img, i) => (
                         <div key={i} className="group relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-white bg-slate-100 transition-all duration-700 hover:shadow-2xl hover:-translate-y-2">
                           {img ? (

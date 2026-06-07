@@ -317,6 +317,12 @@
       "description": "A sketch representing Tamanna, the dedicated school builder",
       "imageUrl": "https://picsum.photos/seed/tamanna/600/400",
       "imageHint": "elderly man"
+    },
+    {
+      "id": "etm-lab",
+      "description": "Rural students in a modern ETM (Education Technology Matters) lab",
+      "imageUrl": "https://picsum.photos/seed/etm1/600/400",
+      "imageHint": "students computer"
     }
   ]
 }

@@ -12,7 +12,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
-import { Camera } from 'lucide-react';
+import { Camera, Monitor } from 'lucide-react';
 
 export function VisionaryStory() {
   const revathiImages = [
@@ -20,6 +20,8 @@ export function VisionaryStory() {
     PlaceHolderImages.find(img => img.id === 'revathi-kamath-2'),
     PlaceHolderImages.find(img => img.id === 'revathi-kamath-3'),
   ].filter(Boolean);
+
+  const etmImg = PlaceHolderImages.find(img => img.id === 'etm-lab');
 
   const plugin = React.useRef(
     Autoplay({ delay: 4000, stopOnInteraction: true })
@@ -68,39 +70,66 @@ export function VisionaryStory() {
             </div>
           </div>
 
-          <div className="relative group lg:pt-32 transition-transform duration-700">
-            <div className="absolute -inset-4 border border-slate-100 translate-x-6 translate-y-6 -z-10 rounded-xl transition-transform duration-500 group-hover:translate-x-4 group-hover:translate-y-4"></div>
-            
-            <Carousel 
-              plugins={[plugin.current]}
-              onMouseEnter={plugin.current.stop}
-              onMouseLeave={plugin.current.reset}
-              className="w-full relative rounded-xl overflow-hidden shadow-xl border-[8px] md:border-[12px] border-white bg-slate-100"
-            >
-              <CarouselContent>
-                {revathiImages.map((img, index) => (
-                  <CarouselItem key={index}>
-                    <div className="relative aspect-[1600/983] w-full">
-                      {img && (
-                        <Image 
-                          src={img.imageUrl} 
-                          alt={img.description} 
-                          fill 
-                          className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                          data-ai-hint={img.imageHint}
-                        />
-                      )}
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious className="left-4 bg-white/50 backdrop-blur-sm border-none hover:bg-white" />
-              <CarouselNext className="right-4 bg-white/50 backdrop-blur-sm border-none hover:bg-white" />
-            </Carousel>
+          <div className="relative group lg:pt-32 transition-transform duration-700 space-y-12">
+            <div className="relative">
+              <div className="absolute -inset-4 border border-slate-100 translate-x-6 translate-y-6 -z-10 rounded-xl transition-transform duration-500 group-hover:translate-x-4 group-hover:translate-y-4"></div>
+              
+              <Carousel 
+                plugins={[plugin.current]}
+                onMouseEnter={plugin.current.stop}
+                onMouseLeave={plugin.current.reset}
+                className="w-full relative rounded-xl overflow-hidden shadow-xl border-[8px] md:border-[12px] border-white bg-slate-100"
+              >
+                <CarouselContent>
+                  {revathiImages.map((img, index) => (
+                    <CarouselItem key={index}>
+                      <div className="relative aspect-[1600/983] w-full">
+                        {img && (
+                          <Image 
+                            src={img.imageUrl} 
+                            alt={img.description} 
+                            fill 
+                            className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                            data-ai-hint={img.imageHint}
+                          />
+                        )}
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious className="left-4 bg-white/50 backdrop-blur-sm border-none hover:bg-white" />
+                <CarouselNext className="right-4 bg-white/50 backdrop-blur-sm border-none hover:bg-white" />
+              </Carousel>
 
-            <div className="absolute -bottom-6 -right-6 md:-bottom-8 md:-right-8 bg-accent text-white p-6 md:p-8 shadow-xl max-w-[240px] md:max-w-xs rounded-2xl z-20">
-               <p className="text-[9px] font-black uppercase tracking-widest mb-2">Our Goal for 2027</p>
-               <p className="text-base md:text-lg font-light opacity-90 leading-tight">To empower <span className="font-bold text-white underline decoration-white/30 underline-offset-4">1 Lakh Students</span> globally through quality education.</p>
+              <div className="absolute -bottom-6 -right-6 md:-bottom-8 md:-right-8 bg-accent text-white p-6 md:p-8 shadow-xl max-w-[240px] md:max-w-xs rounded-2xl z-20">
+                 <p className="text-[9px] font-black uppercase tracking-widest mb-2">Our Goal for 2027</p>
+                 <p className="text-base md:text-lg font-light opacity-90 leading-tight">To empower <span className="font-bold text-white underline decoration-white/30 underline-offset-4">1 Lakh Students</span> globally through quality education.</p>
+              </div>
+            </div>
+
+            {/* ETM Image Placeholder to fill white space */}
+            <div className="relative pt-12 animate-in fade-in slide-in-from-bottom duration-1000 delay-300">
+              <div className="relative rounded-2xl overflow-hidden shadow-lg border-4 border-white aspect-[3/2] bg-slate-50 group/etm">
+                {etmImg && (
+                  <Image 
+                    src={etmImg.imageUrl}
+                    alt={etmImg.description}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover/etm:scale-105"
+                    data-ai-hint={etmImg.imageHint}
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent opacity-0 group-hover/etm:opacity-100 transition-opacity"></div>
+                <div className="absolute bottom-4 left-4 right-4 text-white opacity-0 group-hover/etm:opacity-100 transition-opacity">
+                  <div className="flex items-center gap-2">
+                    <Monitor size={14} className="text-accent" />
+                    <span className="text-[10px] font-black uppercase tracking-widest">ETM Lab Initiative</span>
+                  </div>
+                </div>
+              </div>
+              <div className="absolute -top-4 -left-4 w-12 h-12 bg-white rounded-xl shadow-md flex items-center justify-center text-primary z-10 border border-slate-100">
+                <Monitor size={24} />
+              </div>
             </div>
           </div>
         </div>

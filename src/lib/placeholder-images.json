@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Indian rural school children smiling in a classroom",
+      "imageUrl": "https://picsum.photos/seed/akshara1/1920/1080",
+      "imageHint": "Indian classroom"
+    },
+    {
+      "id": "revathi-kamath",
+      "description": "Smt. Revathi Kamath, a compassionate leader",
+      "imageUrl": "https://picsum.photos/seed/revathi/600/800",
+      "imageHint": "compassionate woman"
+    },
+    {
+      "id": "halegeri-before",
+      "description": "Dilapidated school building in Halegeri village",
+      "imageUrl": "https://picsum.photos/seed/halegeri-b/800/600",
+      "imageHint": "old building"
+    },
+    {
+      "id": "halegeri-after",
+      "description": "Newly renovated modern school building in Halegeri village",
+      "imageUrl": "https://picsum.photos/seed/halegeri-a/800/600",
+      "imageHint": "modern school"
+    },
+    {
+      "id": "bessegarhalli-before",
+      "description": "Old playground at Bessegarhalli school",
+      "imageUrl": "https://picsum.photos/seed/besse-b/800/600",
+      "imageHint": "dusty ground"
+    },
+    {
+      "id": "bessegarhalli-after",
+      "description": "New playground and drinking water station at Bessegarhalli school",
+      "imageUrl": "https://picsum.photos/seed/besse-a/800/600",
+      "imageHint": "playground equipment"
+    },
+    {
+      "id": "naganayakanahalli-before",
+      "description": "Inadequate facilities at Naganayakanahalli school",
+      "imageUrl": "https://picsum.photos/seed/naga-b/800/600",
+      "imageHint": "broken facility"
+    },
+    {
+      "id": "naganayakanahalli-after",
+      "description": "Clean toilets and water filters at Naganayakanahalli school",
+      "imageUrl": "https://picsum.photos/seed/naga-a/800/600",
+      "imageHint": "clean interior"
+    },
+    {
+      "id": "navya-raju",
+      "description": "Navya Raju, Architect",
+      "imageUrl": "https://picsum.photos/seed/navya/400/400",
+      "imageHint": "professional woman"
+    },
+    {
+      "id": "dr-dayaprasad",
+      "description": "Dr. Dayaprasad G Kulkarni",
+      "imageUrl": "https://picsum.photos/seed/daya/400/400",
+      "imageHint": "professional man"
+    },
+    {
+      "id": "anita-dasappa",
+      "description": "Anita Dasappa",
+      "imageUrl": "https://picsum.photos/seed/anita/400/400",
+      "imageHint": "volunteer woman"
+    },
+    {
+      "id": "tamanna",
+      "description": "A sketch representing Tamanna, the dedicated school builder",
+      "imageUrl": "https://picsum.photos/seed/tamanna/600/400",
+      "imageHint": "elderly man"
+    }
+  ]
 }

@@ -100,7 +100,7 @@ export function ImpactGallery() {
           </p>
         </div>
 
-        {/* Quick Jump Navigation */}
+        {/* Quick Jump Navigation - "The Toggles" */}
         <div className="sticky top-24 z-20 mb-16 py-4 flex flex-wrap gap-4 items-center bg-slate-50/80 backdrop-blur-md border-y border-slate-200 overflow-x-auto no-scrollbar">
           <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 mr-4 shrink-0">Jump to School:</span>
           {schools.map(school => (
@@ -115,7 +115,7 @@ export function ImpactGallery() {
           ))}
         </div>
 
-        {/* Sequential School Narratives */}
+        {/* Sequential School Narratives - "The Scrolling Journey" */}
         <div className="space-y-40">
           {schools.map(school => (
             <div key={school.id} id={school.id} className="scroll-mt-48">

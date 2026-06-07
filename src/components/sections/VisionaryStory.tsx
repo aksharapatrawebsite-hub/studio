@@ -16,27 +16,35 @@ export function VisionaryStory() {
             <div className="space-y-4">
               <h2 className="text-[10px] font-bold text-accent uppercase tracking-[0.5em]">The Inspiration</h2>
               <h3 className="font-headline text-3xl md:text-5xl font-bold text-primary leading-tight">
-                My Life's <br/> Commitment
+                About Me / <br/> Revathi Kamath
               </h3>
             </div>
             
             <div className="space-y-6 text-base md:text-lg text-slate-600 font-light leading-relaxed">
               <p className="first-letter:text-7xl first-letter:font-headline first-letter:text-primary first-letter:mr-3 first-letter:float-left first-letter:leading-none">
-                The inspiration behind Akshara-Patra comes from my lifelong dedication to social upliftment, sustainable living, and the restoration of Mother Earth. Through decades of community-centered work, I have consistently championed the values of dignity and compassionate nation-building.
+                For the past six years, I have been dedicated to transforming rural education by improving learning environments and creating better opportunities for students in aided and government schools across Karnataka.
               </p>
               <p>
-                As the mother of Nithin and Nikhil Kamath (Zerodha), I have seen how visionary leadership can transform intent into impact. Supported by the 14-year legacy of the <strong>Billion Hopes Philanthropic Fund (BHPF)</strong>, we are building more than a project—we are building a promise.
+                Believing that quality education is the foundation of a stronger society, my focus has been on upgrading school infrastructure through the construction of toilets, improved sanitation facilities, classroom repairs, clean drinking water systems, playground development, and the provision of sports equipment.
               </p>
+              <p>
+                Recognizing the importance of technology, I have introduced computer education, digital classrooms, STEM laboratories, and <strong>ETM (Education Technology Matters)</strong> labs, ensuring that rural students have access to the same educational tools as urban areas.
+              </p>
+              
               <div className="bg-primary text-white p-8 md:p-10 rounded-3xl shadow-xl relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
                 <p className="italic text-xl md:text-2xl relative z-10 font-headline leading-relaxed">
-                  "Akshara-Patra transforms rural children's lives through sustained support and can empower a child, uplift a family, and help build an educated nation."
+                  "Every child deserves access to quality education, regardless of where they are born. We bridge the gap with knowledge, skills, and confidence."
                 </p>
                 <div className="mt-6 pt-4 border-t border-white/20 flex items-center gap-4">
                   <div className="h-px w-8 bg-accent"></div>
                   <span className="text-[9px] font-bold uppercase tracking-widest text-accent">Smt. Revathi Kamath</span>
                 </div>
               </div>
+
+              <p className="text-sm opacity-80 pt-4">
+                Supported by the 14-year legacy of the <strong>Billion Hopes Trust</strong> and the visionary leadership shared with Nithin and Nikhil Kamath (Zerodha), we continue to build a promise of educational excellence.
+              </p>
             </div>
           </div>
 

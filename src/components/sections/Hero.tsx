@@ -29,7 +29,7 @@ export function Hero() {
                 <span className="text-primary italic font-normal">has no boundaries.</span>
               </h1>
               <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed border-l-4 border-accent pl-8">
-                Every child has a right to education. Akshara-Patra is a flagship mission dedicated to institutionalizing educational equality for underserved rural communities.
+                Every child has a right to education. Akshara-Patra is a flagship mission dedicated to institutionalizing educational equality for underserved rural communities and providing quality education globally.
               </p>
             </div>
 
@@ -60,7 +60,7 @@ export function Hero() {
           </div>
 
           <div className="relative group animate-in fade-in slide-in-from-right duration-1000 delay-200">
-            {/* Elegant Image Frame to handle low-res input */}
+            {/* Elegant Image Frame */}
             <div className="absolute -inset-4 bg-primary/5 rounded-[2.5rem] rotate-3 group-hover:rotate-0 transition-transform duration-700"></div>
             <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-[12px] border-white aspect-[4/5] md:aspect-square bg-slate-200">
               {impactImg && (

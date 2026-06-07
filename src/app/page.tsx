@@ -1,4 +1,3 @@
-
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/sections/Hero';
 import { About } from '@/components/sections/About';
@@ -16,9 +15,9 @@ export default function Home() {
       <Navbar />
       <Hero />
       <About />
+      <LegacyTimeline />
       <Purpose />
       <ImpactGallery />
-      <LegacyTimeline />
       <Journal />
       <TransparencyHub />
       <Team />

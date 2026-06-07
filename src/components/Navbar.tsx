@@ -20,35 +20,35 @@ export function Navbar() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-slate-100 shadow-sm">
       {/* Top utility bar */}
-      <div className="hidden md:flex h-9 bg-secondary text-white items-center px-8 text-[9px] font-bold uppercase tracking-[0.2em]">
+      <div className="hidden md:flex h-8 bg-secondary text-white items-center px-8 text-[8px] font-bold uppercase tracking-[0.2em]">
         <div className="container mx-auto flex justify-between items-center max-w-7xl">
-          <div className="flex items-center gap-8">
-            <span className="flex items-center gap-2 opacity-90"><Phone size={10} className="text-accent" /> NRI: +1 808 218 8589</span>
-            <span className="flex items-center gap-2 opacity-90"><ShieldCheck size={10} className="text-accent" /> 80G Tax Exempt NRI Donations</span>
+          <div className="flex items-center gap-6">
+            <span className="flex items-center gap-2 opacity-90"><Phone size={9} className="text-accent" /> NRI: +1 808 218 8589</span>
+            <span className="flex items-center gap-2 opacity-90"><ShieldCheck size={9} className="text-accent" /> 80G Tax Exempt NRI Donations</span>
           </div>
           <span className="text-accent font-black">Revathi Kamath & Billion Hopes Initiative</span>
         </div>
       </div>
 
-      <div className="container mx-auto px-8 py-4 flex items-center justify-between max-w-7xl">
+      <div className="container mx-auto px-8 py-3 flex items-center justify-between max-w-7xl">
         <Link href="/" className="hover:opacity-90 transition-opacity">
           <Logo />
         </Link>
         
-        <div className="hidden md:flex items-center gap-10">
-          <div className="flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-8">
+          <div className="flex items-center gap-6">
             {navLinks.map((link) => (
               <Link 
                 key={link.name} 
                 href={link.href} 
-                className="text-[10px] font-black uppercase tracking-[0.15em] text-secondary hover:text-primary transition-colors"
+                className="text-[9px] font-black uppercase tracking-[0.15em] text-secondary hover:text-primary transition-colors"
               >
                 {link.name}
               </Link>
             ))}
           </div>
           <Button 
-            className="rounded-full px-8 h-12 shadow-lg bg-primary hover:bg-primary/90 text-[11px] font-black"
+            className="rounded-full px-6 h-10 shadow-lg bg-primary hover:bg-primary/90 text-[10px] font-black"
           >
             Sponsor a Child
           </Button>
@@ -58,7 +58,7 @@ export function Navbar() {
           className="md:hidden p-2 text-secondary" 
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
@@ -68,21 +68,21 @@ export function Navbar() {
           <div className="flex justify-between items-center mb-12">
             <Logo />
             <button onClick={() => setIsMobileMenuOpen(false)}>
-              <X size={32} className="text-secondary" />
+              <X size={28} className="text-secondary" />
             </button>
           </div>
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-6">
             {navLinks.map((link) => (
               <Link 
                 key={link.name} 
                 href={link.href} 
                 onClick={() => setIsMobileMenuOpen(false)} 
-                className="text-2xl font-headline font-bold text-secondary border-b border-slate-100 pb-4"
+                className="text-xl font-headline font-bold text-secondary border-b border-slate-100 pb-4"
               >
                 {link.name}
               </Link>
             ))}
-            <Button className="w-full mt-8 rounded-full h-16 text-lg">
+            <Button className="w-full mt-6 rounded-full h-14 text-base">
               Sponsor Today
             </Button>
           </div>

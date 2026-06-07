@@ -17,8 +17,8 @@ export function Hero() {
       
       <div className="container mx-auto px-10 relative z-10 max-w-7xl">
         <div className="grid lg:grid-cols-12 gap-16 items-center">
-          {/* Text Content */}
-          <div className="lg:col-span-8 space-y-8 animate-in fade-in slide-in-from-left duration-700">
+          {/* Text Content - Adjusted to accommodate larger image */}
+          <div className="lg:col-span-7 space-y-8 animate-in fade-in slide-in-from-left duration-700">
             <div className="inline-flex items-center gap-4 px-6 py-2.5 rounded-full bg-primary/5 text-primary border border-primary/10">
               <Globe size={14} className="text-accent animate-spin-slow" />
               <span className="text-[10px] font-black uppercase tracking-[0.2em]">Billion Hopes Philanthropic Fund</span>
@@ -60,8 +60,8 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Image Content - Square format */}
-          <div className="lg:col-span-4 relative group animate-in fade-in slide-in-from-right duration-1000">
+          {/* Image Content - Increased size by ~30% via col-span change */}
+          <div className="lg:col-span-5 relative group animate-in fade-in slide-in-from-right duration-1000">
             <div className="absolute -inset-6 bg-accent/5 rounded-2xl rotate-1 group-hover:rotate-0 transition-transform duration-1000"></div>
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border-[10px] border-white aspect-square bg-slate-100">
               {impactImg && (

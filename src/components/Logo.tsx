@@ -7,7 +7,7 @@ export function Logo({ className = "" }: { className?: string }) {
     <div className={`flex items-center gap-4 ${className}`}>
       <div className="relative h-14 w-14 md:h-16 md:w-16 flex items-center justify-center bg-white rounded-xl shadow-sm border border-slate-100 p-1 overflow-hidden">
         <Image 
-          src="https://lh3.googleusercontent.com/d/1AH8w63emgzADhKFQnHrVUifDAEAXP9J4"
+          src="https://lh3.googleusercontent.com/d/1P5Ll2e5B3bDUqDS0M440MEw-tEYnXBZ8"
           alt="Akshara Patra Logo"
           fill
           className="object-contain"

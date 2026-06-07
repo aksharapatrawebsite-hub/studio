@@ -4,21 +4,21 @@ import Image from 'next/image';
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex items-center gap-4 ${className}`}>
-      <div className="relative h-14 w-14 md:h-16 md:w-16 flex items-center justify-center bg-white rounded-xl shadow-sm border border-slate-100 p-1 overflow-hidden">
+    <div className={`flex items-center gap-5 ${className}`}>
+      <div className="relative h-20 w-20 md:h-24 md:w-24 flex items-center justify-center bg-white rounded-2xl shadow-md border border-slate-100 p-1.5 overflow-hidden transition-all duration-300">
         <Image 
           src="https://lh3.googleusercontent.com/d/1P5Ll2e5B3bDUqDS0M440MEw-tEYnXBZ8"
           alt="Akshara Patra Logo"
           fill
-          className="object-contain"
+          className="object-contain p-1"
           priority
         />
       </div>
       <div className="flex flex-col">
-        <span className="font-headline font-bold text-xl md:text-2xl leading-none text-secondary tracking-tight">Akshara Patra</span>
-        <div className="flex items-center gap-2 mt-1">
-          <div className="h-[1px] w-4 bg-accent"></div>
-          <span className="text-[9px] uppercase tracking-[0.2em] text-accent font-black">Billion Hopes Initiative</span>
+        <span className="font-headline font-bold text-2xl md:text-4xl leading-none text-secondary tracking-tight">Akshara Patra</span>
+        <div className="flex items-center gap-3 mt-2">
+          <div className="h-[2px] w-6 bg-accent"></div>
+          <span className="text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-accent font-black">Billion Hopes Initiative</span>
         </div>
       </div>
     </div>

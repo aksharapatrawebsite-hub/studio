@@ -6,55 +6,48 @@ export function About() {
   const revathiImg = PlaceHolderImages.find(img => img.id === 'revathi-kamath');
 
   return (
-    <section id="story" className="py-32 bg-white relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-secondary/30 -skew-x-12 translate-x-1/2"></div>
-      
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-24 items-center">
-          <div className="relative group">
-            <div className="absolute -inset-4 bg-accent/5 rounded-[2rem] -rotate-2 group-hover:rotate-0 transition-transform"></div>
-            <div className="relative rounded-[2rem] overflow-hidden shadow-2xl aspect-[3/4] border-[12px] border-white bg-muted">
+    <section id="story" className="py-24 bg-white">
+      <div className="container mx-auto px-6">
+        <div className="grid lg:grid-cols-2 gap-20 items-center">
+          <div className="relative">
+            <div className="absolute -inset-2 bg-slate-100 rounded-lg translate-x-4 translate-y-4 -z-10"></div>
+            <div className="relative rounded-lg overflow-hidden shadow-xl aspect-[4/5] bg-slate-200 border border-slate-200">
               {revathiImg && (
                 <Image 
                   src={revathiImg.imageUrl} 
                   alt={revathiImg.description} 
                   fill 
-                  className="object-cover grayscale-[10%] group-hover:grayscale-0 transition-all duration-700"
+                  className="object-cover"
                   data-ai-hint={revathiImg.imageHint}
                 />
               )}
             </div>
-            <div className="absolute -bottom-10 -left-10 bg-primary text-white p-10 rounded-3xl shadow-2xl max-w-sm">
-              <p className="font-headline italic text-xl leading-relaxed">
-                "Nation-building happens when ordinary people collectively choose to participate in the future of another."
-              </p>
-              <div className="mt-6 flex items-center gap-4">
-                <div className="h-px w-8 bg-accent"></div>
-                <p className="font-bold uppercase tracking-[0.2em] text-xs text-accent">Smt. Revathi Kamath</p>
-              </div>
+            <div className="mt-8 space-y-4">
+               <h4 className="text-2xl font-headline font-bold text-primary italic">"Nation-building happens when ordinary people collectively choose to participate in the future of another."</h4>
+               <p className="text-sm font-bold text-accent uppercase tracking-widest">— Smt. Revathi Kamath</p>
             </div>
           </div>
 
-          <div className="space-y-12">
-            <div className="space-y-6">
-              <h2 className="text-sm font-bold text-accent uppercase tracking-[0.4em]">The Visionary</h2>
-              <h3 className="font-headline text-5xl md:text-6xl font-bold text-primary leading-tight">
-                A Flagship of <br/> Compassion
+          <div className="space-y-10">
+            <div className="space-y-4">
+              <h2 className="text-xs font-bold text-accent uppercase tracking-[0.4em]">The Visionary Leadership</h2>
+              <h3 className="font-headline text-4xl md:text-5xl font-bold text-primary leading-tight">
+                A Champion of <br/> Social Upliftment
               </h3>
             </div>
             
-            <div className="space-y-8 text-lg text-muted-foreground font-light leading-relaxed">
+            <div className="space-y-6 text-md text-slate-600 font-light leading-relaxed">
               <p>
-                The inspiration behind this initiative comes from <strong>Smt. Revathi Kamath</strong>, whose lifelong commitment to social upliftment, sustainable living, and the restoration of Mother Earth has inspired a movement that seeks to bridge the gap between intent and impact.
+                The inspiration behind this movement is <strong>Smt. Revathi Kamath</strong>, whose lifelong commitment to sustainable living, ecology, and restoration of Mother Earth guides our institutional mission.
               </p>
               <p>
-                As the mother of Nithin and Nikhil Kamath of Zerodha, her visionary leadership guides Akshara Patra to reach over 1 Million students by 2027. One child. One family. One generation at a time.
+                As the mother of Nithin and Nikhil Kamath (Zerodha), her visionary leadership has transformed personal philanthropy into a scalable, transparent framework for educational excellence.
               </p>
-              <div className="bg-secondary/50 p-8 rounded-2xl border-l-4 border-accent italic text-primary/80">
-                "At its heart, Akshara-Patra is a bridge — connecting those who wish to give with those who simply need an opportunity to rise."
+              <div className="bg-slate-50 border-l-4 border-primary p-6 italic text-primary">
+                "Akshara-Patra is an initiative of the Billion Hopes Philanthropic Fund, designed to transform rural lives through sustained support, empowering a child, uplifting a family, and building an educated nation."
               </div>
               <p>
-                In association with <strong>Billion Hopes Trust</strong>, serving society for 14 years, we aim to build a transparent, scalable platform for educational transformation.
+                Supported by the 14-year legacy of the <strong>Billion Hopes Trust</strong>, we aim to bridge the gap between intent and impact through rigorous accountability and holistic child development.
               </p>
             </div>
           </div>

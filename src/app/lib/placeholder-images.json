@@ -56,6 +56,12 @@
       "imageHint": "cracked wall"
     },
     {
+      "id": "halegeri-before-4",
+      "description": "Hallegera School - Dilapidated structure 4",
+      "imageUrl": "https://picsum.photos/seed/hal-b4/800/600",
+      "imageHint": "unstable structure"
+    },
+    {
       "id": "halegeri-wip-1",
       "description": "Hallegera School - Renovation phase 1",
       "imageUrl": "https://picsum.photos/seed/h-w1/800/600",

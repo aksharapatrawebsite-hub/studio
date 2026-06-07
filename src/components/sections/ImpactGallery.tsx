@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -17,7 +18,12 @@ export function ImpactGallery() {
         {
           title: "The Reality",
           subtitle: "The Unfinished Dream (Before)",
-          images: [getImg('halegeri-before-1'), getImg('halegeri-before-2'), getImg('halegeri-before-3')]
+          images: [
+            getImg('halegeri-before-1'), 
+            getImg('halegeri-before-2'), 
+            getImg('halegeri-before-3'),
+            getImg('halegeri-before-4')
+          ]
         },
         {
           title: "The Journey",
@@ -99,7 +105,7 @@ export function ImpactGallery() {
           </p>
         </div>
 
-        {/* Sticky Tab Navigation for satisfies scroll-to effect */}
+        {/* Sticky Tab Navigation */}
         <div className="sticky top-24 z-20 mb-16 py-6 flex flex-wrap gap-4 items-center bg-slate-50/90 backdrop-blur-lg border-y border-slate-200 overflow-x-auto no-scrollbar shadow-sm">
           <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 mr-4 shrink-0">Jump to Project:</span>
           {schools.map(school => (
@@ -135,7 +141,7 @@ export function ImpactGallery() {
                       <h6 className="font-headline text-3xl font-bold text-secondary leading-tight">{section.subtitle}</h6>
                     </div>
 
-                    <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+                    <div className={`grid gap-10 md:grid-cols-2 lg:grid-cols-${Math.min(section.images.length, 4)}`}>
                       {section.images.map((img, i) => (
                         <div key={i} className="group relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-white bg-slate-100 transition-all duration-700 hover:shadow-2xl hover:-translate-y-2">
                           {img ? (

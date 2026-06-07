@@ -25,7 +25,7 @@ export function Hero() {
             
             <div className="space-y-6">
               <h1 className="font-headline text-5xl md:text-7xl font-bold leading-[1.1] text-secondary">
-                Free education <br/>
+                Quality education <br/>
                 <span className="text-primary italic font-normal">has no boundaries.</span>
               </h1>
               <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed border-l-4 border-accent pl-8">

@@ -21,8 +21,6 @@ export function VisionaryStory() {
     PlaceHolderImages.find(img => img.id === 'revathi-kamath-3'),
   ].filter(Boolean);
 
-  const visitImg = PlaceHolderImages.find(img => img.id === 'revathi-kamath-2');
-
   const plugin = React.useRef(
     Autoplay({ delay: 4000, stopOnInteraction: true })
   );
@@ -49,31 +47,6 @@ export function VisionaryStory() {
                 Believing that quality education is the foundation of a stronger society, my focus has been on upgrading school infrastructure through the construction of toilets, improved sanitation facilities, classroom repairs, clean drinking water systems, playground development, and the provision of sports equipment.
               </p>
 
-              {/* Added Image Section for Madam's Visit */}
-              <div className="relative group my-12 animate-in fade-in zoom-in duration-700">
-                <div className="absolute -inset-2 bg-slate-100 rounded-3xl -rotate-1 group-hover:rotate-0 transition-transform duration-500"></div>
-                <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden shadow-lg border-4 border-white bg-slate-200">
-                  {visitImg && (
-                    <Image 
-                      src={visitImg.imageUrl} 
-                      alt="Madam's visit to school" 
-                      fill 
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      data-ai-hint="woman visiting school"
-                    />
-                  )}
-                  <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-4 rounded-xl border border-slate-100 flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                      <Camera size={16} />
-                    </div>
-                    <div>
-                      <p className="text-[9px] font-black uppercase tracking-widest text-primary leading-none mb-1">On-Ground Impact</p>
-                      <p className="text-xs font-bold text-secondary">Madam's visit to rural school sites</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
               <p>
                 Recognizing the importance of technology in modern learning, I have introduced computer education, digital classrooms, STEM laboratories, and <strong>ETM (Education Technology Matters)</strong> labs, ensuring that rural students have access to the same educational tools and opportunities available in urban areas.
               </p>
@@ -95,7 +68,7 @@ export function VisionaryStory() {
             </div>
           </div>
 
-          <div className="relative group lg:-translate-y-12 transition-transform duration-700">
+          <div className="relative group lg:pt-32 transition-transform duration-700">
             <div className="absolute -inset-4 border border-slate-100 translate-x-6 translate-y-6 -z-10 rounded-xl transition-transform duration-500 group-hover:translate-x-4 group-hover:translate-y-4"></div>
             
             <Carousel 

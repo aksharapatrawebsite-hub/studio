@@ -4,7 +4,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { MapPin, ArrowRight, LayoutGrid } from 'lucide-react';
+import { LayoutGrid, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export function ImpactGallery() {
@@ -32,7 +32,9 @@ export function ImpactGallery() {
           subtitle: "School Restoration work in progress",
           images: [
             getImg('halegeri-wip-1'), getImg('halegeri-wip-2'), getImg('halegeri-wip-3'),
-            getImg('halegeri-wip-4'), getImg('halegeri-wip-5'), getImg('halegeri-wip-6')
+            getImg('halegeri-wip-4'), getImg('halegeri-wip-5'), getImg('halegeri-wip-6'),
+            getImg('halegeri-wip-7'), getImg('halegeri-wip-8'), getImg('halegeri-wip-9'),
+            getImg('halegeri-wip-10'), getImg('halegeri-wip-11'), getImg('halegeri-wip-12')
           ]
         },
         {
@@ -95,7 +97,6 @@ export function ImpactGallery() {
   return (
     <section id="impact" className="py-28 bg-slate-50 relative scroll-mt-20">
       <div className="container mx-auto px-8 max-w-7xl">
-        {/* Header Section */}
         <div className="max-w-4xl mb-20 space-y-8 animate-in fade-in slide-in-from-bottom duration-700">
           <div className="flex items-center gap-4 text-primary mb-6">
             <LayoutGrid size={24} className="text-accent" />
@@ -103,11 +104,10 @@ export function ImpactGallery() {
           </div>
           <h3 className="font-headline text-5xl md:text-7xl font-bold text-primary italic leading-tight">Project Visual Records</h3>
           <p className="text-2xl text-slate-500 font-light leading-relaxed">
-            Witness the exhaustive journey of our school restoration pilots. Use the quick-jump tabs below to explore specific locations or scroll to see the cumulative impact of our work.
+            Witness the exhaustive journey of our school restoration pilots. Use the quick-jump tabs below to explore specific locations.
           </p>
         </div>
 
-        {/* Sticky Tab Navigation */}
         <div className="sticky top-24 z-20 mb-16 py-6 flex flex-wrap gap-4 items-center bg-slate-50/90 backdrop-blur-lg border-y border-slate-200 overflow-x-auto no-scrollbar shadow-sm">
           <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 mr-4 shrink-0">Jump to Project:</span>
           {schools.map(school => (
@@ -122,7 +122,6 @@ export function ImpactGallery() {
           ))}
         </div>
 
-        {/* Sequential School Narratives */}
         <div className="space-y-40">
           {schools.map(school => (
             <div key={school.id} id={school.id} className="scroll-mt-60">
@@ -143,7 +142,6 @@ export function ImpactGallery() {
                       <h6 className="font-headline text-3xl font-bold text-secondary leading-tight">{section.subtitle}</h6>
                     </div>
 
-                    {/* Standard 3 column grid */}
                     <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
                       {section.images.map((img, i) => (
                         <div key={i} className="group relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-white bg-slate-100 transition-all duration-700 hover:shadow-2xl hover:-translate-y-2">
@@ -169,7 +167,6 @@ export function ImpactGallery() {
                 ))}
               </div>
 
-              {/* Decorative separator between schools */}
               {school.id !== schools[schools.length - 1].id && (
                 <div className="mt-48 flex items-center justify-center">
                   <div className="h-px flex-1 bg-slate-200"></div>

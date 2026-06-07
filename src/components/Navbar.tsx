@@ -20,13 +20,13 @@ export function Navbar() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-slate-100 shadow-sm">
       {/* Top utility bar */}
-      <div className="hidden md:flex h-9 bg-secondary text-white items-center px-8 text-[9px] font-bold uppercase tracking-[0.25em]">
+      <div className="hidden md:flex h-9 bg-secondary text-white items-center px-8 text-[9px] font-bold uppercase tracking-[0.2em]">
         <div className="container mx-auto flex justify-between items-center max-w-7xl">
           <div className="flex items-center gap-8">
             <span className="flex items-center gap-2 opacity-90"><Phone size={10} className="text-accent" /> NRI: +1 808 218 8589</span>
             <span className="flex items-center gap-2 opacity-90"><ShieldCheck size={10} className="text-accent" /> 80G Tax Exempt NRI Donations</span>
           </div>
-          <span className="text-accent font-black">Official Launch: June 12, 2026</span>
+          <span className="text-accent font-black">Revathi Kamath & Billion Hopes Initiative</span>
         </div>
       </div>
 

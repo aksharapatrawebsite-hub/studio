@@ -58,8 +58,20 @@
     {
       "id": "halegeri-before-4",
       "description": "Hallegera School - Dilapidated structure 4",
-      "imageUrl": "https://picsum.photos/seed/hal-b4/800/600",
+      "imageUrl": "https://lh3.googleusercontent.com/d/1Skw3_WBtPKXoVFWr_JBmwVkqZOgE73YL",
       "imageHint": "unstable structure"
+    },
+    {
+      "id": "halegeri-before-5",
+      "description": "Hallegera School - Dilapidated structure 5",
+      "imageUrl": "https://lh3.googleusercontent.com/d/1W00pzWE8rHBiB7Rz1x6jai4G-rT-gAJe",
+      "imageHint": "dilapidated exterior"
+    },
+    {
+      "id": "halegeri-before-6",
+      "description": "Hallegera School - Dilapidated structure 6",
+      "imageUrl": "https://lh3.googleusercontent.com/d/1TV-kMvauJh17fGCEu0JigQMWLJidpHNl",
+      "imageHint": "poor condition"
     },
     {
       "id": "halegeri-wip-1",

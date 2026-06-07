@@ -22,7 +22,9 @@ export function ImpactGallery() {
             getImg('halegeri-before-1'), 
             getImg('halegeri-before-2'), 
             getImg('halegeri-before-3'),
-            getImg('halegeri-before-4')
+            getImg('halegeri-before-4'),
+            getImg('halegeri-before-5'),
+            getImg('halegeri-before-6')
           ]
         },
         {

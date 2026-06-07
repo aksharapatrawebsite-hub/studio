@@ -17,7 +17,7 @@ export function ImpactGallery() {
       sections: [
         {
           title: "The Reality",
-          subtitle: "The Unfinished Dream (Before)",
+          subtitle: "Before Revathi Kamath's Arrival",
           images: [
             getImg('halegeri-before-1'), 
             getImg('halegeri-before-2'), 
@@ -29,7 +29,7 @@ export function ImpactGallery() {
         },
         {
           title: "The Journey",
-          subtitle: "Restoration in Progress (WIP)",
+          subtitle: "School Restoration work in progress",
           images: [
             getImg('halegeri-wip-1'), getImg('halegeri-wip-2'), getImg('halegeri-wip-3'),
             getImg('halegeri-wip-4'), getImg('halegeri-wip-5'), getImg('halegeri-wip-6')
@@ -37,7 +37,7 @@ export function ImpactGallery() {
         },
         {
           title: "The Dream",
-          subtitle: "Vibrant New Beginning (After)",
+          subtitle: "After Successful School Restoration",
           images: [getImg('halegeri-after-1'), getImg('halegeri-after-2'), getImg('halegeri-after-3')]
         }
       ]
@@ -48,12 +48,12 @@ export function ImpactGallery() {
       sections: [
         {
           title: "The Reality",
-          subtitle: "Initial Constraints (Before)",
+          subtitle: "Before Revathi Kamath's Arrival",
           images: [getImg('besse-before-1'), getImg('besse-before-2'), getImg('besse-before-3')]
         },
         {
           title: "The Journey",
-          subtitle: "Institutional Rebuilding (WIP)",
+          subtitle: "School Restoration work in progress",
           images: [
             getImg('besse-wip-1'), getImg('besse-wip-2'), getImg('besse-wip-3'),
             getImg('besse-wip-4'), getImg('besse-wip-5'), getImg('besse-wip-6')
@@ -61,7 +61,7 @@ export function ImpactGallery() {
         },
         {
           title: "The Dream",
-          subtitle: "Modern Learning Center (After)",
+          subtitle: "After Successful School Restoration",
           images: [getImg('besse-after-1'), getImg('besse-after-2'), getImg('besse-after-3')]
         }
       ]
@@ -72,12 +72,12 @@ export function ImpactGallery() {
       sections: [
         {
           title: "The Reality",
-          subtitle: "Facility Gaps (Before)",
+          subtitle: "Before Revathi Kamath's Arrival",
           images: [getImg('naga-before-1'), getImg('naga-before-2'), getImg('naga-before-3')]
         },
         {
           title: "The Journey",
-          subtitle: "Holistic Improvement (WIP)",
+          subtitle: "School Restoration work in progress",
           images: [
             getImg('naga-wip-1'), getImg('naga-wip-2'), getImg('naga-wip-3'),
             getImg('naga-wip-4'), getImg('naga-wip-5'), getImg('naga-wip-6')
@@ -85,7 +85,7 @@ export function ImpactGallery() {
         },
         {
           title: "The Dream",
-          subtitle: "Nurturing Environment (After)",
+          subtitle: "After Successful School Restoration",
           images: [getImg('naga-after-1'), getImg('naga-after-2'), getImg('naga-after-3')]
         }
       ]
@@ -143,7 +143,7 @@ export function ImpactGallery() {
                       <h6 className="font-headline text-3xl font-bold text-secondary leading-tight">{section.subtitle}</h6>
                     </div>
 
-                    {/* Fixed to 3 columns for better visual balance as per user preference */}
+                    {/* Standard 3 column grid */}
                     <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
                       {section.images.map((img, i) => (
                         <div key={i} className="group relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-white bg-slate-100 transition-all duration-700 hover:shadow-2xl hover:-translate-y-2">

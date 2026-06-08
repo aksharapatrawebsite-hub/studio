@@ -33,7 +33,7 @@ export function ImpactGallery() {
           images: [
             getImg('halegeri-wip-1'), getImg('halegeri-wip-2'), getImg('halegeri-wip-3'),
             getImg('halegeri-wip-4'), getImg('halegeri-wip-5'), getImg('halegeri-wip-6'),
-            getImg('halegeri-wip-7'), getImg('halegeri-wip-8'), getImg('halegeri-wip-9'),
+            getImg('halegeri-wip-7'), getImg('halegeri-wip-8'), undefined, // 9th image removed
             getImg('halegeri-wip-10'), getImg('halegeri-wip-11'), getImg('halegeri-wip-12')
           ]
         },
@@ -154,12 +154,18 @@ export function ImpactGallery() {
                               data-ai-hint={img.imageHint}
                             />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-slate-300 italic">Documentation Pending</div>
+                            <div className="w-full h-full flex items-center justify-center text-slate-400 bg-slate-100 border-2 border-dashed border-slate-200 rounded-3xl p-6 text-center">
+                              <span className="text-[10px] font-black uppercase tracking-widest opacity-60">Documentation Pending</span>
+                            </div>
                           )}
-                          <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
-                          <div className="absolute bottom-8 left-8 right-8 translate-y-6 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100">
-                            <p className="text-[10px] font-black text-white uppercase tracking-[0.2em]">{img?.description}</p>
-                          </div>
+                          {img && (
+                            <>
+                              <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+                              <div className="absolute bottom-8 left-8 right-8 translate-y-6 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100">
+                                <p className="text-[10px] font-black text-white uppercase tracking-[0.2em]">{img?.description}</p>
+                              </div>
+                            </>
+                          )}
                         </div>
                       ))}
                     </div>

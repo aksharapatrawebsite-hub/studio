@@ -43,7 +43,7 @@ export function ImpactGallery() {
           images: [
             getImg('halegeri-after-1'), getImg('halegeri-after-2'), getImg('halegeri-after-3'),
             getImg('halegeri-after-4'), getImg('halegeri-after-5'), getImg('halegeri-after-6'),
-            getImg('halegeri-after-7'), getImg('halegeri-after-8'), getImg('halegeri-after-9')
+            getImg('halegeri-after-7'), getImg('halegeri-after-8')
           ]
         }
       ]

@@ -182,12 +182,6 @@
       "imageHint": "new equipment"
     },
     {
-      "id": "halegeri-after-9",
-      "description": "Hallegere School - After Successful Restoration",
-      "imageUrl": "",
-      "imageHint": "completed building"
-    },
-    {
       "id": "besse-before-1",
       "description": "Bessegarhalli School - Initial state 1",
       "imageUrl": "https://picsum.photos/seed/b-b1/800/600",

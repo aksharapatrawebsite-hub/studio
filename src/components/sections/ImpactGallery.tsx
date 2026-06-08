@@ -99,7 +99,7 @@ export function ImpactGallery() {
         </div>
 
         <div className="space-y-16 md:space-y-40">
-          {schools.map(school => (
+          {schools.map((school, idx) => (
             <div key={school.id} id={school.id} className="scroll-mt-40 md:scroll-mt-60">
               <div className="mb-8 md:mb-20 space-y-3">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/5 border border-primary/10 text-primary">
@@ -112,8 +112,8 @@ export function ImpactGallery() {
 
               {school.type === 'categorized' ? (
                 <div className="space-y-12 md:space-y-32">
-                  {school.sections?.map((section, idx) => (
-                    <div key={idx} className="space-y-6 md:space-y-12">
+                  {school.sections?.map((section, sIdx) => (
+                    <div key={sIdx} className="space-y-6 md:space-y-12">
                       <div className="border-l-4 border-accent pl-4 md:pl-8">
                         <h5 className="text-[9px] md:text-[12px] font-black text-accent uppercase tracking-[0.4em] mb-1 md:mb-2">{section.title}</h5>
                         <h6 className="font-headline text-xl md:text-3xl font-bold text-secondary leading-tight">{section.subtitle}</h6>
@@ -160,7 +160,7 @@ function ImageCard({ img }: { img: any }) {
       {img?.imageUrl ? (
         <Image 
           src={img.imageUrl}
-          alt={img.description}
+          alt={img.description || "School documentation"}
           fill
           className="object-cover transition-transform duration-1000 group-hover:scale-110"
           data-ai-hint={img.imageHint}

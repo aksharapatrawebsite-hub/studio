@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -33,7 +32,7 @@ export function ImpactGallery() {
           images: [
             getImg('halegeri-wip-1'), getImg('halegeri-wip-2'), getImg('halegeri-wip-3'),
             getImg('halegeri-wip-4'), getImg('halegeri-wip-5'), getImg('halegeri-wip-6'),
-            getImg('halegeri-wip-7'), getImg('halegeri-wip-8'), undefined, // 9th image removed
+            getImg('halegeri-wip-7'), getImg('halegeri-wip-8'), getImg('halegeri-wip-9'),
             getImg('halegeri-wip-10'), getImg('halegeri-wip-11'), getImg('halegeri-wip-12')
           ]
         },

@@ -12,8 +12,8 @@ export function ImpactGallery() {
 
   const schools = [
     {
-      id: "hallegere",
-      name: "Hallegere Village School",
+      id: "halegere",
+      name: "Halegere Village School",
       sections: [
         {
           title: "The Reality",
@@ -39,7 +39,7 @@ export function ImpactGallery() {
         },
         {
           title: "The Dream",
-          subtitle: "After successfull restoration",
+          subtitle: "After Successful Restoration",
           images: [
             getImg('halegeri-after-1'), getImg('halegeri-after-2'), getImg('halegeri-after-3'),
             getImg('halegeri-after-4'), getImg('halegeri-after-5'), getImg('halegeri-after-6'),

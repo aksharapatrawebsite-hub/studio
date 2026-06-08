@@ -12,8 +12,8 @@ export function ImpactGallery() {
 
   const schools = [
     {
-      id: "hallegera",
-      name: "Hallegera Village School",
+      id: "hallegere",
+      name: "Hallegere Village School",
       sections: [
         {
           title: "The Reality",

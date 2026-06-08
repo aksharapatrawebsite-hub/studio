@@ -19,7 +19,7 @@ export function Journal() {
     try {
       const result = await kamathAINarrativeJournal({
         donorName,
-        projectName: 'Halegeri School Improvement',
+        projectName: 'Hallegere School Improvement',
         contributionImpact: 'funding a new science lab for rural children'
       });
       setLetter(result.letterContent);

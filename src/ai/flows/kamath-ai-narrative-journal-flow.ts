@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview A Genkit flow for generating personalized project updates and letters
@@ -13,7 +14,7 @@ import { z } from 'genkit';
 
 const KamathAINarrativeJournalInputSchema = z.object({
   donorName: z.string().describe("The name of the donor to address the letter to."),
-  projectName: z.string().describe("The name of the project the donor is supporting (e.g., 'Halegeri School Improvement')."),
+  projectName: z.string().describe("The name of the project the donor is supporting (e.g., 'Hallegere School Improvement')."),
   contributionImpact: z.string().describe("Specific details about the impact of the donor's contribution (e.g., 'funded 3 months of education for a child', 'helped build new toilets')."),
   specificRequest: z.string().optional().describe("Any specific topic the donor requested an update on, or a general update if not specified."),
 });

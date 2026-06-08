@@ -36,11 +36,15 @@ export function Hero() {
 
             <div className="flex flex-col sm:flex-row gap-6 pt-4">
               <Button size="lg" className="rounded-sm px-10 h-14 text-sm shadow-xl hover:scale-105 transition-all group bg-primary">
-                Be a Champion
+                Become a volunteer
                 <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Button>
-              <Button size="lg" variant="outline" className="rounded-sm px-10 h-14 text-sm border-primary/20 hover:bg-primary/5">
-                Our Global Vision
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="rounded-sm px-10 h-14 text-sm border-primary/20 hover:bg-accent/10 hover:text-primary hover:border-accent/30 transition-colors"
+              >
+                Explore our works
               </Button>
             </div>
 

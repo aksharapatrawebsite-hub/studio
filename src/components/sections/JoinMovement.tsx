@@ -63,7 +63,7 @@ export function JoinMovement() {
             <div className="space-y-6">
               <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-accent/10 text-accent border border-accent/20">
                 <UserPlus size={14} />
-                <span className="text-[10px] font-black uppercase tracking-[0.2em]">Become a Global Champion</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.2em]">Become a volunteer</span>
               </div>
               <h2 className="font-headline text-5xl md:text-7xl font-bold leading-tight">
                 Join the <br/> <span className="text-accent italic font-normal underline decoration-white/10 underline-offset-8">Movement.</span>

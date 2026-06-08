@@ -149,7 +149,7 @@ export function ImpactGallery() {
                     <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
                       {section.images.map((img, i) => (
                         <div key={i} className="group relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-white bg-slate-100 transition-all duration-700 hover:shadow-2xl hover:-translate-y-2">
-                          {img ? (
+                          {img?.imageUrl ? (
                             <Image 
                               src={img.imageUrl}
                               alt={img.description}
@@ -162,7 +162,7 @@ export function ImpactGallery() {
                               <span className="text-[10px] font-black uppercase tracking-widest opacity-60">Documentation Pending</span>
                             </div>
                           )}
-                          {img && (
+                          {img?.imageUrl && (
                             <>
                               <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
                               <div className="absolute bottom-8 left-8 right-8 translate-y-6 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100">

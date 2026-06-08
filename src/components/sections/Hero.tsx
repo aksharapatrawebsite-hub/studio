@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight, Globe } from 'lucide-react';
+import Link from 'next/link';
 
 export function Hero() {
   const impactImg = PlaceHolderImages.find(img => img.id === 'hero-revathi-impact');
@@ -17,7 +18,7 @@ export function Hero() {
       
       <div className="container mx-auto px-10 relative z-10 max-w-7xl">
         <div className="grid lg:grid-cols-12 gap-16 items-center">
-          {/* Text Content - Adjusted to accommodate larger image */}
+          {/* Text Content */}
           <div className="lg:col-span-7 space-y-8 animate-in fade-in slide-in-from-left duration-700">
             <div className="inline-flex items-center gap-4 px-6 py-2.5 rounded-full bg-primary/5 text-primary border border-primary/10">
               <Globe size={14} className="text-accent animate-spin-slow" />
@@ -35,16 +36,21 @@ export function Hero() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-6 pt-4">
-              <Button size="lg" className="rounded-sm px-10 h-14 text-sm shadow-xl hover:scale-105 transition-all group bg-primary">
-                Become a volunteer
-                <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
+              <Button asChild size="lg" className="rounded-sm px-10 h-14 text-sm shadow-xl hover:scale-105 transition-all group bg-primary">
+                <Link href="/signup">
+                  Become a volunteer
+                  <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
               </Button>
               <Button 
+                asChild
                 size="lg" 
                 variant="outline" 
-                className="rounded-sm px-10 h-14 text-sm border-primary/20 hover:bg-accent/10 hover:text-primary hover:border-accent/30 transition-colors"
+                className="rounded-sm px-10 h-14 text-sm border-primary/20 hover:bg-accent/20 hover:text-primary hover:border-accent/40 transition-all text-primary font-bold"
               >
-                Explore our works
+                <Link href="#impact">
+                  Explore our works
+                </Link>
               </Button>
             </div>
 
@@ -64,7 +70,7 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Image Content - Increased size by ~30% via col-span change */}
+          {/* Image Content */}
           <div className="lg:col-span-5 relative group animate-in fade-in slide-in-from-right duration-1000">
             <div className="absolute -inset-6 bg-accent/5 rounded-2xl rotate-1 group-hover:rotate-0 transition-transform duration-1000"></div>
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border-[10px] border-white aspect-square bg-slate-100">

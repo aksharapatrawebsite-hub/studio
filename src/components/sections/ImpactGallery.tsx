@@ -43,8 +43,7 @@ export function ImpactGallery() {
           images: [
             getImg('halegeri-after-1'), getImg('halegeri-after-2'), getImg('halegeri-after-3'),
             getImg('halegeri-after-4'), getImg('halegeri-after-5'), getImg('halegeri-after-6'),
-            getImg('halegeri-after-7'), getImg('halegeri-after-8'), getImg('halegeri-after-9'),
-            getImg('halegeri-after-10'), getImg('halegeri-after-11'), getImg('halegeri-after-12')
+            getImg('halegeri-after-7'), getImg('halegeri-after-8'), getImg('halegeri-after-9')
           ]
         }
       ]
@@ -68,7 +67,7 @@ export function ImpactGallery() {
         },
         {
           title: "The Dream",
-          subtitle: "After Successful School Restoration",
+          subtitle: "After Successful Restoration",
           images: [getImg('besse-after-1'), getImg('besse-after-2'), getImg('besse-after-3')]
         }
       ]
@@ -92,7 +91,7 @@ export function ImpactGallery() {
         },
         {
           title: "The Dream",
-          subtitle: "After Successful School Restoration",
+          subtitle: "After Successful Restoration",
           images: [getImg('naga-after-1'), getImg('naga-after-2'), getImg('naga-after-3')]
         }
       ]

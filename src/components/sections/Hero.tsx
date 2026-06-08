@@ -85,7 +85,10 @@ export function Hero() {
                  <p className="font-headline text-lg italic text-secondary leading-tight">
                    "A single act of belief can alter the course of a life forever."
                  </p>
-                 <p className="mt-4 text-[9px] font-bold text-accent uppercase tracking-widest">— Smt. Revathi Kamath</p>
+                 <div className="mt-4 space-y-1">
+                   <p className="text-[10px] font-bold text-accent uppercase tracking-widest">— Smt. Revathi Kamath</p>
+                   <p className="text-[8px] font-medium text-slate-400 uppercase tracking-[0.15em] pl-4">Philanthropist, Environmentalist & Entrepreneur</p>
+                 </div>
               </div>
             </div>
           </div>

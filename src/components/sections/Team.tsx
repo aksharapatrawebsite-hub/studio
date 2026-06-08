@@ -1,3 +1,4 @@
+
 import React from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -8,7 +9,7 @@ export function Team() {
   const team = [
     {
       name: 'Smt. Revathi Kamath',
-      role: 'Founder & Visionary',
+      role: 'Philanthropist, Environmentalist & Entrepreneur',
       bio: 'Lifelong commitment to social upliftment and ecology, guiding the mission of Akshara-Patra.',
       image: PlaceHolderImages.find(img => img.id === 'revathi-kamath')!
     },
@@ -66,7 +67,7 @@ export function Team() {
                 </div>
                 <div className="p-6 space-y-2 text-center">
                   <h4 className="font-headline text-xl font-bold text-primary">{member.name}</h4>
-                  <p className="text-xs font-bold text-accent uppercase tracking-widest">{member.role}</p>
+                  <p className="text-[10px] font-bold text-accent uppercase tracking-widest leading-tight h-8 flex items-center justify-center">{member.role}</p>
                   <p className="text-sm text-muted-foreground font-light line-clamp-2">{member.bio}</p>
                 </div>
               </CardContent>

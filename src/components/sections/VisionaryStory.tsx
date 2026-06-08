@@ -58,9 +58,14 @@ export function VisionaryStory() {
                 <p className="italic text-xl md:text-2xl relative z-10 font-headline leading-relaxed">
                   "Every child deserves access to quality education, regardless of where they are born. We bridge the gap with knowledge, skills, and confidence."
                 </p>
-                <div className="mt-6 pt-4 border-t border-white/20 flex items-center gap-4">
-                  <div className="h-px w-8 bg-accent"></div>
-                  <span className="text-[9px] font-bold uppercase tracking-widest text-accent">Smt. Revathi Kamath</span>
+                <div className="mt-6 pt-4 border-t border-white/20">
+                  <div className="flex items-center gap-4">
+                    <div className="h-px w-8 bg-accent"></div>
+                    <div className="flex flex-col">
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-accent">Smt. Revathi Kamath</span>
+                      <span className="text-[8px] font-medium uppercase tracking-[0.15em] text-accent/70 mt-1">Philanthropist, Environmentalist & Entrepreneur</span>
+                    </div>
+                  </div>
                 </div>
               </div>
 

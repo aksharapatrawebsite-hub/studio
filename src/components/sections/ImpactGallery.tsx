@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -38,8 +39,13 @@ export function ImpactGallery() {
         },
         {
           title: "The Dream",
-          subtitle: "After Successful School Restoration",
-          images: [getImg('halegeri-after-1'), getImg('halegeri-after-2'), getImg('halegeri-after-3')]
+          subtitle: "After successfull restoration",
+          images: [
+            getImg('halegeri-after-1'), getImg('halegeri-after-2'), getImg('halegeri-after-3'),
+            getImg('halegeri-after-4'), getImg('halegeri-after-5'), getImg('halegeri-after-6'),
+            getImg('halegeri-after-7'), getImg('halegeri-after-8'), getImg('halegeri-after-9'),
+            getImg('halegeri-after-10'), getImg('halegeri-after-11'), getImg('halegeri-after-12')
+          ]
         }
       ]
     },

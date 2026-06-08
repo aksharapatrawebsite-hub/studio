@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -8,31 +9,19 @@
     },
     {
       "id": "hero-revathi-impact",
-      "description": "Smt. Revathi Kamath with a rural school child, embodying the vision of Akshara Patra",
+      "description": "Smt. Revathi Kamath with a rural school child",
       "imageUrl": "https://lh3.googleusercontent.com/d/1tdEZ9I7HVVlEJeBLlnvngdmg9ImIoKfO",
       "imageHint": "compassionate woman child"
     },
     {
       "id": "revathi-kamath",
-      "description": "Smt. Revathi Kamath, a compassionate leader (1600x983)",
+      "description": "Smt. Revathi Kamath, a compassionate leader",
       "imageUrl": "https://lh3.googleusercontent.com/d/1U98mLXvIPJNIxfgrlQsMrajUD8WNHycS",
       "imageHint": "compassionate woman"
     },
     {
-      "id": "revathi-kamath-2",
-      "description": "Smt. Revathi Kamath visiting rural schools (1600x983)",
-      "imageUrl": "https://picsum.photos/seed/revathi2/1600/983",
-      "imageHint": "woman leader"
-    },
-    {
-      "id": "revathi-kamath-3",
-      "description": "Smt. Revathi Kamath interacting with rural community (1600x983)",
-      "imageUrl": "https://picsum.photos/seed/revathi3/1600/983",
-      "imageHint": "community interaction"
-    },
-    {
       "id": "why-akshara-patra",
-      "description": "Smt. Revathi Kamath visiting rural schools (1050x1498)",
+      "description": "Smt. Revathi Kamath visiting rural schools",
       "imageUrl": "https://lh3.googleusercontent.com/d/1fBA9wfze2YPqbjcFaES-vAQGaQixJoZd",
       "imageHint": "visiting school"
     },
@@ -161,6 +150,60 @@
       "description": "Hallegere School - Restored classroom 3",
       "imageUrl": "https://picsum.photos/seed/h-a3/800/600",
       "imageHint": "bright lights"
+    },
+    {
+      "id": "halegeri-after-4",
+      "description": "Hallegere School - Restored classroom 4",
+      "imageUrl": "https://picsum.photos/seed/h-a4/800/600",
+      "imageHint": "modern classroom"
+    },
+    {
+      "id": "halegeri-after-5",
+      "description": "Hallegere School - Restored classroom 5",
+      "imageUrl": "https://picsum.photos/seed/h-a5/800/600",
+      "imageHint": "educational wall"
+    },
+    {
+      "id": "halegeri-after-6",
+      "description": "Hallegere School - Restored classroom 6",
+      "imageUrl": "https://picsum.photos/seed/h-a6/800/600",
+      "imageHint": "happy learning"
+    },
+    {
+      "id": "halegeri-after-7",
+      "description": "Hallegere School - Restored classroom 7",
+      "imageUrl": "https://picsum.photos/seed/h-a7/800/600",
+      "imageHint": "clean floors"
+    },
+    {
+      "id": "halegeri-after-8",
+      "description": "Hallegere School - Restored classroom 8",
+      "imageUrl": "https://picsum.photos/seed/h-a8/800/600",
+      "imageHint": "new equipment"
+    },
+    {
+      "id": "halegeri-after-9",
+      "description": "Hallegere School - Restored classroom 9",
+      "imageUrl": "https://picsum.photos/seed/h-a9/800/600",
+      "imageHint": "bright corridor"
+    },
+    {
+      "id": "halegeri-after-10",
+      "description": "Hallegere School - Restored classroom 10",
+      "imageUrl": "https://picsum.photos/seed/h-a10/800/600",
+      "imageHint": "safety features"
+    },
+    {
+      "id": "halegeri-after-11",
+      "description": "Hallegere School - Restored classroom 11",
+      "imageUrl": "https://picsum.photos/seed/h-a11/800/600",
+      "imageHint": "sanitation facility"
+    },
+    {
+      "id": "halegeri-after-12",
+      "description": "Hallegere School - Restored classroom 12",
+      "imageUrl": "https://picsum.photos/seed/h-a12/800/600",
+      "imageHint": "completed building"
     },
     {
       "id": "besse-before-1",

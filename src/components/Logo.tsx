@@ -17,7 +17,7 @@ export function Logo({ className = "" }: { className?: string }) {
       <div className="flex flex-col">
         <span className="font-headline font-bold text-2xl md:text-4xl leading-none text-secondary tracking-tight">Akshara Patra</span>
         <div className="flex items-center mt-1.5">
-          <span className="text-[9px] md:text-[10px] uppercase tracking-[0.15em] text-accent font-black">Revathi Kamath & Billion Hopes Initiative</span>
+          <span className="text-[9px] md:text-[10px] uppercase tracking-[0.15em] text-accent font-black">Quality education is every child's right</span>
         </div>
       </div>
     </div>

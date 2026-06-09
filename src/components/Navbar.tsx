@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -30,7 +31,7 @@ export function Navbar() {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-accent font-black hidden lg:block">Revathi Kamath & Billion Hopes Initiative</span>
+            <span className="text-accent font-black hidden lg:block">Quality education is every child's right</span>
             <div className="flex items-center gap-3 border-l border-white/10 pl-4 ml-2">
               <Link href="#" className="hover:text-accent transition-colors"><Facebook size={10} /></Link>
               <Link href="#" className="hover:text-accent transition-colors"><Instagram size={10} /></Link>

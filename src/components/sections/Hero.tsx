@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -22,7 +21,7 @@ export function Hero() {
           <div className="lg:col-span-7 space-y-6 md:space-y-8 animate-in fade-in slide-in-from-left duration-700">
             <div className="inline-flex items-center gap-2 md:gap-3 px-3 py-1.5 md:px-6 md:py-2.5 rounded-full bg-primary/5 text-primary border border-primary/10">
               <Globe size={12} className="text-accent animate-spin-slow md:w-4 md:h-4" />
-              <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em]">Billion Hopes Philanthropic Fund</span>
+              <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em]">Quality Education for All</span>
             </div>
             
             <div className="space-y-4 md:space-y-6">

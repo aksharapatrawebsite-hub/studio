@@ -67,7 +67,7 @@ export function Footer() {
         </div>
 
         <div className="pt-8 border-t border-white/5 text-center text-[10px] font-medium text-slate-600 uppercase tracking-widest">
-          <p>© 2026 Akshara Patra Initiative. Flagship of The Billion Hopes Philanthropic Fund.</p>
+          <p>© 2026 Akshara Patra Initiative. Led by Smt. Revathi Kamath.</p>
         </div>
       </div>
     </footer>

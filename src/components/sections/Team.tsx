@@ -1,4 +1,3 @@
-
 import React from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -15,7 +14,7 @@ export function Team() {
     },
     {
       name: 'Dr. Dayaprasad G Kulkarni',
-      role: 'Founder & Director, BHPF',
+      role: 'Founder & Director',
       bio: 'Public health expert leading grassroots work in North East India and underserved regions.',
       image: PlaceHolderImages.find(img => img.id === 'dr-dayaprasad')!
     },

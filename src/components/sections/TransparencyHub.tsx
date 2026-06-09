@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -29,7 +28,7 @@ export function TransparencyHub() {
           <h2 className="text-[9px] md:text-[12px] font-bold text-accent uppercase tracking-[0.5em]">Accountable Stewardship</h2>
           <h3 className="font-headline text-3xl md:text-7xl font-bold text-primary italic leading-tight">My Commitment to <br className="hidden md:block" /> Radical Transparency</h3>
           <p className="text-base md:text-2xl text-slate-500 font-light leading-relaxed">
-            Operating under the stewardship of <strong>AarogyaSeva USA</strong> and BHPF, ensuring that every act of compassion builds a stronger, empowered nation.
+            Operating under the stewardship of <strong>AarogyaSeva USA</strong> and our dedicated initiative, ensuring that every act of compassion builds a stronger, empowered nation.
           </p>
         </div>
 

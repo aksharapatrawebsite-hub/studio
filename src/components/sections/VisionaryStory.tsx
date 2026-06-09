@@ -22,7 +22,6 @@ export function VisionaryStory() {
   ].filter(Boolean);
 
   const etmImg = PlaceHolderImages.find(img => img.id === 'etm-lab');
-  const legacyImg = PlaceHolderImages.find(img => img.id === 'visionary-legacy-image');
 
   const plugin = React.useRef(
     Autoplay({ delay: 4000, stopOnInteraction: true })
@@ -74,20 +73,6 @@ export function VisionaryStory() {
                 <p className="text-xs md:text-sm opacity-80 pt-4">
                   Supported by the 14-year legacy of the <strong>Billion Hopes Trust</strong> and the visionary leadership shared with Nithin and Nikhil Kamath (Zerodha), we continue to build a promise of educational excellence.
                 </p>
-                
-                {/* Image card for legacy documentation */}
-                <div className="relative rounded-2xl overflow-hidden shadow-lg border-2 border-white aspect-[16/9] bg-slate-50 group/legacy">
-                  {legacyImg && (
-                    <Image 
-                      src={legacyImg.imageUrl}
-                      alt={legacyImg.description}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover/legacy:scale-105"
-                      data-ai-hint={legacyImg.imageHint}
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent"></div>
-                </div>
               </div>
             </div>
           </div>

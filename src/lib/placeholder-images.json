@@ -21,7 +21,7 @@
     {
       "id": "why-akshara-patra",
       "description": "Smt. Revathi Kamath visiting rural schools",
-      "imageUrl": "https://lh3.googleusercontent.com/d/1fBA9wfze2YPqbjcFaES-vAQGaQixJoZd",
+      "imageUrl": "https://lh3.googleusercontent.com/d/1WHJ7dcT-UDajlTrpqfC7FtwTjKyf31kj",
       "imageHint": "visiting school"
     },
     {
@@ -299,6 +299,12 @@
       "description": "Anita Dasappa",
       "imageUrl": "https://picsum.photos/seed/anita/400/400",
       "imageHint": "volunteer woman"
+    },
+    {
+      "id": "naveen-krishna",
+      "description": "Naveen Krishna",
+      "imageUrl": "https://picsum.photos/seed/naveen/400/400",
+      "imageHint": "professional man"
     },
     {
       "id": "tamanna",

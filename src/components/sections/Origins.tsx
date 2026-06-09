@@ -11,7 +11,7 @@ export function Origins() {
       <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none bg-[url('https://picsum.photos/seed/globe-pattern/1920/1080')] bg-cover"></div>
       
       <div className="container mx-auto px-6 md:px-8 relative z-10 max-w-7xl">
-        <div className="grid lg:grid-cols-2 gap-12 md:gap-24 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 md:gap-24 items-start">
           <div className="space-y-8 md:space-y-12 animate-in fade-in slide-in-from-left duration-700">
             <div className="space-y-4 md:space-y-6">
               <h2 className="text-4xl md:text-7xl font-bold text-accent italic font-headline leading-tight">
@@ -30,7 +30,7 @@ export function Origins() {
 
               <div className="p-6 md:p-8 bg-white/5 border-l-4 border-accent rounded-r-2xl">
                 <p>
-                  Under the leadership of <strong>Revathi Kamath Madam</strong>, mother of Nithin Kamath and Nikhil Kamath of Zerodha, and in association & support of <strong>Billion Hopes Trust</strong>, which has been serving society for the past 14 years, we aim to build a transparent and scalable platform for educational transformation.
+                  Under the leadership of <strong>Revathi Kamath Madam</strong>, mother of Nithin Kamath and Nikhil Kamath of Zerodha, and in association & support of <strong>Billion Hopes Trust</strong>, which has been serving society for the past 14 years, and in collaboration with <strong>Anitha Dasappa, Dr. Dayaprasad, Navya Raju and Naveen Krishna</strong>, we aim to build a transparent and scalable platform for educational transformation.
                 </p>
               </div>
 
@@ -69,7 +69,7 @@ export function Origins() {
           <div className="relative animate-in fade-in slide-in-from-right duration-1000">
             <div className="relative aspect-[1200/600] rounded-2xl md:rounded-[2rem] overflow-hidden shadow-2xl border-[4px] md:border-[8px] border-white/10 bg-white/5 group">
               <Image 
-                src="https://drive.google.com/file/d/1WHJ7dcT-UDajlTrpqfC7FtwTjKyf31kj/view" 
+                src="https://lh3.googleusercontent.com/d/1WHJ7dcT-UDajlTrpqfC7FtwTjKyf31kj" 
                 alt="Smt. Revathi Kamath Visiting Rural Schools"
                 fill
                 className="object-cover transition-transform duration-1000 group-hover:scale-105"

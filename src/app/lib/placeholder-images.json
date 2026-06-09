@@ -302,6 +302,12 @@
       "imageHint": "volunteer woman"
     },
     {
+      "id": "naveen-krishna",
+      "description": "Naveen Krishna",
+      "imageUrl": "https://picsum.photos/seed/naveen/400/400",
+      "imageHint": "professional man"
+    },
+    {
       "id": "tamanna",
       "description": "A sketch representing Tamanna, the dedicated school builder",
       "imageUrl": "https://picsum.photos/seed/tamanna/600/400",

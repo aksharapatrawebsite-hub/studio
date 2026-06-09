@@ -1,3 +1,4 @@
+
 import React from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -6,12 +7,6 @@ import { Linkedin, Mail, Phone } from 'lucide-react';
 
 export function Team() {
   const team = [
-    {
-      name: 'Smt. Revathi Kamath',
-      role: 'Philanthropist, Environmentalist & Entrepreneur',
-      bio: 'Lifelong commitment to social upliftment and ecology, guiding the mission of Akshara Patra.',
-      image: PlaceHolderImages.find(img => img.id === 'revathi-kamath')!
-    },
     {
       name: 'Anitha Dasappa',
       role: 'Chief Operating Officer (COO)',
@@ -30,6 +25,12 @@ export function Team() {
       role: 'Architect & Sustainability',
       bio: 'Harvard GSD Specialist working on measurable impact and ecological school restoration.',
       image: PlaceHolderImages.find(img => img.id === 'navya-raju')!
+    },
+    {
+      name: 'Naveen Krishna',
+      role: 'Strategic Partnerships',
+      bio: 'Expert in fostering impactful collaborations and institutional growth for community empowerment.',
+      image: PlaceHolderImages.find(img => img.id === 'naveen-krishna')!
     }
   ];
 

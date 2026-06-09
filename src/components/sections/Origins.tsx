@@ -2,9 +2,13 @@
 "use client";
 
 import React from 'react';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export function Origins() {
+  const whyImg = PlaceHolderImages.find(img => img.id === 'why-akshara-patra');
+
   return (
     <section id="origins" className="py-16 md:py-32 bg-secondary text-white overflow-hidden relative">
       <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none bg-[url('https://picsum.photos/seed/globe-pattern/1920/1080')] bg-cover"></div>
@@ -17,11 +21,25 @@ export function Origins() {
             </h2>
           </div>
 
-          <div className="space-y-6 md:space-y-8 text-base md:text-xl font-light leading-relaxed opacity-95">
+          <div className="space-y-8 text-base md:text-xl font-light leading-relaxed opacity-95">
             <p>
               Over the years, during our visits to rural schools, we have witnessed the difficult realities faced by thousands of children—lack of quality education, inadequate infrastructure, shortage of teachers, absence of libraries and laboratories, poor sanitation facilities, and limited opportunities to realize their true potential.
             </p>
             
+            {/* Wide Image Card */}
+            {whyImg && (
+              <div className="relative w-full aspect-[2/1] rounded-2xl md:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/10 my-8 group">
+                <Image 
+                  src={whyImg.imageUrl} 
+                  alt={whyImg.description} 
+                  fill 
+                  className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                  data-ai-hint={whyImg.imageHint}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-secondary/40 via-transparent to-transparent"></div>
+              </div>
+            )}
+
             <p>
               Inspired by the remarkable work of Akshaya Patra in feeding millions of children, our vision is to create an educational movement that empowers lakhs of children through access to quality education, learning resources, and a nurturing environment.
             </p>

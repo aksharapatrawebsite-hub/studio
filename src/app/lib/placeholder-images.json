@@ -306,6 +306,12 @@
       "description": "Rural students in a modern ETM (Education Technology Matters) lab",
       "imageUrl": "https://lh3.googleusercontent.com/d/1mkBYnLEu7eqkkghg-8jTSf7kX0pUXSEz",
       "imageHint": "students computer"
+    },
+    {
+      "id": "visionary-legacy-image",
+      "description": "School children and legacy impact",
+      "imageUrl": "https://lh3.googleusercontent.com/d/12Li46aS7x8JwZOOy5locdbsadOnOp_j_",
+      "imageHint": "school children"
     }
   ]
 }

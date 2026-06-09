@@ -22,14 +22,16 @@ export function Origins() {
       <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none bg-[url('https://picsum.photos/seed/globe-pattern/1920/1080')] bg-cover"></div>
       
       <div className="container mx-auto px-6 md:px-8 relative z-10 max-w-7xl">
-        <div className="grid lg:grid-cols-2 gap-12 md:gap-24 items-start">
-          <div className="space-y-8 md:space-y-12 animate-in fade-in slide-in-from-left duration-700">
-            <div className="space-y-4 md:space-y-6">
-              <h2 className="text-4xl md:text-7xl font-bold text-accent italic font-headline leading-tight">
-                Why Akshara Patra?
-              </h2>
-            </div>
+        {/* Centered Title */}
+        <div className="text-center mb-16 md:mb-24 animate-in fade-in slide-in-from-top duration-700">
+          <h2 className="text-4xl md:text-7xl font-bold text-accent italic font-headline leading-tight">
+            Why Akshara Patra?
+          </h2>
+        </div>
 
+        <div className="grid lg:grid-cols-2 gap-12 md:gap-24 items-start">
+          {/* Left Column: Write-up */}
+          <div className="space-y-8 md:space-y-12 animate-in fade-in slide-in-from-left duration-700">
             <div className="space-y-8 text-base md:text-xl font-light leading-relaxed opacity-95">
               <p>
                 Over the years, during our visits to rural schools, we have witnessed the difficult realities faced by thousands of children—lack of quality education, inadequate infrastructure, shortage of teachers, absence of libraries and laboratories, poor sanitation facilities, and limited opportunities to realize their true potential.
@@ -77,8 +79,9 @@ export function Origins() {
             </div>
           </div>
 
-          <div className="relative animate-in fade-in slide-in-from-right duration-1000 lg:pt-16">
-            <div className="relative aspect-[1200/600] rounded-2xl md:rounded-[2rem] overflow-hidden shadow-2xl border-[4px] md:border-[8px] border-white/10 bg-white/5 group mb-10">
+          {/* Right Column: Image and Team (Shifted down) */}
+          <div className="relative animate-in fade-in slide-in-from-right duration-1000 lg:pt-24">
+            <div className="relative aspect-[1200/600] rounded-2xl md:rounded-[2rem] overflow-hidden shadow-2xl border-[4px] md:border-[8px] border-white/10 bg-white/5 group mb-12">
               <Image 
                 src="https://lh3.googleusercontent.com/d/1WHJ7dcT-UDajlTrpqfC7FtwTjKyf31kj" 
                 alt="Smt. Revathi Kamath Visiting Rural Schools"

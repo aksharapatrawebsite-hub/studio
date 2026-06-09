@@ -15,8 +15,9 @@ export function VisionaryStory() {
       <div className="absolute top-0 right-0 w-1/4 h-full bg-slate-50 -skew-x-12 translate-x-1/2"></div>
       
       <div className="container mx-auto px-6 md:px-8 relative z-10 max-w-7xl">
-        <div className="grid lg:grid-cols-2 gap-12 md:gap-24 items-start">
-          <div className="space-y-8 md:space-y-10 pt-4 md:pt-10">
+        <div className="grid lg:grid-cols-12 gap-12 md:gap-24 items-start">
+          {/* Text content - taking more space */}
+          <div className="lg:col-span-8 space-y-8 md:space-y-10 pt-4 md:pt-10">
             <div className="space-y-3 md:space-y-4">
               <h2 className="text-[10px] font-bold text-accent uppercase tracking-[0.5em]">The Inspiration</h2>
               <h3 className="font-headline text-3xl md:text-5xl font-bold text-primary leading-tight">
@@ -60,11 +61,12 @@ export function VisionaryStory() {
             </div>
           </div>
 
-          <div className="relative group lg:pt-32 transition-transform duration-700 space-y-8 md:space-y-12">
+          {/* Image content - taking less space */}
+          <div className="lg:col-span-4 relative group lg:pt-32 transition-transform duration-700 space-y-8 md:space-y-12">
             <div className="relative">
               <div className="absolute -inset-3 md:-inset-4 border border-slate-100 translate-x-4 translate-y-4 md:translate-x-6 md:translate-y-6 -z-10 rounded-xl transition-transform duration-500 group-hover:translate-x-3 group-hover:translate-y-3"></div>
               
-              <div className="w-full relative rounded-xl overflow-hidden shadow-xl border-[6px] md:border-[12px] border-white bg-slate-100 aspect-[1600/983]">
+              <div className="w-full relative rounded-xl overflow-hidden shadow-xl border-[6px] md:border-[10px] border-white bg-slate-100 aspect-[1600/983]">
                 {legacyImg && (
                   <Image 
                     src={legacyImg.imageUrl} 
@@ -76,9 +78,9 @@ export function VisionaryStory() {
                 )}
               </div>
 
-              <div className="absolute -bottom-4 -right-4 md:-bottom-8 md:-right-8 bg-accent text-white p-5 md:p-8 shadow-xl max-w-[200px] md:max-w-xs rounded-2xl z-20">
-                 <p className="text-[8px] md:text-[9px] font-black uppercase tracking-widest mb-1 md:mb-2">Our Goal for 2027</p>
-                 <p className="text-sm md:text-lg font-light opacity-90 leading-tight">To empower <span className="font-bold text-white underline decoration-white/30 underline-offset-4">1 Lakh Students</span> globally.</p>
+              <div className="absolute -bottom-4 -right-4 md:-bottom-8 md:-right-8 bg-accent text-white p-4 md:p-6 shadow-xl max-w-[160px] md:max-w-[220px] rounded-2xl z-20">
+                 <p className="text-[7px] md:text-[8px] font-black uppercase tracking-widest mb-1 md:mb-1.5">Our Goal for 2027</p>
+                 <p className="text-xs md:text-base font-light opacity-90 leading-tight">Empower <span className="font-bold text-white underline decoration-white/30 underline-offset-4">1 Lakh Students</span> globally.</p>
               </div>
             </div>
 
@@ -96,13 +98,13 @@ export function VisionaryStory() {
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent md:opacity-0 group-hover/etm:opacity-100 transition-opacity"></div>
                 <div className="absolute bottom-3 left-3 right-3 text-white md:opacity-0 group-hover/etm:opacity-100 transition-opacity">
                   <div className="flex items-center gap-2">
-                    <Monitor className="w-4 h-4 text-accent" />
-                    <span className="text-[8px] md:text-[10px] font-black uppercase tracking-widest">ETM Lab Initiative</span>
+                    <Monitor className="w-3.5 h-3.5 text-accent" />
+                    <span className="text-[7px] md:text-[8px] font-black uppercase tracking-widest">ETM Lab Initiative</span>
                   </div>
                 </div>
               </div>
-              <div className="absolute -top-3 -left-3 md:-top-4 md:-left-4 w-10 h-10 md:w-12 md:h-12 bg-white rounded-lg md:rounded-xl shadow-md flex items-center justify-center text-primary z-10 border border-slate-100">
-                <Monitor className="w-5 h-5 md:w-6 md:h-6" />
+              <div className="absolute -top-3 -left-3 md:-top-4 md:-left-4 w-8 h-8 md:w-10 md:h-10 bg-white rounded-lg md:rounded-xl shadow-md flex items-center justify-center text-primary z-10 border border-slate-100">
+                <Monitor className="w-4 h-4 md:w-5 md:h-5" />
               </div>
             </div>
           </div>

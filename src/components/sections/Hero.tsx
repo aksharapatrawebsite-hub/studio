@@ -24,7 +24,7 @@ export function Hero() {
             <div className="space-y-4 md:space-y-6">
               <h1 className="font-headline text-3xl md:text-5xl lg:text-6xl font-bold leading-[1.2] md:leading-[1.1] text-secondary">
                 Quality education <br className="hidden sm:block" />
-                <span className="text-primary italic font-normal underline decoration-accent decoration-2 underline-offset-8">is every child's right.</span>
+                <span className="text-primary italic font-normal">is every child's right.</span>
               </h1>
               <p className="text-sm md:text-xl text-slate-500 font-light leading-relaxed border-l-4 border-accent pl-4 md:pl-10 max-w-2xl">
                 Providing quality education for underserved rural communities to realize their true potential. One child. One family. One generation at a time.

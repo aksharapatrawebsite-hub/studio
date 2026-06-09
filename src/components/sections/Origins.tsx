@@ -3,9 +3,20 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, Users } from 'lucide-react';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export function Origins() {
+  const teamPhotos = [
+    { id: 'anita-dasappa', name: 'Anitha' },
+    { id: 'dr-dayaprasad', name: 'Dayaprasad' },
+    { id: 'navya-raju', name: 'Navya' },
+    { id: 'naveen-krishna', name: 'Naveen' }
+  ].map(member => ({
+    ...member,
+    img: PlaceHolderImages.find(img => img.id === member.id)
+  }));
+
   return (
     <section id="origins" className="py-16 md:py-32 bg-secondary text-white overflow-hidden relative">
       <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none bg-[url('https://picsum.photos/seed/globe-pattern/1920/1080')] bg-cover"></div>
@@ -30,7 +41,7 @@ export function Origins() {
 
               <div className="p-6 md:p-8 bg-white/5 border-l-4 border-accent rounded-r-2xl">
                 <p>
-                  Under the leadership of <strong>Revathi Kamath Madam</strong>, mother of Nithin Kamath and Nikhil Kamath of Zerodha, and in association & support of <strong>Billion Hopes Trust</strong>, which has been serving society for the past 14 years, and in collaboration with <strong>Anitha Dasappa, Dr. Dayaprasad, Navya Raju and Naveen Krishna</strong>, we aim to build a transparent and scalable platform for educational transformation.
+                  Under the leadership of <strong>Revathi Kamath Madam</strong>, mother of Nithin Kamath and Nikhil Kamath of Zerodha, and in collaboration with <strong>Anitha Dasappa, Dr. Dayaprasad, Navya Raju and Naveen Krishna</strong>, and in association & support of <strong>Billion Hopes Trust</strong>, which has been serving society for the past 14 years, we aim to build a transparent and scalable platform for educational transformation.
                 </p>
               </div>
 
@@ -66,8 +77,8 @@ export function Origins() {
             </div>
           </div>
 
-          <div className="relative animate-in fade-in slide-in-from-right duration-1000">
-            <div className="relative aspect-[1200/600] rounded-2xl md:rounded-[2rem] overflow-hidden shadow-2xl border-[4px] md:border-[8px] border-white/10 bg-white/5 group">
+          <div className="relative animate-in fade-in slide-in-from-right duration-1000 lg:pt-16">
+            <div className="relative aspect-[1200/600] rounded-2xl md:rounded-[2rem] overflow-hidden shadow-2xl border-[4px] md:border-[8px] border-white/10 bg-white/5 group mb-10">
               <Image 
                 src="https://lh3.googleusercontent.com/d/1WHJ7dcT-UDajlTrpqfC7FtwTjKyf31kj" 
                 alt="Smt. Revathi Kamath Visiting Rural Schools"
@@ -75,10 +86,38 @@ export function Origins() {
                 className="object-cover transition-transform duration-1000 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-secondary/40 to-transparent"></div>
+              <div className="absolute bottom-4 left-4 bg-accent text-white px-3 py-1 rounded text-[8px] font-black uppercase tracking-widest shadow-lg">
+                On-Site documentation
+              </div>
             </div>
-            <div className="absolute -bottom-6 -left-6 bg-accent text-white p-4 md:p-6 rounded-xl shadow-xl z-20 hidden md:block">
-              <p className="text-[10px] font-black uppercase tracking-widest mb-1">On-Site Record</p>
-              <p className="text-sm font-light italic">Building a platform for <br/> measurable transformation.</p>
+
+            <div className="space-y-6 animate-in slide-in-from-bottom duration-1000 delay-500">
+              <div className="flex items-center gap-3 text-accent border-b border-white/10 pb-4">
+                <Users size={16} />
+                <span className="text-[10px] font-black uppercase tracking-[0.2em]">Our Team on the Ground</span>
+              </div>
+              <div className="grid grid-cols-4 gap-3 md:gap-4">
+                {teamPhotos.map((member, i) => (
+                  <div key={member.id} className="space-y-2 group cursor-default">
+                    <div className="relative aspect-square rounded-xl overflow-hidden border-2 border-white/10 group-hover:border-accent transition-colors shadow-lg">
+                      {member.img ? (
+                        <Image 
+                          src={member.img.imageUrl} 
+                          alt={member.name} 
+                          fill 
+                          className="object-cover transition-transform group-hover:scale-110"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-white/5 flex items-center justify-center text-accent/30 font-bold text-[8px]">PHOTO</div>
+                      )}
+                    </div>
+                    <p className="text-[8px] md:text-[9px] font-bold text-center opacity-60 group-hover:opacity-100 transition-opacity uppercase tracking-widest">{member.name}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[9px] md:text-[10px] text-slate-400 italic text-center md:text-left">
+                Providing strategic leadership and building sustainable learning ecosystems.
+              </p>
             </div>
           </div>
         </div>

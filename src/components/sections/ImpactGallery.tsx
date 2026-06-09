@@ -102,10 +102,6 @@ export function ImpactGallery() {
           {schools.map((school, idx) => (
             <div key={school.id} id={school.id} className="scroll-mt-40 md:scroll-mt-60">
               <div className="mb-8 md:mb-20 space-y-3">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/5 border border-primary/10 text-primary">
-                  <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></div>
-                  <span className="text-[9px] md:text-[11px] font-black uppercase tracking-[0.2em]">Pilot Program site</span>
-                </div>
                 <h4 className="font-headline text-2xl md:text-6xl font-bold text-secondary">{school.name}</h4>
                 <div className="w-16 md:w-32 h-1 md:h-1.5 bg-accent rounded-full"></div>
               </div>

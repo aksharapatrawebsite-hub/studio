@@ -206,6 +206,12 @@
       "imageHint": "painting building"
     },
     {
+      "id": "besse-wip-4",
+      "description": "Bessegarhalli School image WIP 4",
+      "imageUrl": "https://picsum.photos/seed/b-w4/800/600",
+      "imageHint": "plumbing work"
+    },
+    {
       "id": "besse-after-1",
       "description": "Bessegarhalli School image 7",
       "imageUrl": "https://picsum.photos/seed/b-a1/800/600",

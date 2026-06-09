@@ -25,7 +25,9 @@ export function ImpactGallery() {
             getImg('halegeri-before-3'),
             getImg('halegeri-before-4'),
             getImg('halegeri-before-5'),
-            getImg('halegeri-before-6')
+            getImg('halegeri-before-6'),
+            getImg('halegeri-before-1'), // Repeating for demo of 8-image layout if needed
+            getImg('halegeri-before-2')
           ]
         },
         {
@@ -34,7 +36,7 @@ export function ImpactGallery() {
           images: [
             getImg('halegeri-wip-1'), getImg('halegeri-wip-2'), getImg('halegeri-wip-3'),
             getImg('halegeri-wip-4'), getImg('halegeri-wip-5'), getImg('halegeri-wip-6'),
-            getImg('halegeri-wip-7'), getImg('halegeri-wip-8'), getImg('halegeri-wip-9')
+            getImg('halegeri-wip-7'), getImg('halegeri-wip-8')
           ]
         },
         {
@@ -43,7 +45,7 @@ export function ImpactGallery() {
           images: [
             getImg('halegeri-after-1'), getImg('halegeri-after-2'), getImg('halegeri-after-3'),
             getImg('halegeri-after-4'), getImg('halegeri-after-5'), getImg('halegeri-after-6'),
-            getImg('halegeri-after-7'), getImg('halegeri-after-8'), getImg('halegeri-after-9')
+            getImg('halegeri-after-7'), getImg('halegeri-after-8')
           ]
         }
       ]
@@ -55,7 +57,7 @@ export function ImpactGallery() {
       images: [
         getImg('besse-before-1'), getImg('besse-before-2'), getImg('besse-before-3'),
         getImg('besse-wip-1'), getImg('besse-wip-2'), getImg('besse-wip-3'),
-        getImg('besse-after-1'), getImg('besse-after-2'), getImg('besse-after-3')
+        getImg('besse-wip-4'), getImg('besse-after-1')
       ]
     },
     {
@@ -65,14 +67,14 @@ export function ImpactGallery() {
       images: [
         getImg('naga-before-1'), getImg('naga-before-2'), getImg('naga-before-3'),
         getImg('naga-wip-1'), getImg('naga-wip-2'), getImg('naga-wip-3'),
-        getImg('naga-after-1'), getImg('naga-after-2'), getImg('naga-after-3')
+        getImg('naga-after-1'), getImg('naga-after-2')
       ]
     }
   ];
 
   return (
     <section id="impact" className="py-12 md:py-28 bg-slate-50 relative scroll-mt-20">
-      <div className="container mx-auto px-4 md:px-8 max-w-[1600px]">
+      <div className="container mx-auto px-4 md:px-8 max-w-7xl">
         <div className="max-w-4xl mb-8 md:mb-16 space-y-4 md:space-y-6 animate-in fade-in slide-in-from-bottom duration-700">
           <div className="flex items-center gap-2 md:gap-3 text-primary mb-2 md:mb-4">
             <LayoutGrid size={18} className="text-accent md:w-6 md:h-6" />
@@ -80,7 +82,7 @@ export function ImpactGallery() {
           </div>
           <h3 className="font-headline text-3xl md:text-6xl font-bold text-primary italic leading-tight">Project Visual Records</h3>
           <p className="text-base md:text-xl text-slate-500 font-light leading-relaxed">
-            Witness the exhaustive journey of our school restoration pilots. 6 images per row display for optimized documentation review.
+            Witness the exhaustive journey of our school restoration pilots. 4 images per row display for optimized documentation review.
           </p>
         </div>
 
@@ -115,7 +117,7 @@ export function ImpactGallery() {
                         <h6 className="font-headline text-lg md:text-2xl font-bold text-secondary leading-tight">{section.subtitle}</h6>
                       </div>
 
-                      <div className="grid gap-2 md:gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+                      <div className="grid gap-3 md:gap-4 grid-cols-2 md:grid-cols-4">
                         {section.images.map((img, i) => (
                           <ImageCard key={i} img={img} />
                         ))}
@@ -124,7 +126,7 @@ export function ImpactGallery() {
                   ))}
                 </div>
               ) : (
-                <div className="grid gap-2 md:gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+                <div className="grid gap-3 md:gap-4 grid-cols-2 md:grid-cols-4">
                   {school.images?.map((img, i) => (
                     <ImageCard key={i} img={img} />
                   ))}
@@ -152,7 +154,7 @@ export function ImpactGallery() {
 
 function ImageCard({ img }: { img: any }) {
   return (
-    <div className="group relative aspect-square rounded-lg md:rounded-xl overflow-hidden shadow-sm border border-white bg-slate-100 transition-all duration-500 hover:shadow-lg hover:-translate-y-1">
+    <div className="group relative aspect-[4/3] rounded-xl overflow-hidden shadow-sm border border-white bg-slate-100 transition-all duration-500 hover:shadow-lg hover:-translate-y-1">
       {img?.imageUrl ? (
         <Image 
           src={img.imageUrl}
@@ -162,15 +164,15 @@ function ImageCard({ img }: { img: any }) {
           data-ai-hint={img.imageHint}
         />
       ) : (
-        <div className="w-full h-full flex items-center justify-center text-slate-400 bg-slate-100 border border-dashed border-slate-200 rounded-lg p-2 text-center">
+        <div className="w-full h-full flex items-center justify-center text-slate-400 bg-slate-100 border border-dashed border-slate-200 rounded-xl p-2 text-center">
           <span className="text-[7px] font-black uppercase tracking-widest opacity-60">Pending</span>
         </div>
       )}
       {img?.imageUrl && (
         <>
           <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
-          <div className="absolute bottom-2 left-2 right-2 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 delay-75">
-            <p className="text-[7px] font-bold text-white uppercase tracking-wider line-clamp-2">{img?.description}</p>
+          <div className="absolute bottom-3 left-3 right-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 delay-75">
+            <p className="text-[9px] font-bold text-white uppercase tracking-wider line-clamp-2">{img?.description}</p>
           </div>
         </>
       )}

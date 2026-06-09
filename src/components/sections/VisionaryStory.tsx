@@ -16,7 +16,7 @@ export function VisionaryStory() {
       
       <div className="container mx-auto px-6 md:px-8 relative z-10 max-w-7xl">
         <div className="grid lg:grid-cols-12 gap-12 md:gap-24 items-start">
-          {/* Text content - taking more space */}
+          {/* Text content */}
           <div className="lg:col-span-8 space-y-8 md:space-y-10 pt-4 md:pt-10">
             <div className="space-y-3 md:space-y-4">
               <h2 className="text-[10px] font-bold text-accent uppercase tracking-[0.5em]">The Inspiration</h2>
@@ -61,7 +61,7 @@ export function VisionaryStory() {
             </div>
           </div>
 
-          {/* Image content - taking less space */}
+          {/* Image content */}
           <div className="lg:col-span-4 relative group lg:pt-32 transition-transform duration-700 space-y-8 md:space-y-12">
             <div className="relative">
               <div className="absolute -inset-3 md:-inset-4 border border-slate-100 translate-x-4 translate-y-4 md:translate-x-6 md:translate-y-6 -z-10 rounded-xl transition-transform duration-500 group-hover:translate-x-3 group-hover:translate-y-3"></div>

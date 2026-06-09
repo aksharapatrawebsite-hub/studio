@@ -5,7 +5,7 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 
 export function Hero() {
@@ -22,6 +22,10 @@ export function Hero() {
           <div className="lg:col-span-7 space-y-6 md:space-y-8 animate-in fade-in slide-in-from-left duration-700">
             
             <div className="space-y-4 md:space-y-6">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/5 text-primary border border-primary/10 mb-2">
+                <Sparkles size={12} className="text-accent" />
+                <span className="text-[10px] font-black uppercase tracking-[0.2em]">Quality Education for All</span>
+              </div>
               <h1 className="font-headline text-3xl md:text-5xl lg:text-6xl font-bold leading-[1.2] md:leading-[1.1] text-secondary">
                 Quality education <br className="hidden sm:block" />
                 <span className="text-primary italic font-normal">is every child's right.</span>

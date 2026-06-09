@@ -1,6 +1,6 @@
 import React from 'react';
 import { Logo } from '../Logo';
-import { Facebook, Instagram, Mail, Phone, MapPin } from 'lucide-react';
+import { Facebook, Instagram, Mail, Phone, MapPin, Twitter } from 'lucide-react';
 import Link from 'next/link';
 
 export function Footer() {
@@ -19,6 +19,9 @@ export function Footer() {
               </Link>
               <Link href="#" className="w-9 h-9 rounded-md bg-white/5 flex items-center justify-center hover:bg-accent transition-colors border border-white/10">
                 <Instagram className="w-4 h-4" />
+              </Link>
+              <Link href="#" className="w-9 h-9 rounded-md bg-white/5 flex items-center justify-center hover:bg-accent transition-colors border border-white/10">
+                <Twitter className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -39,7 +42,8 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <Phone className="w-3.5 h-3.5 mt-1 text-slate-500" />
                 <div>
-                  <p>8082188589 / 3127858867</p>
+                  <p className="font-bold text-white/90">Anitha Dasappa (COO)</p>
+                  <p>+1 (312) 785-8867</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">

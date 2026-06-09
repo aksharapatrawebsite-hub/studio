@@ -1,10 +1,9 @@
-
 "use client";
 
 import React, { useState } from 'react';
 import { Logo } from './Logo';
 import { Button } from '@/components/ui/button';
-import { Menu, X, Phone, ShieldCheck } from 'lucide-react';
+import { Menu, X, Phone, ShieldCheck, Facebook, Instagram, Twitter } from 'lucide-react';
 import Link from 'next/link';
 
 export function Navbar() {
@@ -19,14 +18,25 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-slate-100 shadow-sm">
-      {/* Top utility bar - Hidden on small mobile */}
+      {/* Top utility bar */}
       <div className="hidden md:flex h-8 bg-secondary text-white items-center px-4 md:px-8 text-[8px] font-bold uppercase tracking-[0.2em]">
         <div className="container mx-auto flex justify-between items-center max-w-7xl">
           <div className="flex items-center gap-4 md:gap-6">
-            <span className="flex items-center gap-2 opacity-90"><Phone size={9} className="text-accent" /> NRI: +1 808 218 8589</span>
-            <span className="flex items-center gap-2 opacity-90"><ShieldCheck size={9} className="text-accent" /> 80G Tax Exempt</span>
+            <span className="flex items-center gap-2 opacity-90">
+              <Phone size={9} className="text-accent" /> +1 (312) 785-8867
+            </span>
+            <span className="flex items-center gap-2 opacity-90">
+              <ShieldCheck size={9} className="text-accent" /> 80G Tax Exempt
+            </span>
           </div>
-          <span className="text-accent font-black hidden sm:block">Revathi Kamath & Billion Hopes Initiative</span>
+          <div className="flex items-center gap-4">
+            <span className="text-accent font-black hidden lg:block">Revathi Kamath & Billion Hopes Initiative</span>
+            <div className="flex items-center gap-3 border-l border-white/10 pl-4 ml-2">
+              <Link href="#" className="hover:text-accent transition-colors"><Facebook size={10} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Instagram size={10} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Twitter size={10} /></Link>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -89,6 +99,11 @@ export function Navbar() {
               <Button variant="outline" className="w-full h-14 rounded-xl text-base" onClick={() => setIsMobileMenuOpen(false)}>
                 Sponsor Program
               </Button>
+            </div>
+            <div className="pt-8 flex justify-center gap-8 border-t border-slate-100 mt-auto pb-8">
+              <Link href="#" className="text-primary"><Facebook size={24} /></Link>
+              <Link href="#" className="text-primary"><Instagram size={24} /></Link>
+              <Link href="#" className="text-primary"><Twitter size={24} /></Link>
             </div>
           </div>
         </div>

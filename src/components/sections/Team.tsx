@@ -2,27 +2,28 @@ import React from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent } from '@/components/ui/card';
-import { Linkedin, Mail } from 'lucide-react';
+import { Linkedin, Mail, Phone } from 'lucide-react';
 
 export function Team() {
   const team = [
     {
       name: 'Smt. Revathi Kamath',
       role: 'Philanthropist, Environmentalist & Entrepreneur',
-      bio: 'Lifelong commitment to social upliftment and ecology, guiding the mission of Akshara-Patra.',
+      bio: 'Lifelong commitment to social upliftment and ecology, guiding the mission of Akshara Patra.',
       image: PlaceHolderImages.find(img => img.id === 'revathi-kamath')!
+    },
+    {
+      name: 'Anitha Dasappa',
+      role: 'Chief Operating Officer (COO)',
+      bio: 'Environmental Engineer with over 25 years of experience. Strategic leader dedicated to building inclusive, sustainable learning ecosystems alongside founder Mrs. Revathi Kamath.',
+      image: PlaceHolderImages.find(img => img.id === 'anita-dasappa')!,
+      phone: '+1 (312) 785-8867'
     },
     {
       name: 'Dr. Dayaprasad G Kulkarni',
       role: 'Founder & Director',
       bio: 'Public health expert leading grassroots work in North East India and underserved regions.',
       image: PlaceHolderImages.find(img => img.id === 'dr-dayaprasad')!
-    },
-    {
-      name: 'Anita Dasappa',
-      role: 'Project Coordinator',
-      bio: 'Environmental Engineer with the City of Chicago, building a deeply accountable movement.',
-      image: PlaceHolderImages.find(img => img.id === 'anita-dasappa')!
     },
     {
       name: 'Navya Raju',
@@ -55,19 +56,26 @@ export function Team() {
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                     data-ai-hint={member.image.imageHint}
                   />
-                  <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
-                    <button className="p-2 bg-white rounded-full text-primary hover:bg-accent hover:text-white transition-colors">
-                      <Linkedin className="w-5 h-5" />
-                    </button>
-                    <button className="p-2 bg-white rounded-full text-primary hover:bg-accent hover:text-white transition-colors">
-                      <Mail className="w-5 h-5" />
-                    </button>
+                  <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-4">
+                    <div className="flex gap-4">
+                      <button className="p-2 bg-white rounded-full text-primary hover:bg-accent hover:text-white transition-colors">
+                        <Linkedin className="w-5 h-5" />
+                      </button>
+                      <button className="p-2 bg-white rounded-full text-primary hover:bg-accent hover:text-white transition-colors">
+                        <Mail className="w-5 h-5" />
+                      </button>
+                    </div>
+                    {member.phone && (
+                      <div className="px-4 py-2 bg-white rounded-full text-[10px] font-bold text-primary flex items-center gap-2">
+                        <Phone size={12} /> {member.phone}
+                      </div>
+                    )}
                   </div>
                 </div>
                 <div className="p-6 space-y-2 text-center">
                   <h4 className="font-headline text-xl font-bold text-primary">{member.name}</h4>
                   <p className="text-[10px] font-bold text-accent uppercase tracking-widest leading-tight h-8 flex items-center justify-center">{member.role}</p>
-                  <p className="text-sm text-muted-foreground font-light line-clamp-2">{member.bio}</p>
+                  <p className="text-sm text-muted-foreground font-light line-clamp-3">{member.bio}</p>
                 </div>
               </CardContent>
             </Card>

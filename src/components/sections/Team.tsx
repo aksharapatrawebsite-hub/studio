@@ -10,7 +10,7 @@ export function Team() {
     {
       name: 'Anitha Dasappa',
       role: 'Chief Operating Officer (COO)',
-      bio: 'Environmental Engineer with over 25 years of experience. Strategic leader dedicated to building inclusive, sustainable learning ecosystems alongside founder Mrs. Revathi Kamath.',
+      bio: 'Environmental Engineer with over 25 years of experience across both the government and non-government sectors. She is a dedicated education advocate committed to advancing equitable opportunities and empowering communities through education, guided by the belief that it is a powerful driver of social transformation and sustainable development. Working alongside founder Mrs. Revathi Kamath, she provides strategic leadership in expanding educational initiatives.',
       image: PlaceHolderImages.find(img => img.id === 'anita-dasappa')!,
       phone: '+1 (312) 785-8867'
     },

@@ -1,11 +1,10 @@
-
 "use client";
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Bar, BarChart, XAxis, YAxis, ResponsiveContainer, Cell, Tooltip } from 'recharts';
-import { ShieldCheck, FileText, TrendingUp, Users, ClipboardCheck, Lock, Target, Heart } from 'lucide-react';
+import { ShieldCheck, FileText, TrendingUp, Users, ClipboardCheck, Target, Heart } from 'lucide-react';
 
 export function TransparencyHub() {
   const chartData = [
@@ -29,7 +28,7 @@ export function TransparencyHub() {
           <h2 className="text-[9px] md:text-[12px] font-bold text-accent uppercase tracking-[0.4em] md:tracking-[0.5em]">Accountable Stewardship</h2>
           <h3 className="font-headline text-3xl sm:text-5xl md:text-7xl font-bold text-primary italic leading-tight">My Commitment to <br className="hidden md:block" /> Radical Transparency</h3>
           <p className="text-sm md:text-2xl text-slate-500 font-light leading-relaxed px-2">
-            Operating under the stewardship of <strong>AarogyaSeva USA</strong> and our dedicated initiative, ensuring that every act of compassion builds a stronger, empowered nation.
+            Operating under the stewardship of the <strong>AarogyaSeva Foundation</strong>, ensuring that every act of compassion builds a stronger, empowered nation through institutional accountability.
           </p>
         </div>
 

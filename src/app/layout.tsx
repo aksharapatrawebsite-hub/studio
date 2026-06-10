@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: 'Akshara Patra - Champion of Education',
-  description: 'A flagship initiative led by Smt. Revathi Kamath for social upliftment and quality education.',
+  description: 'A flagship initiative led by Smt. Revathi Kamath, philanthropist, environmentalist, and renowned landscaper, supported by the 14-year legacy of the AarogyaSeva Foundation.',
 };
 
 export default function RootLayout({

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -30,17 +29,17 @@ export function VisionaryStory() {
                 <span className="text-3xl sm:text-4xl md:text-5xl font-headline text-primary block md:inline mb-2 md:mb-0 mr-2 md:mr-3 leading-tight">
                   I am Revathi Kamath,
                 </span>
-                for the past six years, I have been dedicated to transforming rural education by improving learning environments and creating better opportunities for students in aided and government schools across Karnataka.
+                philanthropist, environmentalist, and renowned landscaper. For the past six years, I have been dedicated to transforming rural education by improving learning environments and creating better opportunities for students across Karnataka.
               </p>
               <p>
-                Believing that quality education is the foundation of a stronger society, my focus has been on upgrading school infrastructure through the construction of toilets, improved sanitation facilities, classroom repairs, clean drinking water systems, playground development, and the provision of sports equipment.
+                Believing that quality education is the foundation of a stronger society, my focus has been on upgrading school infrastructure through the construction of toilets, improved sanitation facilities, classroom repairs, clean drinking water systems, and the provision of modern sports equipment.
               </p>
 
               <p>
-                Recognizing the importance of technology in modern learning, I have introduced computer education, digital classrooms, STEM laboratories, and <strong>ETM (Education Technology Matters)</strong> labs, ensuring that rural students have access to the same educational tools and opportunities available in urban areas.
+                Recognizing the importance of technology in modern learning, I have introduced computer education, digital classrooms, and <strong>ETM (Education Technology Matters)</strong> labs, ensuring that rural students have access to the same educational tools available in urban areas.
               </p>
               
-              <div className="bg-primary text-white p-6 md:p-10 rounded-2xl md:rounded-3xl shadow-xl relative overflow-hidden text-center md:text-left">
+              <div className="bg-primary text-white p-6 md:p-10 rounded-2xl md:rounded-3xl shadow-xl relative overflow-hidden text-center md:text-left mx-auto md:mx-0 max-w-2xl">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
                 <p className="italic text-lg sm:text-xl md:text-2xl relative z-10 font-headline leading-relaxed">
                   "Every child deserves access to quality education, regardless of where they are born. We bridge the gap with knowledge, skills, and confidence."
@@ -50,7 +49,7 @@ export function VisionaryStory() {
                     <div className="hidden md:block h-px w-8 bg-accent"></div>
                     <div className="flex flex-col">
                       <span className="text-[10px] font-bold uppercase tracking-widest text-accent">Smt. Revathi Kamath</span>
-                      <span className="text-[8px] font-medium uppercase tracking-[0.15em] text-accent/70 mt-1">Philanthropist, Environmentalist & Entrepreneur</span>
+                      <span className="text-[8px] font-medium uppercase tracking-[0.15em] text-accent/70 mt-1">Philanthropist, Environmentalist & Renowned Landscaper</span>
                     </div>
                   </div>
                 </div>
@@ -58,7 +57,7 @@ export function VisionaryStory() {
 
               <div className="space-y-4 pt-4 md:pt-6">
                 <p className="text-xs sm:text-sm opacity-80 leading-relaxed italic border-l-0 md:border-l-2 border-slate-100 pl-0 md:pl-4 text-center md:text-left">
-                  Smt. Revathi Kamath, the proud mother of Nithin and Nikhil Kamath (Zerodha), leads this mission supported by the 14-year legacy of the <strong>Billion Hopes Trust</strong>, as we continue to build a promise of educational excellence.
+                  Smt. Revathi Kamath, the proud mother of Nithin and Nikhil Kamath (Zerodha), leads this mission supported by the 14-year legacy of the <strong>AarogyaSeva Foundation</strong>.
                 </p>
               </div>
             </div>

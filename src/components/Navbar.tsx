@@ -56,28 +56,29 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-slate-100 shadow-sm">
-      {/* Top Bar - Optimized height and font size for legibility */}
-      <div className="flex h-10 md:h-14 bg-secondary text-white items-center px-4 md:px-8 text-[11px] md:text-[13px] font-black uppercase tracking-[0.1em] md:tracking-[0.2em]">
-        <div className="container mx-auto flex justify-between items-center max-w-7xl">
-          <div className="flex items-center gap-3 md:gap-10">
-            <span className="flex items-center gap-1.5 md:gap-2 opacity-95">
-              <Phone size={12} className="text-accent md:w-[14px]" /> <span className="hidden xs:inline">+1 (312) 785-8867</span><span className="xs:hidden">Call Us</span>
+      {/* Top Bar - Enhanced for Mobile & Desktop visibility */}
+      <div className="bg-secondary text-white min-h-[44px] md:min-h-[56px] flex items-center py-2 px-4 md:px-8">
+        <div className="container mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 max-w-7xl">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 md:gap-8 text-[10px] md:text-[12px] font-black uppercase tracking-wider">
+            <span className="flex items-center gap-1.5 opacity-95">
+              <Phone size={14} className="text-accent" /> 
+              <span>Call Us: +1 (312) 785-8867</span>
             </span>
-            <div className="hidden sm:flex items-center gap-6">
-              <span className="flex items-center gap-2 opacity-95">
-                <ShieldCheck size={13} className="text-accent" /> 80G Tax Exempt
+            <div className="flex items-center gap-4 md:gap-6">
+              <span className="flex items-center gap-1.5 opacity-95">
+                <ShieldCheck size={14} className="text-accent" /> 80G Tax Exempt
               </span>
-              <span className="flex items-center gap-2 opacity-95">
-                <ShieldCheck size={13} className="text-accent" /> FCRA Registered
+              <span className="flex items-center gap-1.5 opacity-95">
+                <ShieldCheck size={14} className="text-accent" /> FCRA Registered
               </span>
             </div>
           </div>
-          <div className="flex items-center gap-4">
-            <span className="text-accent font-black hidden lg:block tracking-widest text-[10px]">Quality education is every child's right</span>
-            <div className="flex items-center gap-3 md:border-l md:border-white/20 md:pl-4 md:ml-1">
-              <Link href="#" className="hover:text-accent transition-colors"><Facebook size={14} className="md:w-[15px]" /></Link>
-              <Link href="#" className="hover:text-accent transition-colors"><Instagram size={14} className="md:w-[15px]" /></Link>
-              <Link href="#" className="hover:text-accent transition-colors"><Twitter size={14} className="md:w-[15px]" /></Link>
+          <div className="hidden lg:flex items-center gap-6">
+            <span className="text-accent font-black tracking-widest text-[9px] uppercase">Quality education is every child's right</span>
+            <div className="flex items-center gap-4 border-l border-white/20 pl-6">
+              <Link href="#" className="hover:text-accent transition-colors"><Facebook size={16} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Instagram size={16} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Twitter size={16} /></Link>
             </div>
           </div>
         </div>

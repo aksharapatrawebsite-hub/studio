@@ -12,7 +12,7 @@ export function Hero() {
   const impactImg = PlaceHolderImages.find(img => img.id === 'hero-revathi-impact');
 
   return (
-    <section className="relative min-h-[90vh] flex items-center pt-24 pb-12 md:pt-48 md:pb-32 overflow-hidden bg-white">
+    <section className="relative min-h-[85vh] flex items-center pt-24 pb-12 md:pt-48 md:pb-32 overflow-hidden bg-white">
       {/* Background decoration - Desktop only skew */}
       <div className="absolute top-0 right-0 w-full md:w-1/3 h-full bg-slate-50/50 -skew-x-12 translate-x-1/2 md:translate-x-1/4 z-0 pointer-events-none hidden md:block"></div>
       
@@ -26,8 +26,8 @@ export function Hero() {
                 <Sparkles size={12} className="text-accent" />
                 <span className="text-[10px] font-black uppercase tracking-[0.2em]">Quality Education for All</span>
               </div>
-              <h1 className="font-headline text-3xl sm:text-5xl lg:text-7xl font-bold leading-tight text-secondary whitespace-nowrap">
-                Quality education is every child's right.
+              <h1 className="font-headline text-3xl sm:text-5xl lg:text-7xl font-bold leading-tight text-secondary text-center md:text-left">
+                Quality education <br className="hidden lg:block" /> is every child's right.
               </h1>
               <p className="text-base sm:text-lg md:text-xl text-slate-500 font-light leading-relaxed border-l-0 md:border-l-4 border-accent pl-0 md:pl-10 max-w-2xl mx-auto md:mx-0">
                 Guided by the vision of Smt. Revathi Kamath—renowned philanthropist, environmentalist, and landscaper—this initiative builds upon the strong 14-year legacy of the AarogyaSeva Foundation.
@@ -70,7 +70,7 @@ export function Hero() {
           </div>
 
           {/* Image Area */}
-          <div className="lg:col-span-5 relative group animate-in fade-in slide-in-from-right duration-1000 mt-16 lg:mt-0 px-2 sm:px-0">
+          <div className="lg:col-span-5 relative group animate-in fade-in slide-in-from-right duration-1000 mt-12 lg:mt-0 px-2 sm:px-0">
             {/* Artistic border offset */}
             <div className="absolute -inset-2 md:-inset-8 bg-accent/5 rounded-[2rem] rotate-2 group-hover:rotate-0 transition-transform duration-1000 hidden md:block"></div>
             

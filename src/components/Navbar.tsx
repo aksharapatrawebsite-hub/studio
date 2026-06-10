@@ -34,8 +34,9 @@ export function Navbar() {
       name: 'Social Works', 
       items: [
         { name: 'School Restoration', href: '/social-works', icon: <School size={14} /> },
+        { name: 'Hallegere Village', href: '/social-works#halegere', icon: <ShieldCheck size={14} /> },
         { name: 'Besagara Halli', href: '/social-works#besagarahalli', icon: <ShieldCheck size={14} /> },
-        { name: 'Digital Learning', href: '/social-works#purpose', icon: <BookOpen size={14} /> },
+        { name: 'Naganayakanahalli', href: '/social-works#naganayakanahalli', icon: <ShieldCheck size={14} /> },
       ]
     },
     { 
@@ -56,33 +57,33 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-slate-100 shadow-sm">
-      <div className="hidden md:flex h-12 bg-secondary text-white items-center px-4 md:px-8 text-xs font-bold uppercase tracking-[0.15em]">
+      <div className="hidden md:flex h-14 bg-secondary text-white items-center px-4 md:px-8 text-[11px] font-black uppercase tracking-[0.2em]">
         <div className="container mx-auto flex justify-between items-center max-w-7xl">
-          <div className="flex items-center gap-8 md:gap-12">
+          <div className="flex items-center gap-10 lg:gap-14">
             <span className="flex items-center gap-3 opacity-95">
-              <Phone size={14} className="text-accent" /> +1 (312) 785-8867
+              <Phone size={16} className="text-accent" /> +1 (312) 785-8867
             </span>
-            <div className="flex items-center gap-8">
+            <div className="flex items-center gap-10">
               <span className="flex items-center gap-3 opacity-95">
-                <ShieldCheck size={14} className="text-accent" /> 80G Tax Exempt
+                <ShieldCheck size={16} className="text-accent" /> 80G Tax Exempt
               </span>
               <span className="flex items-center gap-3 opacity-95">
-                <ShieldCheck size={14} className="text-accent" /> FCRA Registered
+                <ShieldCheck size={16} className="text-accent" /> FCRA Registered
               </span>
             </div>
           </div>
-          <div className="flex items-center gap-6">
-            <span className="text-accent font-black hidden lg:block tracking-widest">Quality education is every child's right</span>
-            <div className="flex items-center gap-4 border-l border-white/10 pl-6 ml-2">
-              <Link href="#" className="hover:text-accent transition-colors"><Facebook size={14} /></Link>
-              <Link href="#" className="hover:text-accent transition-colors"><Instagram size={14} /></Link>
-              <Link href="#" className="hover:text-accent transition-colors"><Twitter size={14} /></Link>
+          <div className="flex items-center gap-8">
+            <span className="text-accent font-black hidden lg:block tracking-widest text-[10px]">Quality education is every child's right</span>
+            <div className="flex items-center gap-6 border-l border-white/20 pl-6 ml-2">
+              <Link href="#" className="hover:text-accent transition-colors"><Facebook size={16} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Instagram size={16} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Twitter size={16} /></Link>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 md:px-8 py-2 md:py-3 flex items-center justify-between max-w-7xl">
+      <div className="container mx-auto px-4 md:px-8 py-3 md:py-4 flex items-center justify-between max-w-7xl">
         <Link href="/" className="hover:opacity-90 transition-opacity scale-90 md:scale-100 origin-left">
           <Logo />
         </Link>
@@ -91,18 +92,18 @@ export function Navbar() {
           <div className="flex items-center gap-4">
             {navLinks.map((link) => (
               <DropdownMenu key={link.name}>
-                <DropdownMenuTrigger className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-[0.15em] text-secondary hover:text-primary transition-colors outline-none">
+                <DropdownMenuTrigger className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] text-secondary hover:text-primary transition-colors outline-none">
                   {link.name}
-                  <ChevronDown size={10} className="text-accent" />
+                  <ChevronDown size={12} className="text-accent" />
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-56 mt-2 rounded-xl shadow-2xl border-slate-100 p-2">
+                <DropdownMenuContent align="start" className="w-64 mt-2 rounded-xl shadow-2xl border-slate-100 p-2">
                   <DropdownMenuLabel className="text-[10px] uppercase tracking-widest text-slate-400 font-black px-3 py-2">{link.name}</DropdownMenuLabel>
                   <DropdownMenuSeparator className="bg-slate-50" />
                   {link.items.map((item) => (
-                    <DropdownMenuItem key={item.name} asChild className="rounded-lg cursor-pointer focus:bg-primary/5 focus:text-primary py-2.5 px-3">
+                    <DropdownMenuItem key={item.name} asChild className="rounded-lg cursor-pointer focus:bg-primary/5 focus:text-primary py-3 px-3">
                       <Link href={item.href} className="flex items-center gap-3">
                         <span className="text-accent">{item.icon}</span>
-                        <span className="font-bold text-[10px] tracking-wide">{item.name}</span>
+                        <span className="font-bold text-[11px] tracking-wide">{item.name}</span>
                       </Link>
                     </DropdownMenuItem>
                   ))}
@@ -112,7 +113,7 @@ export function Navbar() {
           </div>
           <Button 
             asChild
-            className="rounded-full px-8 h-10 shadow-lg bg-accent hover:bg-accent/90 text-[10px] font-black"
+            className="rounded-full px-8 h-12 shadow-lg bg-accent hover:bg-accent/90 text-[10px] font-black uppercase tracking-widest"
           >
             <Link href="/donate">Donate Now</Link>
           </Button>

@@ -85,7 +85,7 @@ export function Sponsorship() {
 
                 <Button asChild className="w-full h-16 rounded-xl bg-primary text-white text-lg font-bold shadow-xl hover:bg-primary/90 hover:-translate-y-1 transition-all">
                   <Link href="/donate">
-                    Sponsor Today <ArrowRight className="ml-3 w-5 h-5" />
+                    Donate Today <ArrowRight className="ml-3 w-5 h-5" />
                   </Link>
                 </Button>
 

@@ -56,34 +56,34 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-slate-100 shadow-sm">
-      <div className="hidden md:flex h-8 bg-secondary text-white items-center px-4 md:px-8 text-[10px] font-black uppercase tracking-[0.2em]">
+      <div className="hidden md:flex h-7 bg-secondary text-white items-center px-4 md:px-8 text-[9px] font-black uppercase tracking-[0.2em]">
         <div className="container mx-auto flex justify-between items-center max-w-7xl">
-          <div className="flex items-center gap-8 lg:gap-12">
+          <div className="flex items-center gap-6 lg:gap-10">
             <span className="flex items-center gap-2 opacity-95">
-              <Phone size={12} className="text-accent" /> +1 (312) 785-8867
+              <Phone size={10} className="text-accent" /> +1 (312) 785-8867
             </span>
-            <div className="flex items-center gap-8">
+            <div className="flex items-center gap-6">
               <span className="flex items-center gap-2 opacity-95">
-                <ShieldCheck size={12} className="text-accent" /> 80G Tax Exempt
+                <ShieldCheck size={10} className="text-accent" /> 80G Tax Exempt
               </span>
               <span className="flex items-center gap-2 opacity-95">
-                <ShieldCheck size={12} className="text-accent" /> FCRA Registered
+                <ShieldCheck size={10} className="text-accent" /> FCRA Registered
               </span>
             </div>
           </div>
-          <div className="flex items-center gap-6">
-            <span className="text-accent font-black hidden lg:block tracking-widest text-[9px]">Quality education is every child's right</span>
-            <div className="flex items-center gap-4 border-l border-white/20 pl-4 ml-1">
-              <Link href="#" className="hover:text-accent transition-colors"><Facebook size={14} /></Link>
-              <Link href="#" className="hover:text-accent transition-colors"><Instagram size={14} /></Link>
-              <Link href="#" className="hover:text-accent transition-colors"><Twitter size={14} /></Link>
+          <div className="flex items-center gap-4">
+            <span className="text-accent font-black hidden lg:block tracking-widest text-[8px]">Quality education is every child's right</span>
+            <div className="flex items-center gap-3 border-l border-white/20 pl-4 ml-1">
+              <Link href="#" className="hover:text-accent transition-colors"><Facebook size={12} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Instagram size={12} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Twitter size={12} /></Link>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 md:px-8 py-3 md:py-4 flex items-center justify-between max-w-7xl">
-        <Link href="/" className="hover:opacity-90 transition-opacity scale-90 md:scale-100 origin-left">
+      <div className="container mx-auto px-4 md:px-8 py-2 md:py-3 flex items-center justify-between max-w-7xl">
+        <Link href="/" className="hover:opacity-90 transition-opacity scale-90 md:scale-95 origin-left">
           <Logo />
         </Link>
         
@@ -91,9 +91,9 @@ export function Navbar() {
           <div className="flex items-center gap-4">
             {navLinks.map((link) => (
               <DropdownMenu key={link.name}>
-                <DropdownMenuTrigger className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] text-secondary hover:text-primary transition-colors outline-none">
+                <DropdownMenuTrigger className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-[0.15em] text-secondary hover:text-primary transition-colors outline-none">
                   {link.name}
-                  <ChevronDown size={12} className="text-accent" />
+                  <ChevronDown size={10} className="text-accent" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="w-64 mt-2 rounded-xl shadow-2xl border-slate-100 p-2">
                   <DropdownMenuLabel className="text-[10px] uppercase tracking-widest text-slate-400 font-black px-3 py-2">{link.name}</DropdownMenuLabel>
@@ -112,7 +112,7 @@ export function Navbar() {
           </div>
           <Button 
             asChild
-            className="rounded-full px-8 h-12 shadow-lg bg-accent hover:bg-accent/90 text-[10px] font-black uppercase tracking-widest"
+            className="rounded-full px-8 h-10 shadow-lg bg-accent hover:bg-accent/90 text-[9px] font-black uppercase tracking-widest"
           >
             <Link href="/donate">Donate Now</Link>
           </Button>

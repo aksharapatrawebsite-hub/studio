@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Logo } from '../Logo';
 import { Facebook, Instagram, Mail, Phone, MapPin, Twitter } from 'lucide-react';
@@ -64,7 +65,7 @@ export function Footer() {
             </p>
             <div className="pt-2">
               <Button asChild className="w-full py-3 bg-accent text-white rounded-md font-bold text-xs uppercase tracking-widest hover:bg-accent/90 transition-all shadow-md">
-                <Link href="/donate">Sponsor a Child</Link>
+                <Link href="/donate">Donate Today</Link>
               </Button>
             </div>
           </div>

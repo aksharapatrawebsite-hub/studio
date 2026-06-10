@@ -25,7 +25,7 @@ export function Sponsorship() {
         <div className="grid lg:grid-cols-12 gap-16 items-center">
           <div className="lg:col-span-7 space-y-10 text-center md:text-left">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/10 text-accent border border-white/10">
+              <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/10 text-accent border border-white/10 mx-auto md:mx-0">
                 <Target size={14} />
                 <span className="text-[10px] font-black uppercase tracking-[0.2em]">Goal for 2027: Empower 1 Lakh Students</span>
               </div>
@@ -37,15 +37,18 @@ export function Sponsorship() {
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-4">
-              {fundUsage.map((item, i) => (
-                <div key={i} className="flex gap-3 items-start justify-center md:justify-start group">
-                  <div className="mt-1 w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all shrink-0">
-                    <CheckCircle2 size={12} />
+            {/* Optimized Bullet Points for Mobile Alignment */}
+            <div className="flex justify-center md:justify-start">
+              <div className="grid sm:grid-cols-2 gap-x-10 gap-y-5 text-left">
+                {fundUsage.map((item, i) => (
+                  <div key={i} className="flex gap-4 items-start group">
+                    <div className="mt-1 w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all shrink-0">
+                      <CheckCircle2 size={12} />
+                    </div>
+                    <span className="text-base font-light opacity-90 group-hover:opacity-100 transition-opacity">{item}</span>
                   </div>
-                  <span className="text-base font-light opacity-90 group-hover:opacity-100 transition-opacity">{item}</span>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
 

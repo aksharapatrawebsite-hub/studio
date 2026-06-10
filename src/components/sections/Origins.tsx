@@ -61,7 +61,6 @@ export function Origins() {
                       <ShieldCheck size={18} className="text-accent" /> THE WEBSITE WILL PUBLICLY SHOWCASE:
                     </h4>
                     
-                    {/* Centered container for mobile, left-aligned items internally */}
                     <div className="flex justify-center md:justify-start">
                       <div className="inline-flex flex-col gap-y-5 text-left">
                         {publicShowcase.map((item, i) => (

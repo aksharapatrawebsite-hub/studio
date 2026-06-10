@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -23,7 +24,7 @@ export function Hero() {
                 <Sparkles size={12} className="text-accent" />
                 <span className="text-[10px] font-black uppercase tracking-[0.2em]">Quality Education for All</span>
               </div>
-              <h1 className="font-headline text-2xl sm:text-4xl lg:text-7xl font-bold leading-tight text-secondary whitespace-nowrap">
+              <h1 className="font-headline text-3xl sm:text-5xl lg:text-7xl font-bold leading-[1.1] text-secondary lg:whitespace-nowrap">
                 Quality education is every child's right.
               </h1>
               <p className="text-base sm:text-lg md:text-xl text-slate-500 font-light leading-relaxed border-l-0 md:border-l-4 border-accent pl-0 md:pl-10 max-w-2xl mx-auto md:mx-0 text-center md:text-left">

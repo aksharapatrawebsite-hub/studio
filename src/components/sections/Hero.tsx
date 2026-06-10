@@ -13,12 +13,10 @@ export function Hero() {
 
   return (
     <section className="relative min-h-[90vh] flex items-center pt-24 pb-12 md:pt-48 md:pb-32 overflow-hidden bg-white">
-      {/* Subtle background element */}
       <div className="absolute top-0 right-0 w-full md:w-1/3 h-full bg-slate-50/50 -skew-x-12 translate-x-1/2 md:translate-x-1/4 z-0 pointer-events-none"></div>
       
       <div className="container mx-auto px-4 md:px-10 relative z-10 max-w-7xl">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          {/* Text Content */}
           <div className="lg:col-span-7 space-y-6 md:space-y-10 animate-in fade-in slide-in-from-left duration-700">
             
             <div className="space-y-4 md:space-y-6">
@@ -26,7 +24,7 @@ export function Hero() {
                 <Sparkles size={12} className="text-accent" />
                 <span className="text-[10px] font-black uppercase tracking-[0.2em]">Quality Education for All</span>
               </div>
-              <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold leading-[1.1] text-secondary">
+              <h1 className="font-headline text-3xl sm:text-5xl lg:text-7xl font-bold leading-[1.1] text-secondary">
                 Quality education <br className="hidden sm:block" />
                 <span className="text-primary italic font-normal">is every child's right.</span>
               </h1>
@@ -35,8 +33,8 @@ export function Hero() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Button asChild size="lg" className="w-full sm:w-auto rounded-2xl md:rounded-xl px-10 h-14 text-sm shadow-xl hover:scale-105 transition-all group bg-primary">
+            <div className="flex flex-col sm:flex-row gap-3 pt-4">
+              <Button asChild size="lg" className="w-full sm:w-auto rounded-xl px-10 h-14 text-sm shadow-xl hover:scale-105 transition-all group bg-primary">
                 <Link href="/signup">
                   Become a volunteer
                   <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -46,7 +44,7 @@ export function Hero() {
                 asChild
                 size="lg" 
                 variant="outline" 
-                className="w-full sm:w-auto rounded-2xl md:rounded-xl px-10 h-14 text-sm border-primary/20 hover:bg-accent/5 hover:text-primary hover:border-accent/40 transition-all text-primary font-bold"
+                className="w-full sm:w-auto rounded-xl px-10 h-14 text-sm border-primary/20 hover:bg-accent/5 hover:text-primary hover:border-accent/40 transition-all text-primary font-bold"
               >
                 <Link href="/donate">
                   Donate Today
@@ -54,26 +52,25 @@ export function Hero() {
               </Button>
             </div>
 
-            <div className="pt-8 grid grid-cols-3 gap-4 md:gap-10 border-t border-slate-100 max-w-xl">
+            <div className="pt-8 grid grid-cols-3 gap-2 sm:gap-10 border-t border-slate-100 max-w-xl">
               <div className="space-y-1">
-                <p className="text-2xl md:text-3xl font-headline font-bold text-primary">1M+</p>
-                <p className="text-[8px] md:text-[10px] font-bold uppercase tracking-widest text-slate-400">Student Target</p>
+                <p className="text-xl sm:text-3xl font-headline font-bold text-primary">1M+</p>
+                <p className="text-[7px] sm:text-[10px] font-bold uppercase tracking-widest text-slate-400">Student Target</p>
               </div>
               <div className="space-y-1">
-                <p className="text-2xl md:text-3xl font-headline font-bold text-primary">14yr</p>
-                <p className="text-[8px] md:text-[10px] font-bold uppercase tracking-widest text-slate-400">Trust Legacy</p>
+                <p className="text-xl sm:text-3xl font-headline font-bold text-primary">14yr</p>
+                <p className="text-[7px] sm:text-[10px] font-bold uppercase tracking-widest text-slate-400">Trust Legacy</p>
               </div>
               <div className="space-y-1">
-                <p className="text-2xl md:text-3xl font-headline font-bold text-primary">100%</p>
-                <p className="text-[8px] md:text-[10px] font-bold uppercase tracking-widest text-slate-400">Accountability</p>
+                <p className="text-xl sm:text-3xl font-headline font-bold text-primary">100%</p>
+                <p className="text-[7px] sm:text-[10px] font-bold uppercase tracking-widest text-slate-400">Accountability</p>
               </div>
             </div>
           </div>
 
-          {/* Image Content */}
-          <div className="lg:col-span-5 relative group animate-in fade-in slide-in-from-right duration-1000 mt-12 lg:mt-0 px-4 sm:px-0">
-            <div className="absolute -inset-2 md:-inset-8 bg-accent/5 rounded-[2.5rem] rotate-2 group-hover:rotate-0 transition-transform duration-1000"></div>
-            <div className="relative rounded-[2rem] overflow-hidden shadow-2xl border-[6px] md:border-[12px] border-white aspect-square bg-slate-100">
+          <div className="lg:col-span-5 relative group animate-in fade-in slide-in-from-right duration-1000 mt-8 lg:mt-0 px-2 sm:px-0">
+            <div className="absolute -inset-2 md:-inset-8 bg-accent/5 rounded-[2rem] rotate-2 group-hover:rotate-0 transition-transform duration-1000"></div>
+            <div className="relative rounded-[1.5rem] overflow-hidden shadow-2xl border-[4px] md:border-[12px] border-white aspect-square bg-slate-100">
               {impactImg && (
                 <Image 
                   src={impactImg.imageUrl} 
@@ -86,14 +83,14 @@ export function Hero() {
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 via-transparent to-transparent"></div>
               
-              <div className="absolute bottom-4 left-4 right-4 md:bottom-8 md:left-8 md:right-8 bg-white/95 backdrop-blur-md p-4 md:p-8 rounded-2xl shadow-2xl border border-slate-100">
-                 <p className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] text-primary mb-2">The Inspiration</p>
-                 <p className="font-headline text-base md:text-xl italic text-secondary leading-tight">
+              <div className="absolute bottom-3 left-3 right-3 sm:bottom-8 sm:left-8 sm:right-8 bg-white/95 backdrop-blur-md p-4 sm:p-8 rounded-xl sm:rounded-2xl shadow-2xl border border-slate-100">
+                 <p className="text-[7px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-primary mb-1 sm:mb-2">The Inspiration</p>
+                 <p className="font-headline text-sm sm:text-xl italic text-secondary leading-tight">
                    "A single act of belief can alter the course of a life forever."
                  </p>
-                 <div className="mt-4 md:mt-6 space-y-1">
-                   <p className="text-[10px] md:text-xs font-bold text-accent uppercase tracking-widest">— Smt. Revathi Kamath</p>
-                   <p className="text-[7px] md:text-[9px] font-medium text-slate-400 uppercase tracking-[0.15em]">Philanthropist, Environmentalist & Entrepreneur</p>
+                 <div className="mt-2 sm:mt-6 space-y-0.5 sm:space-y-1">
+                   <p className="text-[8px] sm:text-xs font-bold text-accent uppercase tracking-widest">— Smt. Revathi Kamath</p>
+                   <p className="text-[6px] sm:text-[9px] font-medium text-slate-400 uppercase tracking-[0.15em]">Philanthropist, Environmentalist & Entrepreneur</p>
                  </div>
               </div>
             </div>

@@ -57,7 +57,7 @@ export function ImpactGallery() {
       images: [
         getImg('besse-1'), getImg('besse-2'), getImg('besse-3'),
         getImg('besse-4'), getImg('besse-5'), getImg('besse-6'),
-        getImg('besse-7')
+        getImg('besse-7'), getImg('besse-8')
       ]
     },
     {

@@ -171,45 +171,51 @@
     },
     {
       "id": "besse-1",
-      "description": "Bessegarhalli School completed view",
+      "description": "Bessegarhalli School image 1",
       "imageUrl": "https://lh3.googleusercontent.com/d/1b2Zni8I99hfZqO-xAWVJHFkwv2ERDZWP",
       "imageHint": "completed school"
     },
     {
       "id": "besse-2",
-      "description": "Bessegarhalli School classroom",
+      "description": "Bessegarhalli School image 2",
       "imageUrl": "https://lh3.googleusercontent.com/d/1J15L7epjNdZ780DF6mDGaHZ5w3q7QAfw",
       "imageHint": "classroom view"
     },
     {
       "id": "besse-3",
-      "description": "Bessegarhalli School infrastructure",
+      "description": "Bessegarhalli School image 3",
       "imageUrl": "https://lh3.googleusercontent.com/d/1Bc5eIbVwrMES3neJF9NzpBmttba4PzMb",
       "imageHint": "infrastructure work"
     },
     {
       "id": "besse-4",
-      "description": "Bessegarhalli School grounds",
+      "description": "Bessegarhalli School image 4",
       "imageUrl": "https://lh3.googleusercontent.com/d/1Ww5gTqt8Nk1X29H6rV-511RkbB5Rthf1",
       "imageHint": "school grounds"
     },
     {
       "id": "besse-5",
-      "description": "Bessegarhalli School learning area",
+      "description": "Bessegarhalli School image 5",
       "imageUrl": "https://lh3.googleusercontent.com/d/11HNhy5awZalL7P_4sANotaJTBFL1FOe0",
       "imageHint": "learning area"
     },
     {
       "id": "besse-6",
-      "description": "Bessegarhalli School restoration",
+      "description": "Bessegarhalli School image 6",
       "imageUrl": "https://lh3.googleusercontent.com/d/1TXMCKHqBfqDZFs7qq2ZYH5lqOzdabp0t",
       "imageHint": "restoration details"
     },
     {
       "id": "besse-7",
-      "description": "Bessegarhalli School building",
+      "description": "Bessegarhalli School image 7",
       "imageUrl": "https://lh3.googleusercontent.com/d/1iUHPH0LXCSUdeYzRVUMVRxW488k7wypa",
       "imageHint": "school building"
+    },
+    {
+      "id": "besse-8",
+      "description": "Bessegarhalli School image 8",
+      "imageUrl": "https://lh3.googleusercontent.com/d/1rLiSJaWbDOe-TEj6ntVvorlI59Id33aN",
+      "imageHint": "school update"
     },
     {
       "id": "naga-before-1",

@@ -27,12 +27,18 @@ export default function Home() {
       
       {/* Mission Logic and Origins */}
       <Origins />
+      
+      {/* Strategic Pillars */}
       <Purpose />
+      
+      {/* Investment/Sponsorship - Now directly following Pillars as requested */}
+      <Sponsorship />
+      
+      {/* Impact Model & Timeline */}
       <LegacyTimeline />
       
       {/* Engagement Sections */}
       <Journal />
-      <Sponsorship />
       <JoinMovement />
       
       {/* Dynamic CTA Section */}

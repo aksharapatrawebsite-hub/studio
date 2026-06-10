@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -54,9 +55,9 @@ export function ImpactGallery() {
       name: "Bessegarhalli Village School",
       type: "flat",
       images: [
-        getImg('besse-before-1'), getImg('besse-before-2'), getImg('besse-before-3'),
-        getImg('besse-wip-1'), getImg('besse-wip-2'), getImg('besse-wip-3'),
-        getImg('besse-wip-4'), getImg('besse-after-1')
+        getImg('besse-1'), getImg('besse-2'), getImg('besse-3'),
+        getImg('besse-4'), getImg('besse-5'), getImg('besse-6'),
+        getImg('besse-7')
       ]
     },
     {
@@ -122,7 +123,7 @@ export function ImpactGallery() {
                   ))}
                 </div>
               ) : (
-                <div className="grid gap-3 md:gap-4 grid-cols-2 md:grid-cols-4">
+                <div className="grid gap-3 md:gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-6">
                   {school.images?.map((img, i) => (
                     <ImageCard key={i} img={img} />
                   ))}

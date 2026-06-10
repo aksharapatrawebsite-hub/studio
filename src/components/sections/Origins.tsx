@@ -39,7 +39,7 @@ export function Origins() {
 
         <div className="grid lg:grid-cols-2 gap-12 md:gap-24 items-start">
           {/* Left Column: Write-up */}
-          <div className="space-y-8 md:space-y-12 animate-in fade-in slide-in-from-left duration-700">
+          <div className="space-y-12 animate-in fade-in slide-in-from-left duration-700">
             <div className="space-y-8 text-base md:text-xl font-light leading-relaxed opacity-95">
               <p>
                 Over the years, during our visits to rural schools, we have witnessed the difficult realities faced by thousands of children—lack of quality education, inadequate infrastructure, shortage of teachers, absence of libraries and laboratories, poor sanitation facilities, and limited opportunities to realize their true potential.
@@ -55,35 +55,39 @@ export function Origins() {
                 </p>
               </div>
 
-              {/* Side-by-Side Commitment and Showcase Block */}
-              <div className="pt-8 border-t border-white/10">
-                <div className="grid md:grid-cols-2 gap-10 items-start">
+              {/* Enhanced side-by-side Commitment and Showcase Block */}
+              <div className="pt-12 border-t border-white/10">
+                <div className="grid md:grid-cols-12 gap-8 lg:gap-16 items-start">
                   {/* Commitment Side */}
-                  <div className="space-y-6">
-                    <p className="text-lg md:text-xl font-headline italic text-accent">Our commitment is simple:</p>
+                  <div className="md:col-span-5 space-y-6">
+                    <p className="text-lg font-headline italic text-accent">Our commitment is simple:</p>
                     <p className="font-bold text-base md:text-lg border-y border-white/10 py-6 leading-relaxed">
                       Every contribution received will be accounted for transparently and utilized solely for the intended cause.
                     </p>
                   </div>
 
                   {/* Showcase Side */}
-                  <div className="space-y-6">
-                    <h4 className="flex items-center gap-3 text-accent font-black text-[10px] md:text-xs uppercase tracking-widest">
-                      <ShieldCheck size={16} className="text-accent" /> The website will publicly showcase:
-                    </h4>
-                    <div className="grid grid-cols-1 gap-3">
-                      {publicShowcase.map((item, i) => (
-                        <div key={i} className="flex items-center gap-3 group">
-                          <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center text-accent shrink-0 group-hover:bg-accent group-hover:text-white transition-all">
-                            <CheckCircle2 size={10} />
+                  <div className="md:col-span-7 space-y-8">
+                    <div className="space-y-6">
+                      <h4 className="flex items-center gap-3 text-accent font-black text-[10px] md:text-xs uppercase tracking-widest">
+                        <ShieldCheck size={16} className="text-accent" /> The website will publicly showcase:
+                      </h4>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+                        {publicShowcase.map((item, i) => (
+                          <div key={i} className="flex items-center gap-3 group">
+                            <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center text-accent shrink-0 group-hover:bg-accent group-hover:text-white transition-all">
+                              <CheckCircle2 size={10} />
+                            </div>
+                            <span className="text-[11px] font-bold tracking-wide opacity-90">{item}</span>
                           </div>
-                          <span className="text-[11px] font-bold tracking-wide opacity-90">{item}</span>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
-                    <p className="text-sm md:text-base font-light italic opacity-90 pt-4 border-t border-white/5">
-                      Together, we can bring hope, opportunity, and a brighter future to thousands of children.
-                    </p>
+                    <div className="pt-6 border-t border-white/5">
+                      <p className="text-sm md:text-base font-headline italic opacity-80 leading-relaxed text-slate-300">
+                        "Together, we can bring hope, opportunity, and a brighter future to thousands of children."
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -91,7 +95,7 @@ export function Origins() {
           </div>
 
           {/* Right Column: Image and Team */}
-          <div className="relative animate-in fade-in slide-in-from-right duration-1000 lg:pt-24">
+          <div className="relative animate-in fade-in slide-in-from-right duration-1000 lg:pt-16">
             <div className="relative aspect-[1200/600] rounded-2xl md:rounded-[2rem] overflow-hidden shadow-2xl border-[4px] md:border-[8px] border-white/10 bg-white/5 group mb-12">
               <Image 
                 src="https://lh3.googleusercontent.com/d/1WHJ7dcT-UDajlTrpqfC7FtwTjKyf31kj" 

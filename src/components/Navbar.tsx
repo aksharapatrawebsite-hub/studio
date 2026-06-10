@@ -4,17 +4,61 @@
 import React, { useState } from 'react';
 import { Logo } from './Logo';
 import { Button } from '@/components/ui/button';
-import { Menu, X, Phone, ShieldCheck, Facebook, Instagram, Twitter } from 'lucide-react';
+import { 
+  Menu, X, Phone, ShieldCheck, Facebook, Instagram, Twitter, 
+  ChevronDown, BookOpen, Heart, Users, LineChart, School 
+} from 'lucide-react';
 import Link from 'next/link';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator,
+  DropdownMenuLabel,
+} from "@/components/ui/dropdown-menu";
 
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { name: 'Visionary Narrative', href: '#story' },
-    { name: 'Transformation', href: '#impact' },
-    { name: 'Our Pillars', href: '#purpose' },
-    { name: 'Transparency', href: '#transparency' },
+    { 
+      name: 'Who We Are', 
+      items: [
+        { name: 'About Us', href: '#story', icon: <Users size={14} /> },
+        { name: 'Our Vision & Mission', href: '#purpose', icon: <Heart size={14} /> },
+        { name: 'Governance & Team', href: '#team', icon: <ShieldCheck size={14} /> },
+      ]
+    },
+    { 
+      name: 'Social Works', 
+      items: [
+        { name: 'School Restoration', href: '#impact', icon: <School size={14} /> },
+        { name: 'Infrastructure Support', href: '#purpose', icon: <ShieldCheck size={14} /> },
+        { name: 'Digital Learning (ETM)', href: '#purpose', icon: <BookOpen size={14} /> },
+      ]
+    },
+    { 
+      name: 'News & Stories', 
+      items: [
+        { name: 'Impact Stories', href: '#journal', icon: <BookOpen size={14} /> },
+        { name: 'Founder\'s Narrative', href: '#journal', icon: <Heart size={14} /> },
+      ]
+    },
+    { 
+      name: 'Get Involved', 
+      items: [
+        { name: 'Become a Volunteer', href: '/signup', icon: <Users size={14} /> },
+        { name: 'Join the Movement', href: '#join', icon: <Heart size={14} /> },
+      ]
+    },
+    { 
+      name: 'Transparency', 
+      items: [
+        { name: 'Impact Reports', href: '#transparency', icon: <LineChart size={14} /> },
+        { name: 'Financial Distribution', href: '#transparency', icon: <LineChart size={14} /> },
+      ]
+    },
   ];
 
   return (
@@ -46,22 +90,33 @@ export function Navbar() {
           <Logo />
         </Link>
         
-        <div className="hidden md:flex items-center gap-8">
-          <div className="flex items-center gap-6">
+        <div className="hidden md:flex items-center gap-6">
+          <div className="flex items-center gap-4">
             {navLinks.map((link) => (
-              <Link 
-                key={link.name} 
-                href={link.href} 
-                className="text-[9px] font-black uppercase tracking-[0.15em] text-secondary hover:text-primary transition-colors"
-              >
-                {link.name}
-              </Link>
+              <DropdownMenu key={link.name}>
+                <DropdownMenuTrigger className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-[0.15em] text-secondary hover:text-primary transition-colors outline-none">
+                  {link.name}
+                  <ChevronDown size={10} className="text-accent" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-56 mt-2 rounded-xl shadow-2xl border-slate-100 p-2">
+                  <DropdownMenuLabel className="text-[10px] uppercase tracking-widest text-slate-400 font-black px-3 py-2">{link.name}</DropdownMenuLabel>
+                  <DropdownMenuSeparator className="bg-slate-50" />
+                  {link.items.map((item) => (
+                    <DropdownMenuItem key={item.name} asChild className="rounded-lg cursor-pointer focus:bg-primary/5 focus:text-primary py-2.5 px-3">
+                      <Link href={item.href} className="flex items-center gap-3">
+                        <span className="text-accent">{item.icon}</span>
+                        <span className="font-bold text-[10px] tracking-wide">{item.name}</span>
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
             ))}
           </div>
           <Button 
-            className="rounded-full px-6 h-10 shadow-lg bg-primary hover:bg-primary/90 text-[10px] font-black"
+            className="rounded-full px-8 h-10 shadow-lg bg-accent hover:bg-accent/90 text-[10px] font-black"
           >
-            Sponsor a Child
+            Donate Now
           </Button>
         </div>
 
@@ -84,21 +139,26 @@ export function Navbar() {
           </div>
           <div className="flex flex-col gap-4 overflow-y-auto">
             {navLinks.map((link) => (
-              <Link 
-                key={link.name} 
-                href={link.href} 
-                onClick={() => setIsMobileMenuOpen(false)} 
-                className="text-lg font-headline font-bold text-secondary border-b border-slate-50 pb-4"
-              >
-                {link.name}
-              </Link>
+              <div key={link.name} className="space-y-3">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent pt-4 border-t border-slate-50">{link.name}</p>
+                {link.items.map((item) => (
+                  <Link 
+                    key={item.name} 
+                    href={item.href} 
+                    onClick={() => setIsMobileMenuOpen(false)} 
+                    className="flex items-center gap-3 text-sm font-bold text-secondary py-2"
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
             ))}
-            <div className="pt-4 flex flex-col gap-4">
-              <Button asChild className="w-full h-14 rounded-xl text-base" onClick={() => setIsMobileMenuOpen(false)}>
-                <Link href="/signup">Become a volunteer</Link>
+            <div className="pt-8 flex flex-col gap-4">
+              <Button asChild className="w-full h-14 rounded-xl text-base bg-accent hover:bg-accent/90" onClick={() => setIsMobileMenuOpen(false)}>
+                <Link href="#join">Donate Now</Link>
               </Button>
-              <Button variant="outline" className="w-full h-14 rounded-xl text-base" onClick={() => setIsMobileMenuOpen(false)}>
-                Sponsor Program
+              <Button variant="outline" className="w-full h-14 rounded-xl text-base border-primary/20 text-primary" asChild onClick={() => setIsMobileMenuOpen(false)}>
+                <Link href="/signup">Become a volunteer</Link>
               </Button>
             </div>
             <div className="pt-8 flex justify-center gap-8 border-t border-slate-100 mt-auto pb-8">

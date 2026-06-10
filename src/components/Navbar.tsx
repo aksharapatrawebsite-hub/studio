@@ -56,22 +56,27 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-slate-100 shadow-sm">
-      <div className="hidden md:flex h-8 bg-secondary text-white items-center px-4 md:px-8 text-[8px] font-bold uppercase tracking-[0.2em]">
+      <div className="hidden md:flex h-10 bg-secondary text-white items-center px-4 md:px-8 text-[10px] font-bold uppercase tracking-[0.15em]">
         <div className="container mx-auto flex justify-between items-center max-w-7xl">
-          <div className="flex items-center gap-4 md:gap-6">
-            <span className="flex items-center gap-2 opacity-90">
-              <Phone size={9} className="text-accent" /> +1 (312) 785-8867
+          <div className="flex items-center gap-6 md:gap-10">
+            <span className="flex items-center gap-2.5 opacity-90">
+              <Phone size={12} className="text-accent" /> +1 (312) 785-8867
             </span>
-            <span className="flex items-center gap-2 opacity-90">
-              <ShieldCheck size={9} className="text-accent" /> 80G Tax Exempt
-            </span>
+            <div className="flex items-center gap-6">
+              <span className="flex items-center gap-2.5 opacity-90">
+                <ShieldCheck size={12} className="text-accent" /> 80G Tax Exempt
+              </span>
+              <span className="flex items-center gap-2.5 opacity-90">
+                <ShieldCheck size={12} className="text-accent" /> FCRA Registered
+              </span>
+            </div>
           </div>
           <div className="flex items-center gap-4">
             <span className="text-accent font-black hidden lg:block">Quality education is every child's right</span>
-            <div className="flex items-center gap-3 border-l border-white/10 pl-4 ml-2">
-              <Link href="#" className="hover:text-accent transition-colors"><Facebook size={10} /></Link>
-              <Link href="#" className="hover:text-accent transition-colors"><Instagram size={10} /></Link>
-              <Link href="#" className="hover:text-accent transition-colors"><Twitter size={10} /></Link>
+            <div className="flex items-center gap-4 border-l border-white/10 pl-4 ml-2">
+              <Link href="#" className="hover:text-accent transition-colors"><Facebook size={12} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Instagram size={12} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Twitter size={12} /></Link>
             </div>
           </div>
         </div>

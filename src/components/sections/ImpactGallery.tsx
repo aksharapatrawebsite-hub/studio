@@ -34,7 +34,7 @@ export function ImpactGallery() {
           images: [
             getImg('halegeri-wip-1'), getImg('halegeri-wip-2'), getImg('halegeri-wip-3'),
             getImg('halegeri-wip-4'), getImg('halegeri-wip-5'), getImg('halegeri-wip-6'),
-            getImg('halegeri-wip-7'), getImg('halegeri-wip-8')
+            getImg('halegeri-wip-7'), getImg('halegeri-wip-8'), getImg('halegeri-wip-9')
           ]
         },
         {
@@ -43,7 +43,7 @@ export function ImpactGallery() {
           images: [
             getImg('halegeri-after-1'), getImg('halegeri-after-2'), getImg('halegeri-after-3'),
             getImg('halegeri-after-4'), getImg('halegeri-after-5'), getImg('halegeri-after-6'),
-            getImg('halegeri-after-7'), getImg('halegeri-after-8')
+            getImg('halegeri-after-7'), getImg('halegeri-after-8'), getImg('halegeri-after-9')
           ]
         }
       ]

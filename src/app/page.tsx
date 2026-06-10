@@ -8,6 +8,7 @@ import { LegacyTimeline } from '@/components/sections/LegacyTimeline';
 import { Journal } from '@/components/sections/Journal';
 import { Sponsorship } from '@/components/sections/Sponsorship';
 import { JoinMovement } from '@/components/sections/JoinMovement';
+import { Team } from '@/components/sections/Team';
 import { Footer } from '@/components/sections/Footer';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -40,6 +41,9 @@ export default function Home() {
       {/* Engagement Sections */}
       <Journal />
       <JoinMovement />
+      
+      {/* Core Team Section - Added here below the AI generator */}
+      <Team />
       
       {/* Dynamic CTA Section */}
       <section className="py-24 bg-slate-50">

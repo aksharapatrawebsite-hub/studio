@@ -23,7 +23,7 @@ export function Sponsorship() {
       
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-12 gap-16 items-center">
-          <div className="lg:col-span-7 space-y-10">
+          <div className="lg:col-span-7 space-y-10 text-center md:text-left">
             <div className="space-y-6">
               <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/10 text-accent border border-white/10">
                 <Target size={14} />
@@ -32,15 +32,15 @@ export function Sponsorship() {
               <h2 className="font-headline text-5xl md:text-7xl font-bold leading-tight">
                 Invest in <br/> <span className="text-accent italic font-normal">Human Potential.</span>
               </h2>
-              <p className="text-xl font-light text-primary-foreground/80 leading-relaxed max-w-2xl">
+              <p className="text-xl font-light text-primary-foreground/80 leading-relaxed max-w-2xl mx-auto md:mx-0">
                 Akshara-Patra is more than a project; it's a bridge. We need your help to reach globally and transform the future of thousands of rural children.
               </p>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-x-10 gap-y-4">
               {fundUsage.map((item, i) => (
-                <div key={i} className="flex gap-3 items-start group">
-                  <div className="mt-1 w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all">
+                <div key={i} className="flex gap-3 items-start justify-center md:justify-start group">
+                  <div className="mt-1 w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all shrink-0">
                     <CheckCircle2 size={12} />
                   </div>
                   <span className="text-base font-light opacity-90 group-hover:opacity-100 transition-opacity">{item}</span>
@@ -52,7 +52,7 @@ export function Sponsorship() {
           <div className="lg:col-span-5">
             <Card className="bg-white text-secondary rounded-3xl shadow-2xl overflow-hidden border-none relative">
               <div className="absolute top-0 left-0 w-full h-2 bg-accent"></div>
-              <CardContent className="p-10 space-y-8">
+              <CardContent className="p-10 space-y-8 text-center">
                 <div className="text-center space-y-3">
                   <div className="mx-auto w-14 h-14 bg-accent/10 rounded-full flex items-center justify-center text-accent mb-4">
                     <Heart size={28} className="fill-accent" />
@@ -63,7 +63,7 @@ export function Sponsorship() {
                 </div>
                 
                 <div className="space-y-3">
-                  <Link href="/donate?amount=120" className="block">
+                  <Link href="/donate?amount=120" className="block text-left">
                     <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex justify-between items-center group hover:bg-slate-100 transition-colors">
                       <div className="space-y-1">
                         <span className="font-bold text-primary block text-base">Annual Adoption</span>
@@ -72,7 +72,7 @@ export function Sponsorship() {
                       <span className="text-accent font-black text-2xl">$120</span>
                     </div>
                   </Link>
-                  <Link href="/donate" className="block">
+                  <Link href="/donate" className="block text-left">
                     <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex justify-between items-center group hover:bg-slate-100 transition-colors">
                       <div className="space-y-1">
                         <span className="font-bold text-primary block text-base">School Infrastructure</span>

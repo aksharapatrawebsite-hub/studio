@@ -38,7 +38,7 @@ export function Origins() {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 md:gap-24 items-start">
-          <div className="space-y-12 animate-in fade-in slide-in-from-left duration-700">
+          <div className="space-y-12 animate-in fade-in slide-in-from-left duration-700 text-center md:text-left">
             <div className="space-y-8 text-base md:text-xl font-light leading-relaxed opacity-95">
               <p>
                 Over the years, during our visits to rural schools, we have witnessed the difficult realities faced by thousands of children—lack of quality education, inadequate infrastructure, shortage of teachers, absence of libraries and laboratories, poor sanitation facilities, and limited opportunities to realize their true potential.
@@ -48,7 +48,7 @@ export function Origins() {
                 Inspired by the remarkable work of Akshaya Patra in feeding millions of children, our vision is to create an educational movement that empowers lakhs of children through access to quality education, learning resources, and a nurturing environment.
               </p>
 
-              <div className="p-6 md:p-8 bg-white/5 border-l-4 border-accent rounded-r-2xl">
+              <div className="p-6 md:p-8 bg-white/5 border-l-0 md:border-l-4 border-accent rounded-r-2xl mx-auto md:mx-0">
                 <p>
                   Smt. Revathi Kamath, the proud mother of Nithin and Nikhil Kamath (Zerodha), leads this mission in collaboration with Anitha Dasappa, Dr. Dayaprasad G Kulkarni, Navya Raju, and B.R. Naveen Krishna, and is supported by the 14-year legacy of the Billion Hopes Trust. Together, we aim to build a transparent and scalable platform for educational transformation.
                 </p>
@@ -65,12 +65,12 @@ export function Origins() {
 
                   <div className="md:col-span-7 space-y-8">
                     <div className="space-y-6">
-                      <h4 className="flex items-center gap-3 text-accent font-black text-[10px] md:text-xs uppercase tracking-widest">
+                      <h4 className="flex items-center justify-center md:justify-start gap-3 text-accent font-black text-[10px] md:text-xs uppercase tracking-widest">
                         <ShieldCheck size={16} className="text-accent" /> The website will publicly showcase:
                       </h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
                         {publicShowcase.map((item, i) => (
-                          <div key={i} className="flex items-center gap-3 group">
+                          <div key={i} className="flex items-center justify-center md:justify-start gap-3 group">
                             <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center text-accent shrink-0 group-hover:bg-accent group-hover:text-white transition-all">
                               <CheckCircle2 size={10} />
                             </div>
@@ -108,7 +108,7 @@ export function Origins() {
             </div>
 
             <div className="space-y-6 animate-in slide-in-from-bottom duration-1000 delay-500">
-              <div className="flex items-center gap-3 text-accent border-b border-white/10 pb-4">
+              <div className="flex items-center justify-center md:justify-start gap-3 text-accent border-b border-white/10 pb-4">
                 <Users size={16} />
                 <span className="text-[10px] font-black uppercase tracking-[0.2em]">Our Team on the Ground</span>
               </div>

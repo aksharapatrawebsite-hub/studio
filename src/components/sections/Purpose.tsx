@@ -40,12 +40,12 @@ export function Purpose() {
   return (
     <section id="purpose" className="py-24 bg-white border-y border-slate-100">
       <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-16 items-end mb-16">
+        <div className="grid lg:grid-cols-2 gap-16 items-end mb-16 text-center md:text-left">
           <div className="space-y-6">
             <h2 className="text-[10px] font-bold text-accent uppercase tracking-[0.5em]">What We Provide</h2>
             <h3 className="font-headline text-4xl md:text-6xl font-bold text-primary leading-tight">Our Strategic <br/> Pillars of Support</h3>
           </div>
-          <p className="text-xl text-slate-500 font-light leading-relaxed max-w-xl">
+          <p className="text-xl text-slate-500 font-light leading-relaxed max-w-xl mx-auto md:mx-0">
             We don't just build buildings; we build environments where every child has the inherent right to thrive, regardless of their boundaries.
           </p>
         </div>
@@ -53,15 +53,15 @@ export function Purpose() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {pillars.map((item, i) => (
             <Card key={i} className="border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500 bg-slate-50/50 rounded-3xl group overflow-hidden">
-              <CardContent className="pt-10 p-10 space-y-6">
-                <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center text-accent group-hover:bg-primary group-hover:text-white transition-all duration-500 shadow-md">
+              <CardContent className="pt-10 p-10 space-y-6 text-center md:text-left">
+                <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center text-accent group-hover:bg-primary group-hover:text-white transition-all duration-500 shadow-md mx-auto md:mx-0">
                   {item.icon}
                 </div>
                 <div className="space-y-3">
                   <h4 className="font-headline text-xl font-bold text-primary">{item.title}</h4>
                   <p className="text-slate-500 leading-relaxed font-light text-base">{item.description}</p>
                 </div>
-                <div className="flex items-center gap-2 text-accent opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="flex items-center justify-center md:justify-start gap-2 text-accent opacity-0 group-hover:opacity-100 transition-opacity">
                   <ShieldCheck size={14} />
                   <span className="text-[9px] font-bold uppercase tracking-widest text-primary">Utilized Solely for Cause</span>
                 </div>

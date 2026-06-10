@@ -99,7 +99,7 @@ export function JoinMovement() {
       
       <div className="container mx-auto px-4 sm:px-8 max-w-7xl relative z-10">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
-          <div className="space-y-6 md:space-y-10 animate-in fade-in slide-in-from-left duration-700">
+          <div className="space-y-6 md:space-y-10 animate-in fade-in slide-in-from-left duration-700 text-center md:text-left">
             <div className="space-y-4 md:space-y-6">
               <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-accent/10 text-accent border border-accent/20">
                 <UserPlus size={14} />
@@ -108,7 +108,7 @@ export function JoinMovement() {
               <h2 className="font-headline text-3xl sm:text-5xl md:text-7xl font-bold leading-tight">
                 Join the <br/> <span className="text-accent italic font-normal underline decoration-white/10 underline-offset-8">Movement.</span>
               </h2>
-              <p className="text-base sm:text-lg md:text-xl font-light opacity-80 leading-relaxed max-w-xl">
+              <p className="text-base sm:text-lg md:text-xl font-light opacity-80 leading-relaxed max-w-xl mx-auto md:mx-0">
                 Ready to contribute to the vision of reaching 1 Million students? Share your details naturally below, and Smt. Revathi Kamath will reach back with a personal note and a custom welcome poster.
               </p>
             </div>
@@ -132,7 +132,7 @@ export function JoinMovement() {
                     </span>
                     <Quote size={20} className="opacity-20" />
                   </div>
-                  <CardContent className="p-5 sm:p-12 space-y-6 md:space-y-8">
+                  <CardContent className="p-5 sm:p-12 space-y-6 md:space-y-8 text-center md:text-left">
                     <div className="prose prose-blue prose-sm sm:prose-base max-w-none font-headline italic text-primary leading-relaxed whitespace-pre-wrap">
                       {response.note}
                     </div>
@@ -144,7 +144,7 @@ export function JoinMovement() {
                     </div>
 
                     <div className="space-y-4 pt-4 border-t border-slate-100">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-center md:justify-between">
                          <h4 className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-primary flex items-center gap-2">
                            <ImageIcon size={14} className="text-accent" />
                            Your Custom Poster

@@ -17,7 +17,7 @@ export function VisionaryStory() {
       <div className="container mx-auto px-4 sm:px-8 relative z-10 max-w-7xl">
         <div className="grid lg:grid-cols-12 gap-10 md:gap-24 items-start">
           {/* Text content */}
-          <div className="lg:col-span-7 space-y-6 md:space-y-10 pt-4 md:pt-10">
+          <div className="lg:col-span-7 space-y-6 md:space-y-10 pt-4 md:pt-10 text-center md:text-left">
             <div className="space-y-3 md:space-y-4">
               <h2 className="text-[10px] font-bold text-accent uppercase tracking-[0.5em]">The Inspiration</h2>
               <h3 className="font-headline text-3xl sm:text-4xl md:text-5xl font-bold text-primary leading-tight">
@@ -40,14 +40,14 @@ export function VisionaryStory() {
                 Recognizing the importance of technology in modern learning, I have introduced computer education, digital classrooms, STEM laboratories, and <strong>ETM (Education Technology Matters)</strong> labs, ensuring that rural students have access to the same educational tools and opportunities available in urban areas.
               </p>
               
-              <div className="bg-primary text-white p-6 md:p-10 rounded-2xl md:rounded-3xl shadow-xl relative overflow-hidden">
+              <div className="bg-primary text-white p-6 md:p-10 rounded-2xl md:rounded-3xl shadow-xl relative overflow-hidden text-center md:text-left">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
                 <p className="italic text-lg sm:text-xl md:text-2xl relative z-10 font-headline leading-relaxed">
                   "Every child deserves access to quality education, regardless of where they are born. We bridge the gap with knowledge, skills, and confidence."
                 </p>
                 <div className="mt-6 pt-4 border-t border-white/20">
-                  <div className="flex items-center gap-4">
-                    <div className="h-px w-8 bg-accent"></div>
+                  <div className="flex flex-col md:flex-row items-center gap-4 justify-center md:justify-start">
+                    <div className="hidden md:block h-px w-8 bg-accent"></div>
                     <div className="flex flex-col">
                       <span className="text-[10px] font-bold uppercase tracking-widest text-accent">Smt. Revathi Kamath</span>
                       <span className="text-[8px] font-medium uppercase tracking-[0.15em] text-accent/70 mt-1">Philanthropist, Environmentalist & Entrepreneur</span>
@@ -57,7 +57,7 @@ export function VisionaryStory() {
               </div>
 
               <div className="space-y-4 pt-4 md:pt-6">
-                <p className="text-xs sm:text-sm opacity-80 leading-relaxed italic border-l-2 border-slate-100 pl-4">
+                <p className="text-xs sm:text-sm opacity-80 leading-relaxed italic border-l-0 md:border-l-2 border-slate-100 pl-0 md:pl-4">
                   Smt. Revathi Kamath, the proud mother of Nithin and Nikhil Kamath (Zerodha), leads this mission supported by the 14-year legacy of the <strong>Billion Hopes Trust</strong>, as we continue to build a promise of educational excellence.
                 </p>
               </div>
@@ -81,7 +81,7 @@ export function VisionaryStory() {
                 )}
               </div>
 
-              <div className="absolute -bottom-4 -right-2 md:-bottom-8 md:-right-8 bg-accent text-white p-4 md:p-6 shadow-2xl max-w-[150px] sm:max-w-[220px] rounded-2xl z-20">
+              <div className="absolute -bottom-4 -right-2 md:-bottom-8 md:-right-8 bg-accent text-white p-4 md:p-6 shadow-2xl max-w-[150px] sm:max-w-[220px] rounded-2xl z-20 text-center">
                  <p className="text-[7px] md:text-[8px] font-black uppercase tracking-widest mb-1">Our Goal for 2027</p>
                  <p className="text-xs sm:text-base font-light opacity-90 leading-tight">Empower <span className="font-bold text-white underline decoration-white/30 underline-offset-4">1 Lakh Students</span> globally.</p>
               </div>
@@ -99,8 +99,8 @@ export function VisionaryStory() {
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent opacity-0 sm:group-hover/etm:opacity-100 transition-opacity"></div>
-                <div className="absolute bottom-3 left-3 right-3 text-white opacity-0 sm:group-hover/etm:opacity-100 transition-opacity">
-                  <div className="flex items-center gap-2">
+                <div className="absolute bottom-3 left-3 right-3 text-white opacity-0 sm:group-hover/etm:opacity-100 transition-opacity text-center">
+                  <div className="flex items-center justify-center gap-2">
                     <Monitor className="w-3.5 h-3.5 text-accent" />
                     <span className="text-[7px] md:text-[8px] font-black uppercase tracking-widest">ETM Lab Initiative</span>
                   </div>

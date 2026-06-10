@@ -37,7 +37,7 @@ export function Journal() {
           <div className="space-y-8">
             <div className="space-y-4">
               <h2 className="text-sm font-bold text-accent uppercase tracking-[0.2em]">Personal Engagement</h2>
-              <h3 className="font-headline text-4xl font-bold">Kamath's Narrative Journal</h3>
+              <h3 className="font-headline text-4xl font-bold">Revathi Kamath's Narrative Journal</h3>
               <p className="text-lg text-muted-foreground font-light leading-relaxed">
                 Experience a heartfelt update personally crafted for you. Our AI tool captures the unique voice and vision of our founder, Smt. Revathi Kamath, to share the direct impact of your kindness.
               </p>

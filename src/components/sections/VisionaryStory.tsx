@@ -16,18 +16,18 @@ export function VisionaryStory() {
       
       <div className="container mx-auto px-6 md:px-8 relative z-10 max-w-7xl">
         <div className="grid lg:grid-cols-12 gap-12 md:gap-24 items-start">
-          {/* Text content - Adjusted from col-span-8 to col-span-7 */}
+          {/* Text content */}
           <div className="lg:col-span-7 space-y-8 md:space-y-10 pt-4 md:pt-10">
             <div className="space-y-3 md:space-y-4">
               <h2 className="text-[10px] font-bold text-accent uppercase tracking-[0.5em]">The Inspiration</h2>
               <h3 className="font-headline text-3xl md:text-5xl font-bold text-primary leading-tight">
-                About Me / <br className="hidden md:block" /> Revathi Kamath
+                About Me
               </h3>
             </div>
             
             <div className="space-y-6 text-sm md:text-lg text-slate-600 font-light leading-relaxed">
               <p className="first-letter:text-5xl md:first-letter:text-7xl first-letter:font-headline first-letter:text-primary first-letter:mr-2 md:first-letter:mr-3 first-letter:float-left first-letter:leading-none">
-                For the past six years, I have been dedicated to transforming rural education by improving learning environments and creating better opportunities for students in aided and government schools across Karnataka.
+                I am Revathi Kamath, for the past six years, I have been dedicated to transforming rural education by improving learning environments and creating better opportunities for students in aided and government schools across Karnataka.
               </p>
               <p>
                 Believing that quality education is the foundation of a stronger society, my focus has been on upgrading school infrastructure through the construction of toilets, improved sanitation facilities, classroom repairs, clean drinking water systems, playground development, and the provision of sports equipment.
@@ -61,7 +61,7 @@ export function VisionaryStory() {
             </div>
           </div>
 
-          {/* Image content - Increased from col-span-4 to col-span-5 (approx 30% wider relative to total layout) */}
+          {/* Image content */}
           <div className="lg:col-span-5 relative group lg:pt-32 transition-transform duration-700 space-y-8 md:space-y-12">
             <div className="relative">
               <div className="absolute -inset-3 md:-inset-4 border border-slate-100 translate-x-4 translate-y-4 md:translate-x-6 md:translate-y-6 -z-10 rounded-xl transition-transform duration-500 group-hover:translate-x-3 group-hover:translate-y-3"></div>

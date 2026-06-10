@@ -57,8 +57,8 @@ export function VisionaryStory() {
               </div>
 
               <div className="space-y-6">
-                <p className="text-xs md:text-sm opacity-80 pt-4">
-                  Supported by the 14-year legacy of the <strong>Billion Hopes Trust</strong> and the visionary leadership shared with Nithin and Nikhil Kamath (Zerodha), we continue to build a promise of educational excellence.
+                <p className="text-xs md:text-sm opacity-80 pt-4 leading-relaxed">
+                  Supported by the 14-year legacy of the <strong>Billion Hopes Trust</strong> and the visionary leadership shared by <strong>Smt. Revathi Kamath</strong> with <strong>Nithin and Nikhil Kamath (Zerodha)</strong>, we continue to build a promise of educational excellence.
                 </p>
               </div>
             </div>

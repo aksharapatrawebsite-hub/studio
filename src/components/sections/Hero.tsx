@@ -25,7 +25,7 @@ export function Hero() {
                 <span className="text-[10px] font-black uppercase tracking-[0.2em]">Quality Education for All</span>
               </div>
               <h1 className="font-headline text-3xl sm:text-5xl lg:text-7xl font-bold leading-tight text-secondary">
-                Quality education <span className="text-primary italic font-normal whitespace-nowrap">is every child's right.</span>
+                Quality education is every child's right.
               </h1>
               <p className="text-base sm:text-lg md:text-xl text-slate-500 font-light leading-relaxed border-l-0 md:border-l-4 border-accent pl-0 md:pl-10 max-w-2xl mx-auto md:mx-0">
                 Smt. Revathi Kamath, the proud mother of Nithin and Nikhil Kamath (Zerodha), leads this mission supported by the 14-year legacy of the Billion Hopes Trust.

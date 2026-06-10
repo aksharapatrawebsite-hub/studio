@@ -16,7 +16,7 @@ export function Team() {
     },
     {
       name: 'Dr. Dayaprasad G Kulkarni',
-      role: 'Founder & Director',
+      role: 'Director',
       bio: 'Public health expert leading grassroots work in North East India and underserved regions.',
       image: PlaceHolderImages.find(img => img.id === 'dr-dayaprasad')!
     },

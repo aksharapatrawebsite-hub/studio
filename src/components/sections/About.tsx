@@ -23,7 +23,7 @@ export function About() {
                 The inspiration behind this movement is <strong>Smt. Revathi Kamath</strong>, whose lifelong commitment to sustainable living, ecology, and restoration of Mother Earth guides our institutional mission.
               </p>
               <p>
-                As the mother of Nithin and Nikhil Kamath (Zerodha), her visionary leadership has transformed personal philanthropy into a scalable framework for educational excellence, supported by the 14-year legacy of the <strong>Billion Hopes Trust</strong>.
+                Smt. Revathi Kamath, the proud mother of <strong>Nithin and Nikhil Kamath (Zerodha)</strong>, has transformed personal philanthropy into a scalable framework for educational excellence, supported by the 14-year legacy of the <strong>Billion Hopes Trust</strong>.
               </p>
               <div className="bg-slate-50 border-l-4 border-accent p-10 shadow-sm relative">
                 <span className="absolute top-4 left-4 text-6xl text-accent/10 font-headline">"</span>

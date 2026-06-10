@@ -50,7 +50,7 @@ export function Origins() {
 
               <div className="p-6 md:p-8 bg-white/5 border-l-4 border-accent rounded-r-2xl">
                 <p>
-                  Under the leadership of <strong>Smt. Revathi Kamath</strong>, mother of Nithin Kamath and Nikhil Kamath of Zerodha, and in collaboration with <strong>Anitha Dasappa, Dr. Dayaprasad G Kulkarni, Navya Raju, and B.R. Naveen Krishna</strong>, and in association & support of <strong>Billion Hopes Trust</strong>, which has been serving society for the past 14 years, we aim to build a transparent and scalable platform for educational transformation.
+                  Under the leadership of <strong>Smt. Revathi Kamath</strong>, proud mother of <strong>Nithin and Nikhil Kamath (Zerodha)</strong>, and in collaboration with <strong>Anitha Dasappa, Dr. Dayaprasad G Kulkarni, Navya Raju, and B.R. Naveen Krishna</strong>, and in association & support of <strong>Billion Hopes Trust</strong>, which has been serving society for the past 14 years, we aim to build a transparent and scalable platform for educational transformation.
                 </p>
               </div>
 

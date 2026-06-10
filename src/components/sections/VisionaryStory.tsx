@@ -58,7 +58,7 @@ export function VisionaryStory() {
 
               <div className="space-y-6">
                 <p className="text-xs md:text-sm opacity-80 pt-4 leading-relaxed">
-                  Supported by the 14-year legacy of the <strong>Billion Hopes Trust</strong> and the visionary leadership shared with <strong>Nithin and Nikhil Kamath (Zerodha)</strong>, we continue to build a promise of educational excellence.
+                  Smt. Revathi Kamath, the proud mother of <strong>Nithin and Nikhil Kamath (Zerodha)</strong>, leads this mission supported by the 14-year legacy of the <strong>Billion Hopes Trust</strong>, as we continue to build a promise of educational excellence.
                 </p>
               </div>
             </div>

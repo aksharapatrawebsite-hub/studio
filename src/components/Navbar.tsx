@@ -6,7 +6,7 @@ import { Logo } from './Logo';
 import { Button } from '@/components/ui/button';
 import { 
   Menu, X, Phone, ShieldCheck, Facebook, Instagram, Twitter, 
-  ChevronDown, BookOpen, Heart, Users, LineChart, School 
+  ChevronDown, BookOpen, Heart, Users, School 
 } from 'lucide-react';
 import Link from 'next/link';
 import {
@@ -56,27 +56,27 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-slate-100 shadow-sm">
-      <div className="hidden md:flex h-7 bg-secondary text-white items-center px-4 md:px-8 text-[9px] font-black uppercase tracking-[0.2em]">
+      <div className="hidden md:flex h-9 bg-secondary text-white items-center px-4 md:px-8 text-[11px] font-black uppercase tracking-[0.2em]">
         <div className="container mx-auto flex justify-between items-center max-w-7xl">
           <div className="flex items-center gap-6 lg:gap-10">
             <span className="flex items-center gap-2 opacity-95">
-              <Phone size={10} className="text-accent" /> +1 (312) 785-8867
+              <Phone size={11} className="text-accent" /> +1 (312) 785-8867
             </span>
             <div className="flex items-center gap-6">
               <span className="flex items-center gap-2 opacity-95">
-                <ShieldCheck size={10} className="text-accent" /> 80G Tax Exempt
+                <ShieldCheck size={11} className="text-accent" /> 80G Tax Exempt
               </span>
               <span className="flex items-center gap-2 opacity-95">
-                <ShieldCheck size={10} className="text-accent" /> FCRA Registered
+                <ShieldCheck size={11} className="text-accent" /> FCRA Registered
               </span>
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-accent font-black hidden lg:block tracking-widest text-[8px]">Quality education is every child's right</span>
+            <span className="text-accent font-black hidden lg:block tracking-widest text-[9px]">Quality education is every child's right</span>
             <div className="flex items-center gap-3 border-l border-white/20 pl-4 ml-1">
-              <Link href="#" className="hover:text-accent transition-colors"><Facebook size={12} /></Link>
-              <Link href="#" className="hover:text-accent transition-colors"><Instagram size={12} /></Link>
-              <Link href="#" className="hover:text-accent transition-colors"><Twitter size={12} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Facebook size={13} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Instagram size={13} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Twitter size={13} /></Link>
             </div>
           </div>
         </div>
@@ -114,7 +114,7 @@ export function Navbar() {
             asChild
             className="rounded-full px-8 h-10 shadow-lg bg-accent hover:bg-accent/90 text-[9px] font-black uppercase tracking-widest"
           >
-            <Link href="/donate">Donate Now</Link>
+            <Link href="/donate">Donate Today</Link>
           </Button>
         </div>
 
@@ -152,7 +152,7 @@ export function Navbar() {
             ))}
             <div className="pt-8 flex flex-col gap-4">
               <Button asChild className="w-full h-14 rounded-xl text-base bg-accent hover:bg-accent/90" onClick={() => setIsMobileMenuOpen(false)}>
-                <Link href="/donate">Donate Now</Link>
+                <Link href="/donate">Donate Today</Link>
               </Button>
             </div>
           </div>

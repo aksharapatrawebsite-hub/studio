@@ -31,7 +31,7 @@ export function Hero() {
                 <span className="text-primary italic font-normal">is every child's right.</span>
               </h1>
               <p className="text-sm md:text-xl text-slate-500 font-light leading-relaxed border-l-4 border-accent pl-4 md:pl-10 max-w-2xl">
-                Providing quality education for underserved rural communities to realize their true potential. One child. One family. One generation at a time.
+                Smt. Revathi Kamath, the proud mother of Nithin and Nikhil Kamath (Zerodha), leads this mission supported by the 14-year legacy of the Billion Hopes Trust.
               </p>
             </div>
 
@@ -48,8 +48,8 @@ export function Hero() {
                 variant="outline" 
                 className="w-full sm:w-auto rounded-xl md:rounded-sm px-8 h-12 md:h-14 text-xs md:text-sm border-primary/20 hover:bg-accent/5 hover:text-primary hover:border-accent/40 transition-all text-primary font-bold"
               >
-                <Link href="#impact">
-                  Explore our works
+                <Link href="/donate">
+                  Donate Today
                 </Link>
               </Button>
             </div>

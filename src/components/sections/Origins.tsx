@@ -50,7 +50,7 @@ export function Origins() {
 
               <div className="p-6 md:p-8 bg-white/5 border-l-4 border-accent rounded-r-2xl">
                 <p>
-                  Under the leadership of <strong>Smt. Revathi Kamath</strong>, the proud mother of <strong>Nithin and Nikhil Kamath (Zerodha)</strong>, and in collaboration with <strong>Anitha Dasappa, Dr. Dayaprasad G Kulkarni, Navya Raju, and B.R. Naveen Krishna</strong>, and supported by the 14-year legacy of the <strong>Billion Hopes Trust</strong>, we aim to build a transparent and scalable platform for educational transformation.
+                  Smt. Revathi Kamath, the proud mother of Nithin and Nikhil Kamath (Zerodha), leads this mission in collaboration with Anitha Dasappa, Dr. Dayaprasad G Kulkarni, Navya Raju, and B.R. Naveen Krishna, and is supported by the 14-year legacy of the Billion Hopes Trust. Together, we aim to build a transparent and scalable platform for educational transformation.
                 </p>
               </div>
 

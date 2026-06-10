@@ -55,15 +55,17 @@ export function Origins() {
               </div>
 
               <div className="pt-12 border-t border-white/10">
-                <div className="grid md:grid-cols-12 gap-8 lg:gap-16 items-start">
-                  <div className="md:col-span-12 space-y-10 text-center md:text-left">
-                    <div className="space-y-6">
-                      <h4 className="flex items-center justify-center md:justify-start gap-3 text-accent font-black text-[10px] md:text-xs uppercase tracking-[0.3em] mb-4">
-                        <ShieldCheck size={18} className="text-accent" /> THE WEBSITE WILL PUBLICLY SHOWCASE:
-                      </h4>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 max-w-md mx-auto md:mx-0">
+                <div className="space-y-10">
+                  <div className="space-y-6">
+                    <h4 className="flex items-center justify-center md:justify-start gap-3 text-accent font-black text-[10px] md:text-xs uppercase tracking-[0.3em] mb-4">
+                      <ShieldCheck size={18} className="text-accent" /> THE WEBSITE WILL PUBLICLY SHOWCASE:
+                    </h4>
+                    
+                    {/* Centered container for mobile, left-aligned items internally */}
+                    <div className="flex justify-center md:justify-start">
+                      <div className="inline-flex flex-col gap-y-5 text-left">
                         {publicShowcase.map((item, i) => (
-                          <div key={i} className="flex items-center gap-4 group justify-center sm:justify-start">
+                          <div key={i} className="flex items-center gap-4 group">
                             <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center text-accent shrink-0 group-hover:bg-accent group-hover:text-white transition-all">
                               <CheckCircle2 size={12} />
                             </div>
@@ -72,12 +74,12 @@ export function Origins() {
                         ))}
                       </div>
                     </div>
-                    
-                    <div className="pt-8 border-t border-white/5">
-                      <p className="text-base md:text-xl font-headline italic opacity-80 leading-relaxed text-slate-300 max-w-2xl mx-auto md:mx-0">
-                        "Together, we can bring hope, opportunity, and a brighter future to thousands of children."
-                      </p>
-                    </div>
+                  </div>
+                  
+                  <div className="pt-8 border-t border-white/5">
+                    <p className="text-base md:text-xl font-headline italic opacity-80 leading-relaxed text-slate-300 max-w-2xl mx-auto md:mx-0">
+                      "Together, we can bring hope, opportunity, and a brighter future to thousands of children."
+                    </p>
                   </div>
                 </div>
               </div>

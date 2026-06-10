@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from 'react';
@@ -6,13 +5,18 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { extractLeadData } from '@/ai/flows/lead-extraction-flow';
-import { Loader2, Sparkles, Send, UserPlus, Quote, CheckCircle2 } from 'lucide-react';
-import { getFirestore, collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { initializeFirebase } from '@/firebase';
+import { generatePoster } from '@/ai/flows/poster-generator-flow';
+import { Loader2, Sparkles, Send, UserPlus, Quote, CheckCircle2, Download, Image as ImageIcon, Share2 } from 'lucide-react';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { useFirestore } from '@/firebase';
+import Image from 'next/image';
 
 export function JoinMovement() {
+  const firestore = useFirestore();
   const [query, setQuery] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGeneratingPoster, setIsGeneratingPoster] = useState(false);
+  const [posterUrl, setPosterUrl] = useState<string | null>(null);
   const [response, setResponse] = useState<{
     note: string;
     data: any;
@@ -23,6 +27,7 @@ export function JoinMovement() {
     if (!query.trim()) return;
     setIsSubmitting(true);
     setResponse(null);
+    setPosterUrl(null);
     setIsSaved(false);
 
     try {
@@ -35,9 +40,8 @@ export function JoinMovement() {
       });
 
       // 2. Save to Firestore (Database)
-      const { firestore } = initializeFirebase();
       if (firestore) {
-        await addDoc(collection(firestore, 'memberLeads'), {
+        addDoc(collection(firestore, 'memberLeads'), {
           ...result.extractedData,
           rawQuery: query,
           personalizedNote: result.personalizedNote,
@@ -46,11 +50,25 @@ export function JoinMovement() {
         setIsSaved(true);
       }
 
+      // 3. Generate Poster in background
+      setIsGeneratingPoster(true);
+      const posterResult = await generatePoster({ name: result.extractedData.name });
+      setPosterUrl(posterResult.imageUrl);
+
     } catch (error) {
       console.error("Error processing join request:", error);
     } finally {
       setIsSubmitting(false);
+      setIsGeneratingPoster(false);
     }
+  };
+
+  const handleDownload = () => {
+    if (!posterUrl) return;
+    const link = document.createElement('a');
+    link.href = posterUrl;
+    link.download = `Akshara_Patra_Welcome_${response?.data.name || 'Member'}.png`;
+    link.click();
   };
 
   return (
@@ -69,7 +87,7 @@ export function JoinMovement() {
                 Join the <br/> <span className="text-accent italic font-normal underline decoration-white/10 underline-offset-8">Movement.</span>
               </h2>
               <p className="text-xl font-light opacity-80 leading-relaxed max-w-xl">
-                Ready to contribute to the vision of reaching 1 Million students? Share your details naturally below, and Smt. Revathi Kamath will reach back with a personal note of gratitude.
+                Ready to contribute to the vision of reaching 1 Million students? Share your details naturally below, and Smt. Revathi Kamath will reach back with a personal note and a custom welcome poster for your social circles.
               </p>
             </div>
 
@@ -87,13 +105,13 @@ export function JoinMovement() {
                 <Card className="border-none shadow-2xl bg-white text-secondary rounded-[3rem] overflow-hidden">
                   <div className="bg-accent p-6 flex items-center justify-between text-white">
                     <span className="text-[10px] font-black uppercase tracking-widest flex items-center gap-2">
-                      {isSaved ? <CheckCircle2 size={14} /> : null} 
-                      {isSaved ? "Information Registered" : "Processing..."}
+                      <CheckCircle2 size={14} /> 
+                      Mission Member Extracted
                     </span>
                     <Quote size={24} className="opacity-20" />
                   </div>
-                  <CardContent className="p-12 space-y-8">
-                    <div className="prose prose-blue max-w-none font-headline italic text-xl text-primary leading-relaxed whitespace-pre-wrap">
+                  <CardContent className="p-8 md:p-12 space-y-8">
+                    <div className="prose prose-blue max-w-none font-headline italic text-lg md:text-xl text-primary leading-relaxed whitespace-pre-wrap">
                       {response.note}
                     </div>
                     
@@ -108,13 +126,43 @@ export function JoinMovement() {
                       </div>
                     </div>
 
-                    <Button 
-                      onClick={() => { setResponse(null); setQuery(''); }} 
-                      variant="outline" 
-                      className="w-full rounded-2xl h-12 border-slate-200"
-                    >
-                      Join with another query
-                    </Button>
+                    {/* AI Generated Poster Section */}
+                    <div className="space-y-4 pt-4">
+                      <div className="flex items-center justify-between">
+                         <h4 className="text-[10px] font-black uppercase tracking-widest text-primary flex items-center gap-2">
+                           <ImageIcon size={14} className="text-accent" />
+                           Personalized Welcome Poster
+                         </h4>
+                      </div>
+                      
+                      {isGeneratingPoster ? (
+                        <div className="aspect-video bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center gap-3 animate-pulse">
+                          <Loader2 className="animate-spin text-accent" />
+                          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Generating your poster...</p>
+                        </div>
+                      ) : posterUrl ? (
+                        <div className="space-y-4">
+                          <div className="relative aspect-video rounded-2xl overflow-hidden shadow-lg border border-slate-100 group">
+                            <Image src={posterUrl} alt="Welcome Poster" fill className="object-cover" />
+                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                               <Button onClick={handleDownload} variant="secondary" size="sm" className="rounded-full">
+                                 <Download className="mr-2 h-4 w-4" /> Download
+                               </Button>
+                            </div>
+                          </div>
+                          <div className="flex gap-3">
+                            <Button onClick={handleDownload} className="flex-1 rounded-xl h-12 text-[10px] font-black uppercase tracking-widest bg-accent hover:bg-accent/90">
+                              <Download className="mr-2 h-4 w-4" /> Save Poster
+                            </Button>
+                            <Button variant="outline" onClick={() => { setResponse(null); setQuery(''); }} className="flex-1 rounded-xl h-12 text-[10px] font-black uppercase tracking-widest border-slate-200">
+                              Try Another
+                            </Button>
+                          </div>
+                        </div>
+                      ) : (
+                        <p className="text-[10px] text-slate-400 italic">Poster generation skipped or failed.</p>
+                      )}
+                    </div>
                   </CardContent>
                 </Card>
               </div>
@@ -125,7 +173,7 @@ export function JoinMovement() {
                     <Sparkles size={32} />
                   </div>
                   <h3 className="font-headline text-3xl font-bold">AI Member Registration</h3>
-                  <p className="text-sm opacity-60">Enter your details naturally in the box below.</p>
+                  <p className="text-sm opacity-60">Enter your details naturally and receive a personalized welcome post.</p>
                 </div>
 
                 <div className="space-y-6">
@@ -146,13 +194,13 @@ export function JoinMovement() {
                     ) : (
                       <Send className="mr-3 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                     )}
-                    {isSubmitting ? "Extracting Details..." : "Join Akshara Patra"}
+                    {isSubmitting ? "Generating Personal Pack..." : "Join Akshara Patra"}
                   </Button>
                 </div>
 
                 <div className="text-center">
                   <p className="text-[9px] font-black uppercase tracking-[0.3em] opacity-40">
-                    Your data is secured and stored for manual outreach
+                    AI will extract your details and generate a shareable welcome poster
                   </p>
                 </div>
               </Card>

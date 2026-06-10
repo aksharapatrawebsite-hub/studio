@@ -1,4 +1,3 @@
-
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/sections/Hero';
 import { VisionaryStory } from '@/components/sections/VisionaryStory';
@@ -7,7 +6,6 @@ import { Purpose } from '@/components/sections/Purpose';
 import { ImpactGallery } from '@/components/sections/ImpactGallery';
 import { Sponsorship } from '@/components/sections/Sponsorship';
 import { LegacyTimeline } from '@/components/sections/LegacyTimeline';
-import { TransparencyHub } from '@/components/sections/TransparencyHub';
 import { Team } from '@/components/sections/Team';
 import { Journal } from '@/components/sections/Journal';
 import { JoinMovement } from '@/components/sections/JoinMovement';
@@ -25,7 +23,6 @@ export default function Home() {
       <Purpose />
       <Sponsorship />
       <Journal />
-      <TransparencyHub />
       <JoinMovement />
       <Team />
       <Footer />

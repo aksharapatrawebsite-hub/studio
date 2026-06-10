@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from 'react';
@@ -50,13 +49,6 @@ export function Navbar() {
       items: [
         { name: 'Become a Volunteer', href: '/signup', icon: <Users size={14} /> },
         { name: 'Join the Movement', href: '#join', icon: <Heart size={14} /> },
-      ]
-    },
-    { 
-      name: 'Transparency', 
-      items: [
-        { name: 'Impact Reports', href: '#transparency', icon: <LineChart size={14} /> },
-        { name: 'Financial Distribution', href: '#transparency', icon: <LineChart size={14} /> },
       ]
     },
   ];

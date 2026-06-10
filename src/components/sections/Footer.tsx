@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Logo } from '../Logo';
 import { Facebook, Instagram, Mail, Phone, MapPin, Twitter } from 'lucide-react';
@@ -34,7 +33,6 @@ export function Footer() {
               <li><Link href="#story" className="hover:text-white transition-colors">Visionary Narrative</Link></li>
               <li><Link href="#impact" className="hover:text-white transition-colors">School restoration</Link></li>
               <li><Link href="#purpose" className="hover:text-white transition-colors">Strategic Pillars</Link></li>
-              <li><Link href="#transparency" className="hover:text-white transition-colors">Reports & Compliance</Link></li>
             </ul>
           </div>
 

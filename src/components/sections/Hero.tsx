@@ -23,11 +23,11 @@ export function Hero() {
                 <Sparkles size={12} className="text-accent" />
                 <span className="text-[10px] font-black uppercase tracking-[0.2em]">Quality Education for All</span>
               </div>
-              <h1 className="font-headline text-2xl sm:text-5xl lg:text-7xl font-bold leading-tight text-secondary">
+              <h1 className="font-headline text-2xl sm:text-4xl lg:text-7xl font-bold leading-tight text-secondary whitespace-normal md:whitespace-nowrap">
                 Quality education is every child's right.
               </h1>
-              <p className="text-base sm:text-lg md:text-xl text-slate-500 font-light leading-relaxed border-l-0 md:border-l-4 border-accent pl-0 md:pl-10 max-w-2xl mx-auto md:mx-0">
-                Smt. Revathi Kamath, a philanthropist, environmentalist, and renowned landscaper, and the proud mother of Nithin and Nikhil Kamath (Zerodha). This mission is supported by the 14-year legacy of the AarogyaSeva Foundation.
+              <p className="text-base sm:text-lg md:text-xl text-slate-500 font-light leading-relaxed border-l-0 md:border-l-4 border-accent pl-0 md:pl-10 max-w-2xl mx-auto md:mx-0 text-center md:text-left">
+                Guided by the vision of Smt. Revathi Kamath—renowned philanthropist, environmentalist, and landscaper—this initiative builds upon the strong 14-year legacy of the AarogyaSeva Foundation. She is also the proud mother of Nithin Kamath and Nikhil Kamath, founders of Zerodha.
               </p>
             </div>
 
@@ -88,7 +88,7 @@ export function Hero() {
                  </p>
                  <div className="mt-2 sm:mt-6 space-y-0.5 sm:space-y-1">
                    <p className="text-[8px] sm:text-xs font-bold text-accent uppercase tracking-widest">— Smt. Revathi Kamath</p>
-                   <p className="text-[6px] sm:text-[9px] font-medium text-slate-400 uppercase tracking-[0.15em]">Philanthropist, Environmentalist & Renowned Landscaper</p>
+                   <p className="text-[6px] sm:text-[9px] font-medium text-slate-400 uppercase tracking-[0.15em]">Philanthropist, Environmentalist & Landscaper</p>
                  </div>
               </div>
             </div>

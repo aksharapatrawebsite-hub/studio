@@ -49,7 +49,7 @@ export function VisionaryStory() {
                     <div className="hidden md:block h-px w-8 bg-accent"></div>
                     <div className="flex flex-col">
                       <span className="text-[10px] font-bold uppercase tracking-widest text-accent">Smt. Revathi Kamath</span>
-                      <span className="text-[8px] font-medium uppercase tracking-[0.15em] text-accent/70 mt-1">Philanthropist, Environmentalist & Renowned Landscaper</span>
+                      <span className="text-[8px] font-medium uppercase tracking-[0.15em] text-accent/70 mt-1">Philanthropist, Environmentalist & Landscaper</span>
                     </div>
                   </div>
                 </div>
@@ -57,7 +57,7 @@ export function VisionaryStory() {
 
               <div className="space-y-4 pt-4 md:pt-6">
                 <p className="text-xs sm:text-sm opacity-80 leading-relaxed italic border-l-0 md:border-l-2 border-slate-100 pl-0 md:pl-4 text-center md:text-left">
-                  Smt. Revathi Kamath, the proud mother of Nithin and Nikhil Kamath (Zerodha), leads this mission supported by the 14-year legacy of the <strong>AarogyaSeva Foundation</strong>.
+                  Guided by the vision of Smt. Revathi Kamath—renowned philanthropist, environmentalist, and landscaper—this initiative builds upon the strong 14-year legacy of the AarogyaSeva Foundation. She is also the proud mother of Nithin Kamath and Nikhil Kamath, founders of Zerodha.
                 </p>
               </div>
             </div>

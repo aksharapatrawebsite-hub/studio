@@ -16,8 +16,8 @@ export function Team() {
     },
     {
       name: 'Dr. Dayaprasad G Kulkarni',
-      role: 'Director',
-      bio: 'Public health expert leading grassroots work in North East India and underserved regions.',
+      role: 'Founder and Director of AarogyaSeva and The Billion Hopes Philanthropic Fund',
+      bio: 'Public health expert and visionary leader dedicated to grassroots social transformation and universal healthcare access across underserved regions.',
       image: PlaceHolderImages.find(img => img.id === 'dr-dayaprasad')!
     },
     {
@@ -79,7 +79,7 @@ export function Team() {
                 </div>
                 <div className="p-6 space-y-2 text-center">
                   <h4 className="font-headline text-xl font-bold text-primary">{member.name}</h4>
-                  <p className="text-[10px] font-bold text-accent uppercase tracking-widest leading-tight h-8 flex items-center justify-center">{member.role}</p>
+                  <p className="text-[10px] font-bold text-accent uppercase tracking-widest leading-tight h-12 flex items-center justify-center">{member.role}</p>
                   <p className="text-sm text-muted-foreground font-light line-clamp-3">{member.bio}</p>
                 </div>
               </CardContent>

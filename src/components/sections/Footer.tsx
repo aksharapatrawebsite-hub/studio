@@ -11,7 +11,7 @@ export function Footer() {
       <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           <div className="space-y-6">
-            <Logo className="invert brightness-0" />
+            <Logo variant="light" />
             <p className="text-slate-400 text-sm font-light leading-relaxed">
               Advancing rural education and infrastructure through institutionalized stewardship and radical transparency.
             </p>

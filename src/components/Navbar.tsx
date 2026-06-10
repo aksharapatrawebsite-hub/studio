@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -24,38 +25,37 @@ export function Navbar() {
     { 
       name: 'Who We Are', 
       items: [
-        { name: 'About Us', href: '#story', icon: <Users size={14} /> },
-        { name: 'Our Vision & Mission', href: '#purpose', icon: <Heart size={14} /> },
-        { name: 'Governance & Team', href: '#team', icon: <ShieldCheck size={14} /> },
+        { name: 'About Us', href: '/who-we-are#story', icon: <Users size={14} /> },
+        { name: 'Vision & Mission', href: '/who-we-are#purpose', icon: <Heart size={14} /> },
+        { name: 'Core Team', href: '/who-we-are#team', icon: <ShieldCheck size={14} /> },
       ]
     },
     { 
       name: 'Social Works', 
       items: [
-        { name: 'School Restoration', href: '#impact', icon: <School size={14} /> },
-        { name: 'Infrastructure Support', href: '#purpose', icon: <ShieldCheck size={14} /> },
-        { name: 'Digital Learning (ETM)', href: '#purpose', icon: <BookOpen size={14} /> },
+        { name: 'School Restoration', href: '/social-works', icon: <School size={14} /> },
+        { name: 'Besagara Halli', href: '/social-works#besagarahalli', icon: <ShieldCheck size={14} /> },
+        { name: 'Digital Learning', href: '/social-works#purpose', icon: <BookOpen size={14} /> },
       ]
     },
     { 
       name: 'News & Stories', 
       items: [
-        { name: 'Impact Stories', href: '#journal', icon: <BookOpen size={14} /> },
-        { name: 'Founder\'s Narrative', href: '#journal', icon: <Heart size={14} /> },
+        { name: 'Founder\'s Narrative', href: '/news-and-stories', icon: <Heart size={14} /> },
+        { name: 'AI Narrative Journal', href: '/news-and-stories#journal', icon: <BookOpen size={14} /> },
       ]
     },
     { 
       name: 'Get Involved', 
       items: [
-        { name: 'Become a Volunteer', href: '/signup', icon: <Users size={14} /> },
-        { name: 'Join the Movement', href: '#join', icon: <Heart size={14} /> },
+        { name: 'Become a Member', href: '/get-involved', icon: <Users size={14} /> },
+        { name: 'Volunteer Sign-up', href: '/signup', icon: <Heart size={14} /> },
       ]
     },
   ];
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-slate-100 shadow-sm">
-      {/* Top utility bar */}
       <div className="hidden md:flex h-8 bg-secondary text-white items-center px-4 md:px-8 text-[8px] font-bold uppercase tracking-[0.2em]">
         <div className="container mx-auto flex justify-between items-center max-w-7xl">
           <div className="flex items-center gap-4 md:gap-6">
@@ -121,7 +121,6 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="md:hidden fixed inset-0 z-[60] bg-white flex flex-col p-6 animate-in fade-in slide-in-from-top duration-300">
           <div className="flex justify-between items-center mb-10">
@@ -150,14 +149,6 @@ export function Navbar() {
               <Button asChild className="w-full h-14 rounded-xl text-base bg-accent hover:bg-accent/90" onClick={() => setIsMobileMenuOpen(false)}>
                 <Link href="/donate">Donate Now</Link>
               </Button>
-              <Button variant="outline" className="w-full h-14 rounded-xl text-base border-primary/20 text-primary" asChild onClick={() => setIsMobileMenuOpen(false)}>
-                <Link href="/signup">Become a volunteer</Link>
-              </Button>
-            </div>
-            <div className="pt-8 flex justify-center gap-8 border-t border-slate-100 mt-auto pb-8">
-              <Link href="#" className="text-primary"><Facebook size={24} /></Link>
-              <Link href="#" className="text-primary"><Instagram size={24} /></Link>
-              <Link href="#" className="text-primary"><Twitter size={24} /></Link>
             </div>
           </div>
         </div>

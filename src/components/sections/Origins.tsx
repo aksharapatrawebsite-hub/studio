@@ -7,6 +7,7 @@ import { ShieldCheck, CheckCircle2, Users } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export function Origins() {
+  const whyImg = PlaceHolderImages.find(img => img.id === 'why-akshara-patra');
   const teamPhotos = [
     { id: 'anita-dasappa', name: 'Anitha' },
     { id: 'dr-dayaprasad', name: 'Dayaprasad' },
@@ -30,7 +31,6 @@ export function Origins() {
       <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none bg-[url('https://picsum.photos/seed/globe-pattern/1920/1080')] bg-cover"></div>
       
       <div className="container mx-auto px-6 md:px-8 relative z-10 max-w-7xl">
-        {/* Centered Title */}
         <div className="text-center mb-16 md:mb-24 animate-in fade-in slide-in-from-top duration-700">
           <h2 className="text-4xl md:text-7xl font-bold text-accent italic font-headline leading-tight">
             Why Akshara Patra?
@@ -38,7 +38,6 @@ export function Origins() {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 md:gap-24 items-start">
-          {/* Left Column: Write-up */}
           <div className="space-y-12 animate-in fade-in slide-in-from-left duration-700">
             <div className="space-y-8 text-base md:text-xl font-light leading-relaxed opacity-95">
               <p>
@@ -55,10 +54,8 @@ export function Origins() {
                 </p>
               </div>
 
-              {/* Enhanced side-by-side Commitment and Showcase Block */}
               <div className="pt-12 border-t border-white/10">
                 <div className="grid md:grid-cols-12 gap-8 lg:gap-16 items-start">
-                  {/* Commitment Side */}
                   <div className="md:col-span-5 space-y-6">
                     <p className="text-lg font-headline italic text-accent">Our commitment is simple:</p>
                     <p className="font-bold text-base md:text-lg border-y border-white/10 py-6 leading-relaxed">
@@ -66,7 +63,6 @@ export function Origins() {
                     </p>
                   </div>
 
-                  {/* Showcase Side */}
                   <div className="md:col-span-7 space-y-8">
                     <div className="space-y-6">
                       <h4 className="flex items-center gap-3 text-accent font-black text-[10px] md:text-xs uppercase tracking-widest">
@@ -94,15 +90,17 @@ export function Origins() {
             </div>
           </div>
 
-          {/* Right Column: Image and Team */}
           <div className="relative animate-in fade-in slide-in-from-right duration-1000 lg:pt-16">
             <div className="relative aspect-[1200/600] rounded-2xl md:rounded-[2rem] overflow-hidden shadow-2xl border-[4px] md:border-[8px] border-white/10 bg-white/5 group mb-12">
-              <Image 
-                src="https://lh3.googleusercontent.com/d/1WHJ7dcT-UDajlTrpqfC7FtwTjKyf31kj" 
-                alt="Smt. Revathi Kamath Visiting Rural Schools"
-                fill
-                className="object-cover transition-transform duration-1000 group-hover:scale-105"
-              />
+              {whyImg && (
+                <Image 
+                  src={whyImg.imageUrl} 
+                  alt={whyImg.description}
+                  fill
+                  className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                  data-ai-hint={whyImg.imageHint}
+                />
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-secondary/40 to-transparent"></div>
               <div className="absolute bottom-4 left-4 bg-accent text-white px-3 py-1 rounded text-[8px] font-black uppercase tracking-widest shadow-lg">
                 On-Site documentation
@@ -124,6 +122,7 @@ export function Origins() {
                           alt={member.name} 
                           fill 
                           className="object-cover transition-transform group-hover:scale-110"
+                          data-ai-hint={member.img.imageHint}
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-accent/30 font-bold text-[8px]">PHOTO</div>

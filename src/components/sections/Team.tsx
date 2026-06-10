@@ -27,9 +27,9 @@ export function Team() {
       image: PlaceHolderImages.find(img => img.id === 'navya-raju')!
     },
     {
-      name: 'Naveen Krishna',
+      name: 'B.R. Naveen Krishna',
       role: 'Education Innovator & Growth Leader',
-      bio: 'With 16+ years of experience, Naveen is deeply committed to reimagining education for the 21st century. He creates future-ready learning ecosystems that combine human values and digital innovation to unlock the full potential of every child, collaborating globally to address educational inequity through sustainable, scalable solutions.',
+      bio: 'With 16+ years of experience, B.R. Naveen Krishna is deeply committed to reimagining education for the 21st century. He creates future-ready learning ecosystems that combine human values and digital innovation to unlock the full potential of every child, collaborating globally to address educational inequity through sustainable, scalable solutions.',
       image: PlaceHolderImages.find(img => img.id === 'naveen-krishna')!
     }
   ];

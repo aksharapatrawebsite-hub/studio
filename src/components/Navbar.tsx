@@ -33,10 +33,9 @@ export function Navbar() {
     { 
       name: 'Social Works', 
       items: [
-        { name: 'School Restoration', href: '/social-works', icon: <School size={14} /> },
-        { name: 'Hallegere Village', href: '/social-works#halegere', icon: <ShieldCheck size={14} /> },
-        { name: 'Besagara Halli', href: '/social-works#besagarahalli', icon: <ShieldCheck size={14} /> },
-        { name: 'Naganayakanahalli', href: '/social-works#naganayakanahalli', icon: <ShieldCheck size={14} /> },
+        { name: 'Hallegere Village School', href: '/social-works', icon: <School size={14} /> },
+        { name: 'Besagara Halli Village School', href: '/social-works#besagarahalli', icon: <School size={14} /> },
+        { name: 'Naganayakanahalli Village School', href: '/social-works#naganayakanahalli', icon: <School size={14} /> },
       ]
     },
     { 
@@ -57,27 +56,27 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-slate-100 shadow-sm">
-      <div className="hidden md:flex h-16 bg-secondary text-white items-center px-4 md:px-8 text-[13px] font-black uppercase tracking-[0.2em]">
+      <div className="hidden md:flex h-11 bg-secondary text-white items-center px-4 md:px-8 text-[11px] font-black uppercase tracking-[0.2em]">
         <div className="container mx-auto flex justify-between items-center max-w-7xl">
           <div className="flex items-center gap-10 lg:gap-14">
             <span className="flex items-center gap-3 opacity-95">
-              <Phone size={18} className="text-accent" /> +1 (312) 785-8867
+              <Phone size={14} className="text-accent" /> +1 (312) 785-8867
             </span>
             <div className="flex items-center gap-10">
               <span className="flex items-center gap-3 opacity-95">
-                <ShieldCheck size={18} className="text-accent" /> 80G Tax Exempt
+                <ShieldCheck size={14} className="text-accent" /> 80G Tax Exempt
               </span>
               <span className="flex items-center gap-3 opacity-95">
-                <ShieldCheck size={18} className="text-accent" /> FCRA Registered
+                <ShieldCheck size={14} className="text-accent" /> FCRA Registered
               </span>
             </div>
           </div>
           <div className="flex items-center gap-8">
-            <span className="text-accent font-black hidden lg:block tracking-widest text-[11px]">Quality education is every child's right</span>
+            <span className="text-accent font-black hidden lg:block tracking-widest text-[10px]">Quality education is every child's right</span>
             <div className="flex items-center gap-6 border-l border-white/20 pl-6 ml-2">
-              <Link href="#" className="hover:text-accent transition-colors"><Facebook size={18} /></Link>
-              <Link href="#" className="hover:text-accent transition-colors"><Instagram size={18} /></Link>
-              <Link href="#" className="hover:text-accent transition-colors"><Twitter size={18} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Facebook size={16} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Instagram size={16} /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Twitter size={16} /></Link>
             </div>
           </div>
         </div>

@@ -1,4 +1,3 @@
-
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/sections/Hero';
 import { Origins } from '@/components/sections/Origins';
@@ -65,6 +64,7 @@ export default function Home() {
       <Purpose />
       <Sponsorship />
       
+      {/* Dynamic CTA Section */}
       <section className="py-24 bg-slate-50">
         <div className="container mx-auto px-6 text-center max-w-4xl space-y-10">
           <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-accent/10 text-accent border border-accent/20">

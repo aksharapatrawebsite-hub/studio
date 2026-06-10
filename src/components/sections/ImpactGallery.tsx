@@ -51,8 +51,8 @@ export function ImpactGallery() {
       ]
     },
     {
-      id: "bessegarhalli",
-      name: "Bessegarhalli Village School",
+      id: "besagarahalli",
+      name: "Besagara Halli Village School",
       type: "flat",
       images: [
         getImg('besse-1'), getImg('besse-2'), getImg('besse-3'),

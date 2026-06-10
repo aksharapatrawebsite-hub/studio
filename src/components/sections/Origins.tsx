@@ -55,37 +55,42 @@ export function Origins() {
                 </p>
               </div>
 
-              {/* Centered Commitment Block */}
-              <div className="pt-4 text-center space-y-4 md:space-y-6">
-                <p className="text-lg md:text-xl font-headline italic text-accent">Our commitment is simple:</p>
-                <p className="font-bold text-lg md:text-xl max-w-xl mx-auto border-y border-white/10 py-6">
-                  Every contribution received will be accounted for transparently and utilized solely for the intended cause.
-                </p>
-              </div>
-            </div>
-
-            {/* Side-by-side Features Grid */}
-            <div className="pt-8 space-y-6 md:space-y-8 border-t border-white/10">
-              <h4 className="flex items-center gap-3 md:gap-4 text-accent font-black text-xs md:text-sm uppercase tracking-widest">
-                <ShieldCheck size={20} className="md:w-6 md:h-6" /> The website will publicly showcase:
-              </h4>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 md:gap-6">
-                {publicShowcase.map((item, i) => (
-                  <div key={i} className="flex items-center gap-2.5 group">
-                    <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center text-accent shrink-0 group-hover:bg-accent group-hover:text-white transition-all">
-                      <CheckCircle2 size={12} />
-                    </div>
-                    <span className="text-[10px] md:text-xs font-bold tracking-wide opacity-90">{item}</span>
+              {/* Side-by-Side Commitment and Showcase Block */}
+              <div className="pt-8 border-t border-white/10">
+                <div className="grid md:grid-cols-2 gap-10 items-start">
+                  {/* Commitment Side */}
+                  <div className="space-y-6">
+                    <p className="text-lg md:text-xl font-headline italic text-accent">Our commitment is simple:</p>
+                    <p className="font-bold text-base md:text-lg border-y border-white/10 py-6 leading-relaxed">
+                      Every contribution received will be accounted for transparently and utilized solely for the intended cause.
+                    </p>
                   </div>
-                ))}
+
+                  {/* Showcase Side */}
+                  <div className="space-y-6">
+                    <h4 className="flex items-center gap-3 text-accent font-black text-[10px] md:text-xs uppercase tracking-widest">
+                      <ShieldCheck size={16} className="text-accent" /> The website will publicly showcase:
+                    </h4>
+                    <div className="grid grid-cols-1 gap-3">
+                      {publicShowcase.map((item, i) => (
+                        <div key={i} className="flex items-center gap-3 group">
+                          <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center text-accent shrink-0 group-hover:bg-accent group-hover:text-white transition-all">
+                            <CheckCircle2 size={10} />
+                          </div>
+                          <span className="text-[11px] font-bold tracking-wide opacity-90">{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-sm md:text-base font-light italic opacity-90 pt-4 border-t border-white/5">
+                      Together, we can bring hope, opportunity, and a brighter future to thousands of children.
+                    </p>
+                  </div>
+                </div>
               </div>
-              <p className="text-base md:text-lg font-light italic opacity-90 pt-8 text-center lg:text-left border-t border-white/5">
-                Together, we can bring hope, opportunity, and a brighter future to thousands of children.
-              </p>
             </div>
           </div>
 
-          {/* Right Column: Image and Team (Shifted down) */}
+          {/* Right Column: Image and Team */}
           <div className="relative animate-in fade-in slide-in-from-right duration-1000 lg:pt-24">
             <div className="relative aspect-[1200/600] rounded-2xl md:rounded-[2rem] overflow-hidden shadow-2xl border-[4px] md:border-[8px] border-white/10 bg-white/5 group mb-12">
               <Image 

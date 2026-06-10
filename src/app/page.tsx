@@ -19,12 +19,20 @@ export default function Home() {
     <main className="min-h-screen">
       <Navbar />
       <Hero />
+      
+      {/* Introduction Sections */}
       <VisionaryStory />
-      <Origins />
       <About />
-      <Purpose />
+      
+      {/* Visual Documentation - Placed after madam's intro as requested */}
       <ImpactGallery />
+      
+      {/* Mission Logic and Origins */}
+      <Origins />
+      <Purpose />
       <LegacyTimeline />
+      
+      {/* Engagement Sections */}
       <Journal />
       <Sponsorship />
       <JoinMovement />

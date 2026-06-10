@@ -26,7 +26,7 @@ export function Hero() {
                 <Sparkles size={12} className="text-accent" />
                 <span className="text-[10px] font-black uppercase tracking-[0.2em]">Quality Education for All</span>
               </div>
-              <h1 className="font-headline text-3xl sm:text-5xl lg:text-7xl font-bold leading-[1.1] text-secondary">
+              <h1 className="font-headline text-3xl sm:text-5xl lg:text-7xl font-bold leading-tight text-secondary whitespace-nowrap">
                 Quality education is every child's right.
               </h1>
               <p className="text-base sm:text-lg md:text-xl text-slate-500 font-light leading-relaxed border-l-0 md:border-l-4 border-accent pl-0 md:pl-10 max-w-2xl mx-auto md:mx-0">
@@ -69,7 +69,7 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Image & Quote Card Area */}
+          {/* Image Area */}
           <div className="lg:col-span-5 relative group animate-in fade-in slide-in-from-right duration-1000 mt-16 lg:mt-0 px-2 sm:px-0">
             {/* Artistic border offset */}
             <div className="absolute -inset-2 md:-inset-8 bg-accent/5 rounded-[2rem] rotate-2 group-hover:rotate-0 transition-transform duration-1000 hidden md:block"></div>
@@ -85,20 +85,8 @@ export function Hero() {
                   data-ai-hint={impactImg.imageHint}
                 />
               )}
-              {/* Gradient overlay for text legibility */}
-              <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 via-transparent to-transparent"></div>
-              
-              {/* Inspiration Quote Card - Scaled for Desktop & Mobile */}
-              <div className="absolute bottom-4 left-4 right-4 md:bottom-12 md:left-8 md:right-8 bg-white/95 backdrop-blur-md p-4 md:p-10 rounded-xl md:rounded-3xl shadow-2xl border border-slate-100 text-center">
-                 <p className="text-[8px] md:text-[11px] font-black uppercase tracking-[0.2em] text-primary mb-1 md:mb-3">The Inspiration</p>
-                 <p className="font-headline text-[13px] sm:text-lg md:text-2xl italic text-secondary leading-tight">
-                   "A single act of belief can alter the course of a life forever."
-                 </p>
-                 <div className="mt-2 md:mt-8 space-y-0.5 md:space-y-1.5">
-                   <p className="text-[9px] md:text-sm font-bold text-accent uppercase tracking-widest">— Smt. Revathi Kamath</p>
-                   <p className="text-[7px] md:text-[10px] font-medium text-slate-400 uppercase tracking-[0.15em]">Philanthropist, Environmentalist & Landscaper</p>
-                 </div>
-              </div>
+              {/* Soft gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-secondary/20 via-transparent to-transparent"></div>
             </div>
           </div>
         </div>

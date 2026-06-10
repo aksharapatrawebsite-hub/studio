@@ -12,22 +12,22 @@ export function VisionaryStory() {
 
   return (
     <section id="story" className="py-16 md:py-24 bg-white relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-1/4 h-full bg-slate-50 -skew-x-12 translate-x-1/2"></div>
+      <div className="absolute top-0 right-0 w-1/4 h-full bg-slate-50 -skew-x-12 translate-x-1/2 pointer-events-none"></div>
       
-      <div className="container mx-auto px-6 md:px-8 relative z-10 max-w-7xl">
-        <div className="grid lg:grid-cols-12 gap-12 md:gap-24 items-start">
+      <div className="container mx-auto px-4 sm:px-8 relative z-10 max-w-7xl">
+        <div className="grid lg:grid-cols-12 gap-10 md:gap-24 items-start">
           {/* Text content */}
-          <div className="lg:col-span-7 space-y-8 md:space-y-10 pt-4 md:pt-10">
+          <div className="lg:col-span-7 space-y-6 md:space-y-10 pt-4 md:pt-10">
             <div className="space-y-3 md:space-y-4">
               <h2 className="text-[10px] font-bold text-accent uppercase tracking-[0.5em]">The Inspiration</h2>
-              <h3 className="font-headline text-3xl md:text-5xl font-bold text-primary leading-tight">
+              <h3 className="font-headline text-3xl sm:text-4xl md:text-5xl font-bold text-primary leading-tight">
                 About Me
               </h3>
             </div>
             
-            <div className="space-y-6 text-sm md:text-lg text-slate-600 font-light leading-relaxed">
+            <div className="space-y-6 text-base sm:text-lg text-slate-600 font-light leading-relaxed">
               <p>
-                <span className="text-4xl md:text-5xl font-headline text-primary block md:inline mb-2 md:mb-0 mr-2 md:mr-3 leading-tight">
+                <span className="text-3xl sm:text-4xl md:text-5xl font-headline text-primary block md:inline mb-2 md:mb-0 mr-2 md:mr-3 leading-tight">
                   I am Revathi Kamath,
                 </span>
                 for the past six years, I have been dedicated to transforming rural education by improving learning environments and creating better opportunities for students in aided and government schools across Karnataka.
@@ -42,7 +42,7 @@ export function VisionaryStory() {
               
               <div className="bg-primary text-white p-6 md:p-10 rounded-2xl md:rounded-3xl shadow-xl relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
-                <p className="italic text-lg md:text-2xl relative z-10 font-headline leading-relaxed">
+                <p className="italic text-lg sm:text-xl md:text-2xl relative z-10 font-headline leading-relaxed">
                   "Every child deserves access to quality education, regardless of where they are born. We bridge the gap with knowledge, skills, and confidence."
                 </p>
                 <div className="mt-6 pt-4 border-t border-white/20">
@@ -56,8 +56,8 @@ export function VisionaryStory() {
                 </div>
               </div>
 
-              <div className="space-y-6">
-                <p className="text-xs md:text-sm opacity-80 pt-4 leading-relaxed">
+              <div className="space-y-4 pt-4 md:pt-6">
+                <p className="text-xs sm:text-sm opacity-80 leading-relaxed italic border-l-2 border-slate-100 pl-4">
                   Smt. Revathi Kamath, the proud mother of Nithin and Nikhil Kamath (Zerodha), leads this mission supported by the 14-year legacy of the <strong>Billion Hopes Trust</strong>, as we continue to build a promise of educational excellence.
                 </p>
               </div>
@@ -65,11 +65,11 @@ export function VisionaryStory() {
           </div>
 
           {/* Image content */}
-          <div className="lg:col-span-5 relative group lg:pt-32 transition-transform duration-700 space-y-8 md:space-y-12">
+          <div className="lg:col-span-5 relative group mt-10 lg:mt-32 transition-transform duration-700 space-y-8 md:space-y-12">
             <div className="relative">
-              <div className="absolute -inset-3 md:-inset-4 border border-slate-100 translate-x-4 translate-y-4 md:translate-x-6 md:translate-y-6 -z-10 rounded-xl transition-transform duration-500 group-hover:translate-x-3 group-hover:translate-y-3"></div>
+              <div className="absolute -inset-3 md:-inset-4 border border-slate-100 translate-x-3 translate-y-3 sm:translate-x-6 sm:translate-y-6 -z-10 rounded-xl transition-transform duration-500"></div>
               
-              <div className="w-full relative rounded-xl overflow-hidden shadow-xl border-[6px] md:border-[10px] border-white bg-slate-100 aspect-[1600/983]">
+              <div className="w-full relative rounded-2xl overflow-hidden shadow-2xl border-[6px] md:border-[10px] border-white bg-slate-100 aspect-[4/3] sm:aspect-[1600/983]">
                 {legacyImg && (
                   <Image 
                     src={legacyImg.imageUrl} 
@@ -81,14 +81,14 @@ export function VisionaryStory() {
                 )}
               </div>
 
-              <div className="absolute -bottom-4 -right-4 md:-bottom-8 md:-right-8 bg-accent text-white p-4 md:p-6 shadow-xl max-w-[160px] md:max-w-[220px] rounded-2xl z-20">
-                 <p className="text-[7px] md:text-[8px] font-black uppercase tracking-widest mb-1 md:mb-1.5">Our Goal for 2027</p>
-                 <p className="text-xs md:text-base font-light opacity-90 leading-tight">Empower <span className="font-bold text-white underline decoration-white/30 underline-offset-4">1 Lakh Students</span> globally.</p>
+              <div className="absolute -bottom-4 -right-2 md:-bottom-8 md:-right-8 bg-accent text-white p-4 md:p-6 shadow-2xl max-w-[150px] sm:max-w-[220px] rounded-2xl z-20">
+                 <p className="text-[7px] md:text-[8px] font-black uppercase tracking-widest mb-1">Our Goal for 2027</p>
+                 <p className="text-xs sm:text-base font-light opacity-90 leading-tight">Empower <span className="font-bold text-white underline decoration-white/30 underline-offset-4">1 Lakh Students</span> globally.</p>
               </div>
             </div>
 
-            <div className="relative pt-6 md:pt-12 animate-in fade-in slide-in-from-bottom duration-1000 delay-300">
-              <div className="relative rounded-2xl overflow-hidden shadow-lg border-2 md:border-4 border-white aspect-[3/2] bg-slate-50 group/etm">
+            <div className="relative pt-4 sm:pt-12 animate-in fade-in slide-in-from-bottom duration-1000 delay-300">
+              <div className="relative rounded-2xl overflow-hidden shadow-xl border-2 md:border-4 border-white aspect-[3/2] bg-slate-50 group/etm">
                 {etmImg && (
                   <Image 
                     src={etmImg.imageUrl}
@@ -98,8 +98,8 @@ export function VisionaryStory() {
                     data-ai-hint={etmImg.imageHint}
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent md:opacity-0 group-hover/etm:opacity-100 transition-opacity"></div>
-                <div className="absolute bottom-3 left-3 right-3 text-white md:opacity-0 group-hover/etm:opacity-100 transition-opacity">
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent opacity-0 sm:group-hover/etm:opacity-100 transition-opacity"></div>
+                <div className="absolute bottom-3 left-3 right-3 text-white opacity-0 sm:group-hover/etm:opacity-100 transition-opacity">
                   <div className="flex items-center gap-2">
                     <Monitor className="w-3.5 h-3.5 text-accent" />
                     <span className="text-[7px] md:text-[8px] font-black uppercase tracking-widest">ETM Lab Initiative</span>

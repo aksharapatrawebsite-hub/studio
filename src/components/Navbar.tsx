@@ -56,13 +56,14 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-slate-100 shadow-sm">
-      <div className="hidden md:flex h-9 bg-secondary text-white items-center px-4 md:px-8 text-[11px] font-black uppercase tracking-[0.2em]">
+      {/* Top Bar - Hidden on small mobile or simplified */}
+      <div className="flex h-8 md:h-12 bg-secondary text-white items-center px-4 md:px-8 text-[10px] md:text-[11px] font-black uppercase tracking-[0.1em] md:tracking-[0.2em]">
         <div className="container mx-auto flex justify-between items-center max-w-7xl">
-          <div className="flex items-center gap-6 lg:gap-10">
-            <span className="flex items-center gap-2 opacity-95">
-              <Phone size={11} className="text-accent" /> +1 (312) 785-8867
+          <div className="flex items-center gap-3 md:gap-10">
+            <span className="flex items-center gap-1.5 md:gap-2 opacity-95">
+              <Phone size={10} className="text-accent md:w-[11px]" /> <span className="hidden xs:inline">+1 (312) 785-8867</span><span className="xs:hidden">Call Us</span>
             </span>
-            <div className="flex items-center gap-6">
+            <div className="hidden sm:flex items-center gap-6">
               <span className="flex items-center gap-2 opacity-95">
                 <ShieldCheck size={11} className="text-accent" /> 80G Tax Exempt
               </span>
@@ -73,20 +74,21 @@ export function Navbar() {
           </div>
           <div className="flex items-center gap-4">
             <span className="text-accent font-black hidden lg:block tracking-widest text-[9px]">Quality education is every child's right</span>
-            <div className="flex items-center gap-3 border-l border-white/20 pl-4 ml-1">
-              <Link href="#" className="hover:text-accent transition-colors"><Facebook size={13} /></Link>
-              <Link href="#" className="hover:text-accent transition-colors"><Instagram size={13} /></Link>
-              <Link href="#" className="hover:text-accent transition-colors"><Twitter size={13} /></Link>
+            <div className="flex items-center gap-3 md:border-l md:border-white/20 md:pl-4 md:ml-1">
+              <Link href="#" className="hover:text-accent transition-colors"><Facebook size={12} className="md:w-[13px]" /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Instagram size={12} className="md:w-[13px]" /></Link>
+              <Link href="#" className="hover:text-accent transition-colors"><Twitter size={12} className="md:w-[13px]" /></Link>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 md:px-8 py-2 md:py-3 flex items-center justify-between max-w-7xl">
-        <Link href="/" className="hover:opacity-90 transition-opacity scale-90 md:scale-95 origin-left">
+      <div className="container mx-auto px-4 md:px-8 py-2 md:py-4 flex items-center justify-between max-w-7xl">
+        <Link href="/" className="hover:opacity-90 transition-opacity scale-75 xs:scale-85 md:scale-95 origin-left">
           <Logo />
         </Link>
         
+        {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-6">
           <div className="flex items-center gap-4">
             {navLinks.map((link) => (
@@ -118,40 +120,46 @@ export function Navbar() {
           </Button>
         </div>
 
+        {/* Mobile menu toggle */}
         <button 
-          className="md:hidden p-2 text-secondary" 
+          className="md:hidden p-2 text-secondary hover:bg-slate-50 rounded-lg transition-colors" 
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle menu"
         >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
       </div>
 
+      {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
         <div className="md:hidden fixed inset-0 z-[60] bg-white flex flex-col p-6 animate-in fade-in slide-in-from-top duration-300">
-          <div className="flex justify-between items-center mb-10">
-            <Logo />
-            <button onClick={() => setIsMobileMenuOpen(false)} className="p-2">
+          <div className="flex justify-between items-center mb-8">
+            <Logo className="scale-75 xs:scale-90 origin-left" />
+            <button onClick={() => setIsMobileMenuOpen(false)} className="p-3 bg-slate-50 rounded-full">
               <X size={28} className="text-secondary" />
             </button>
           </div>
-          <div className="flex flex-col gap-4 overflow-y-auto">
+          <div className="flex flex-col gap-2 overflow-y-auto no-scrollbar pb-10">
             {navLinks.map((link) => (
-              <div key={link.name} className="space-y-3">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent pt-4 border-t border-slate-50">{link.name}</p>
-                {link.items.map((item) => (
-                  <Link 
-                    key={item.name} 
-                    href={item.href} 
-                    onClick={() => setIsMobileMenuOpen(false)} 
-                    className="flex items-center gap-3 text-sm font-bold text-secondary py-2"
-                  >
-                    {item.name}
-                  </Link>
-                ))}
+              <div key={link.name} className="space-y-2">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent pt-6 border-t border-slate-100">{link.name}</p>
+                <div className="grid grid-cols-1 gap-1">
+                  {link.items.map((item) => (
+                    <Link 
+                      key={item.name} 
+                      href={item.href} 
+                      onClick={() => setIsMobileMenuOpen(false)} 
+                      className="flex items-center gap-4 text-base font-bold text-secondary py-3 px-2 hover:bg-slate-50 rounded-xl transition-colors"
+                    >
+                      <span className="text-accent/50">{item.icon}</span>
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
               </div>
             ))}
             <div className="pt-8 flex flex-col gap-4">
-              <Button asChild className="w-full h-14 rounded-xl text-base bg-accent hover:bg-accent/90" onClick={() => setIsMobileMenuOpen(false)}>
+              <Button asChild className="w-full h-16 rounded-2xl text-base bg-accent hover:bg-accent/90" onClick={() => setIsMobileMenuOpen(false)}>
                 <Link href="/donate">Donate Today</Link>
               </Button>
             </div>

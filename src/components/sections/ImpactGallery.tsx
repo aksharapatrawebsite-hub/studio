@@ -25,7 +25,9 @@ export function ImpactGallery() {
             getImg('halegeri-before-3'),
             getImg('halegeri-before-4'),
             getImg('halegeri-before-5'),
-            getImg('halegeri-before-6')
+            getImg('halegeri-before-6'),
+            getImg('halegeri-before-1'), // placeholder for 4x2
+            getImg('halegeri-before-2')  // placeholder for 4x2
           ]
         },
         {
@@ -71,47 +73,48 @@ export function ImpactGallery() {
   return (
     <section id="impact" className="py-12 md:py-28 bg-slate-50 relative scroll-mt-20">
       <div className="container mx-auto px-4 md:px-8 max-w-7xl">
-        <div className="max-w-4xl mb-8 md:mb-16 space-y-4 md:space-y-6 animate-in fade-in slide-in-from-bottom duration-700">
-          <div className="flex items-center gap-2 md:gap-3 text-primary mb-2 md:mb-4">
-            <LayoutGrid size={18} className="text-accent md:w-6 md:h-6" />
+        <div className="max-w-4xl mb-10 md:mb-16 space-y-4 md:space-y-6 animate-in fade-in slide-in-from-bottom duration-700">
+          <div className="flex items-center gap-3 text-primary mb-2 md:mb-4">
+            <LayoutGrid size={20} className="text-accent md:w-6 md:h-6" />
             <span className="text-[10px] md:text-sm font-black uppercase tracking-[0.3em]">Timeline of Transformation</span>
           </div>
-          <h3 className="font-headline text-3xl md:text-6xl font-bold text-primary italic leading-tight">Project Visual Records</h3>
+          <h3 className="font-headline text-3xl sm:text-4xl md:text-6xl font-bold text-primary italic leading-tight">Project Visual Records</h3>
         </div>
 
-        <div className="sticky top-[60px] md:top-24 z-20 mb-8 md:mb-12 py-3 md:py-4 flex flex-wrap gap-2 md:gap-3 items-center bg-slate-50/95 backdrop-blur-lg border-y border-slate-200 overflow-x-auto no-scrollbar shadow-sm -mx-4 px-4 md:mx-0 md:px-0">
+        {/* Improved Sticky Sub-Navigation for Mobile */}
+        <div className="sticky top-[56px] xs:top-[60px] md:top-24 z-20 mb-8 md:mb-12 py-3 md:py-4 flex flex-wrap gap-2 md:gap-3 items-center bg-slate-50/95 backdrop-blur-lg border-y border-slate-200 overflow-x-auto no-scrollbar shadow-sm -mx-4 px-4 md:mx-0 md:px-0">
           <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-slate-400 mr-2 shrink-0">Jump to:</span>
           {schools.map(school => (
             <Link 
               key={school.id} 
               href={`#${school.id}`}
-              className="px-3 py-1.5 md:px-6 md:py-2.5 rounded-full bg-white border border-slate-200 text-[8px] md:text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary hover:text-white hover:border-primary transition-all shadow-sm shrink-0 flex items-center gap-1.5 group"
+              className="px-4 py-2 md:px-6 md:py-2.5 rounded-full bg-white border border-slate-200 text-[9px] md:text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary hover:text-white hover:border-primary transition-all shadow-sm shrink-0 flex items-center gap-2 group"
             >
-              {school.name}
+              <span className="truncate max-w-[120px] md:max-w-none">{school.name}</span>
               <ArrowRight size={10} className="opacity-40 group-hover:opacity-100 group-hover:translate-x-1 transition-all md:w-[12px] md:h-[12px]" />
             </Link>
           ))}
         </div>
 
-        <div className="space-y-12 md:space-y-24">
+        <div className="space-y-16 md:space-y-24">
           {schools.map((school, idx) => (
-            <div key={school.id} id={school.id} className="scroll-mt-40 md:scroll-mt-48">
-              <div className="mb-6 md:mb-10 space-y-2">
-                <h4 className="font-headline text-2xl md:text-4xl font-bold text-secondary">{school.name}</h4>
-                <div className="w-12 md:w-20 h-1 bg-accent rounded-full"></div>
+            <div key={school.id} id={school.id} className="scroll-mt-44 md:scroll-mt-48">
+              <div className="mb-8 md:mb-10 space-y-2">
+                <h4 className="font-headline text-2xl sm:text-3xl md:text-4xl font-bold text-secondary leading-tight">{school.name}</h4>
+                <div className="w-16 md:w-20 h-1.5 bg-accent rounded-full"></div>
               </div>
 
               {school.type === 'categorized' ? (
-                <div className="space-y-10 md:space-y-16">
+                <div className="space-y-12 md:space-y-16">
                   {school.sections?.map((section, sIdx) => (
-                    <div key={sIdx} className="space-y-4 md:space-y-6">
-                      <div className="border-l-4 border-accent pl-3 md:pl-4">
-                        <h5 className="text-[8px] md:text-[10px] font-black text-accent uppercase tracking-[0.4em] mb-0.5 md:mb-1">{section.title}</h5>
-                        <h6 className="font-headline text-lg md:text-2xl font-bold text-secondary leading-tight">{section.subtitle}</h6>
+                    <div key={sIdx} className="space-y-6 md:space-y-8">
+                      <div className="border-l-4 border-accent pl-4">
+                        <h5 className="text-[9px] md:text-[10px] font-black text-accent uppercase tracking-[0.4em] mb-1">{section.title}</h5>
+                        <h6 className="font-headline text-lg sm:text-xl md:text-2xl font-bold text-secondary leading-tight">{section.subtitle}</h6>
                       </div>
 
                       <div className="grid gap-3 md:gap-4 grid-cols-2 md:grid-cols-4">
-                        {section.images.map((img, i) => (
+                        {section.images.slice(0, 8).map((img, i) => (
                           <ImageCard key={i} img={img} />
                         ))}
                       </div>
@@ -127,12 +130,12 @@ export function ImpactGallery() {
               )}
 
               {idx !== schools.length - 1 && (
-                <div className="mt-12 md:mt-24 flex items-center justify-center opacity-30">
+                <div className="mt-16 md:mt-24 flex items-center justify-center opacity-30">
                   <div className="h-px flex-1 bg-slate-300"></div>
-                  <div className="mx-4 md:mx-8 flex gap-2 md:gap-3">
-                    <div className="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-slate-300"></div>
-                    <div className="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-accent"></div>
-                    <div className="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-slate-300"></div>
+                  <div className="mx-6 md:mx-10 flex gap-2 md:gap-3">
+                    <div className="w-1.5 h-1.5 rounded-full bg-slate-300"></div>
+                    <div className="w-1.5 h-1.5 rounded-full bg-accent"></div>
+                    <div className="w-1.5 h-1.5 rounded-full bg-slate-300"></div>
                   </div>
                   <div className="h-px flex-1 bg-slate-300"></div>
                 </div>
@@ -147,25 +150,25 @@ export function ImpactGallery() {
 
 function ImageCard({ img }: { img: any }) {
   return (
-    <div className="group relative aspect-[4/3] rounded-xl overflow-hidden shadow-sm border border-white bg-slate-100 transition-all duration-500 hover:shadow-lg hover:-translate-y-1">
+    <div className="group relative aspect-[4/3] rounded-2xl overflow-hidden shadow-sm border border-white bg-slate-100 transition-all duration-500 hover:shadow-xl hover:-translate-y-1">
       {img?.imageUrl ? (
         <Image 
           src={img.imageUrl}
           alt={img.description || "School documentation"}
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
+          className="object-cover transition-transform duration-700 md:group-hover:scale-110"
           data-ai-hint={img.imageHint}
         />
       ) : (
-        <div className="w-full h-full flex items-center justify-center text-slate-400 bg-slate-100 border border-dashed border-slate-200 rounded-xl p-2 text-center">
-          <span className="text-[7px] font-black uppercase tracking-widest opacity-60">Pending</span>
+        <div className="w-full h-full flex items-center justify-center text-slate-400 bg-slate-100 border border-dashed border-slate-200 rounded-2xl p-4 text-center">
+          <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest opacity-60">Visual Pending</span>
         </div>
       )}
       {img?.imageUrl && (
         <>
-          <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
-          <div className="absolute bottom-3 left-3 right-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 delay-75">
-            <p className="text-[9px] font-bold text-white uppercase tracking-wider line-clamp-2">{img?.description}</p>
+          <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-transparent to-transparent opacity-0 sm:group-hover:opacity-100 transition-all duration-300"></div>
+          <div className="absolute bottom-3 left-3 right-3 translate-y-2 opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 transition-all duration-300 delay-75">
+            <p className="text-[9px] font-bold text-white uppercase tracking-wider line-clamp-2 leading-relaxed">{img?.description}</p>
           </div>
         </>
       )}

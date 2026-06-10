@@ -123,7 +123,7 @@ export function ImpactGallery() {
                   ))}
                 </div>
               ) : (
-                <div className="grid gap-3 md:gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-6">
+                <div className="grid gap-3 md:gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4">
                   {school.images?.map((img, i) => (
                     <ImageCard key={i} img={img} />
                   ))}

@@ -114,9 +114,10 @@ export function Navbar() {
             ))}
           </div>
           <Button 
+            asChild
             className="rounded-full px-8 h-10 shadow-lg bg-accent hover:bg-accent/90 text-[10px] font-black"
           >
-            Donate Now
+            <Link href="/donate">Donate Now</Link>
           </Button>
         </div>
 
@@ -155,7 +156,7 @@ export function Navbar() {
             ))}
             <div className="pt-8 flex flex-col gap-4">
               <Button asChild className="w-full h-14 rounded-xl text-base bg-accent hover:bg-accent/90" onClick={() => setIsMobileMenuOpen(false)}>
-                <Link href="#join">Donate Now</Link>
+                <Link href="/donate">Donate Now</Link>
               </Button>
               <Button variant="outline" className="w-full h-14 rounded-xl text-base border-primary/20 text-primary" asChild onClick={() => setIsMobileMenuOpen(false)}>
                 <Link href="/signup">Become a volunteer</Link>

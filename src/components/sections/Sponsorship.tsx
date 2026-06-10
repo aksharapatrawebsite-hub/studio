@@ -5,6 +5,7 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ArrowRight, CheckCircle2, Target, Heart, DollarSign } from 'lucide-react';
+import Link from 'next/link';
 
 export function Sponsorship() {
   const fundUsage = [
@@ -62,24 +63,30 @@ export function Sponsorship() {
                 </div>
                 
                 <div className="space-y-3">
-                  <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex justify-between items-center group hover:bg-slate-100 transition-colors">
-                    <div className="space-y-1">
-                      <span className="font-bold text-primary block text-base">Annual Adoption</span>
-                      <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Single Child Support</span>
+                  <Link href="/donate?amount=120" className="block">
+                    <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex justify-between items-center group hover:bg-slate-100 transition-colors">
+                      <div className="space-y-1">
+                        <span className="font-bold text-primary block text-base">Annual Adoption</span>
+                        <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Single Child Support</span>
+                      </div>
+                      <span className="text-accent font-black text-2xl">$120</span>
                     </div>
-                    <span className="text-accent font-black text-2xl">$120</span>
-                  </div>
-                  <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex justify-between items-center group hover:bg-slate-100 transition-colors">
-                    <div className="space-y-1">
-                      <span className="font-bold text-primary block text-base">School Infrastructure</span>
-                      <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Custom Grants</span>
+                  </Link>
+                  <Link href="/donate" className="block">
+                    <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex justify-between items-center group hover:bg-slate-100 transition-colors">
+                      <div className="space-y-1">
+                        <span className="font-bold text-primary block text-base">School Infrastructure</span>
+                        <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Custom Grants</span>
+                      </div>
+                      <span className="text-accent font-black text-2xl"><DollarSign size={20} className="inline" /></span>
                     </div>
-                    <span className="text-accent font-black text-2xl"><DollarSign size={20} className="inline" /></span>
-                  </div>
+                  </Link>
                 </div>
 
-                <Button className="w-full h-16 rounded-xl bg-primary text-white text-lg font-bold shadow-xl hover:bg-primary/90 hover:-translate-y-1 transition-all">
-                  Sponsor Today <ArrowRight className="ml-3 w-5 h-5" />
+                <Button asChild className="w-full h-16 rounded-xl bg-primary text-white text-lg font-bold shadow-xl hover:bg-primary/90 hover:-translate-y-1 transition-all">
+                  <Link href="/donate">
+                    Sponsor Today <ArrowRight className="ml-3 w-5 h-5" />
+                  </Link>
                 </Button>
 
                 <div className="pt-4 border-t border-slate-100 text-center">

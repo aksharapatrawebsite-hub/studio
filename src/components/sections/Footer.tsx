@@ -1,7 +1,9 @@
+
 import React from 'react';
 import { Logo } from '../Logo';
 import { Facebook, Instagram, Mail, Phone, MapPin, Twitter } from 'lucide-react';
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 export function Footer() {
   return (
@@ -63,9 +65,9 @@ export function Footer() {
               Donations qualify for NRI Tax Exemptions (Section 80G). Stewardship by AarogyaSeva USA.
             </p>
             <div className="pt-2">
-              <button className="w-full py-3 bg-accent text-white rounded-md font-bold text-xs uppercase tracking-widest hover:bg-accent/90 transition-all shadow-md">
-                Sponsor Program
-              </button>
+              <Button asChild className="w-full py-3 bg-accent text-white rounded-md font-bold text-xs uppercase tracking-widest hover:bg-accent/90 transition-all shadow-md">
+                <Link href="/donate">Sponsor a Child</Link>
+              </Button>
             </div>
           </div>
         </div>

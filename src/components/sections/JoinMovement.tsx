@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -172,8 +173,8 @@ export function JoinMovement() {
                   <div className="mx-auto w-16 h-16 bg-accent/20 rounded-full flex items-center justify-center text-accent mb-4">
                     <Sparkles size={32} />
                   </div>
-                  <h3 className="font-headline text-3xl font-bold">AI Member Registration</h3>
-                  <p className="text-sm opacity-60">Enter your details naturally and receive a personalized welcome post.</p>
+                  <h3 className="font-headline text-3xl font-bold text-white">AI Member Registration</h3>
+                  <p className="text-sm text-white/70">Enter your details naturally and receive a personalized welcome post.</p>
                 </div>
 
                 <div className="space-y-6">
@@ -181,7 +182,7 @@ export function JoinMovement() {
                     placeholder="Tell us your name, phone number, state, and country..."
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    className="min-h-[160px] bg-white/5 border-white/10 rounded-2xl focus:ring-accent text-lg p-6 placeholder:opacity-30"
+                    className="min-h-[160px] bg-white/5 border-white/10 rounded-2xl focus:ring-accent text-lg p-6 placeholder:opacity-30 text-white"
                   />
                   
                   <Button 
@@ -199,7 +200,7 @@ export function JoinMovement() {
                 </div>
 
                 <div className="text-center">
-                  <p className="text-[9px] font-black uppercase tracking-[0.3em] opacity-40">
+                  <p className="text-[9px] font-black uppercase tracking-[0.3em] text-white/40">
                     AI will extract your details and generate a shareable welcome poster
                   </p>
                 </div>

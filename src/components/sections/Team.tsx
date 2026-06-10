@@ -50,13 +50,17 @@ export function Team() {
             <Card key={i} className="border-none shadow-lg group hover:-translate-y-2 transition-transform duration-300 bg-white rounded-2xl overflow-hidden">
               <CardContent className="p-0">
                 <div className="relative aspect-square overflow-hidden">
-                  <Image 
-                    src={member.image.imageUrl} 
-                    alt={member.name} 
-                    fill 
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    data-ai-hint={member.image.imageHint}
-                  />
+                  {member.image ? (
+                    <Image 
+                      src={member.image.imageUrl} 
+                      alt={member.name} 
+                      fill 
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      data-ai-hint={member.image.imageHint}
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-slate-100 flex items-center justify-center text-slate-300 uppercase tracking-widest font-black text-[10px]">Photo</div>
+                  )}
                   <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-4">
                     <div className="flex gap-4">
                       <button className="p-2 bg-white rounded-full text-primary hover:bg-accent hover:text-white transition-colors">

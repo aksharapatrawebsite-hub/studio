@@ -26,8 +26,11 @@ export function VisionaryStory() {
             </div>
             
             <div className="space-y-6 text-sm md:text-lg text-slate-600 font-light leading-relaxed">
-              <p className="first-letter:text-5xl md:first-letter:text-7xl first-letter:font-headline first-letter:text-primary first-letter:mr-2 md:first-letter:mr-3 first-letter:float-left first-letter:leading-none">
-                I am Revathi Kamath, for the past six years, I have been dedicated to transforming rural education by improving learning environments and creating better opportunities for students in aided and government schools across Karnataka.
+              <p>
+                <span className="text-4xl md:text-5xl font-headline text-primary block md:inline mb-2 md:mb-0 mr-2 md:mr-3 leading-tight">
+                  I am Revathi Kamath,
+                </span>
+                for the past six years, I have been dedicated to transforming rural education by improving learning environments and creating better opportunities for students in aided and government schools across Karnataka.
               </p>
               <p>
                 Believing that quality education is the foundation of a stronger society, my focus has been on upgrading school infrastructure through the construction of toilets, improved sanitation facilities, classroom repairs, clean drinking water systems, playground development, and the provision of sports equipment.

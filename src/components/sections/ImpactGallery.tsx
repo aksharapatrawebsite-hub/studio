@@ -25,9 +25,7 @@ export function ImpactGallery() {
             getImg('halegeri-before-3'),
             getImg('halegeri-before-4'),
             getImg('halegeri-before-5'),
-            getImg('halegeri-before-6'),
-            getImg('halegeri-before-1'), 
-            getImg('halegeri-before-2')
+            getImg('halegeri-before-6')
           ]
         },
         {
@@ -65,9 +63,7 @@ export function ImpactGallery() {
       name: "Naganayakanahalli Village School",
       type: "flat",
       images: [
-        getImg('naga-before-1'), getImg('naga-before-2'), getImg('naga-before-3'),
-        getImg('naga-wip-1'), getImg('naga-wip-2'), getImg('naga-wip-3'),
-        getImg('naga-after-1'), getImg('naga-after-2')
+        getImg('naga-1'), getImg('naga-2'), getImg('naga-3'), getImg('naga-4')
       ]
     }
   ];

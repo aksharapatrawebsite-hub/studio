@@ -63,7 +63,7 @@
     {
       "id": "halegeri-wip-1",
       "description": "Hallegere School - Restoration work",
-      "imageUrl": "https://lh3.googleusercontent.com/d/1erlrArBIBWSJ2:gCfjzDdgAJrUDJQ6Z8f",
+      "imageUrl": "https://lh3.googleusercontent.com/d/1erlrArBIBWSJ2gCfjzDdgAJrUDJQ6Z8f",
       "imageHint": "construction work"
     },
     {
@@ -147,7 +147,7 @@
     {
       "id": "halegeri-after-6",
       "description": "Hallegere School - After Successful Restoration",
-      "imageUrl": "https://lh3.googleusercontent.com/d/1U98mLXvIPJNIxfgrlQsMrajUD8WNHycS",
+      "imageUrl": "https://lh3.googleusercontent.com/d/1_Gr5EwiFq_UuUAyFNI0Smsl8vPXhge-4",
       "imageHint": "happy learning"
     },
     {
@@ -217,58 +217,28 @@
       "imageHint": "school update"
     },
     {
-      "id": "naga-before-1",
+      "id": "naga-1",
       "description": "Naganayakanahalli School image 1",
-      "imageUrl": "https://picsum.photos/seed/n-b1/800/600",
-      "imageHint": "poor sanitation"
+      "imageUrl": "https://lh3.googleusercontent.com/d/1hTjaI1d9JoshR6emV5BXq4LCD2BcLqLW",
+      "imageHint": "school restoration"
     },
     {
-      "id": "naga-before-2",
+      "id": "naga-2",
       "description": "Naganayakanahalli School image 2",
-      "imageUrl": "https://picsum.photos/seed/n-b2/800/600",
-      "imageHint": "broken benches"
+      "imageUrl": "https://lh3.googleusercontent.com/d/1rLiSJaWbDOe-TEj6ntVvorlI59Id33aN",
+      "imageHint": "school development"
     },
     {
-      "id": "naga-before-3",
+      "id": "naga-3",
       "description": "Naganayakanahalli School image 3",
-      "imageUrl": "https://picsum.photos/seed/n-b3/800/600",
-      "imageHint": "dark corridor"
+      "imageUrl": "https://lh3.googleusercontent.com/d/1YMQaeo2InIDVdYU4X4y0xpcNZPOABD57",
+      "imageHint": "learning infrastructure"
     },
     {
-      "id": "naga-wip-1",
+      "id": "naga-4",
       "description": "Naganayakanahalli School image 4",
-      "imageUrl": "https://picsum.photos/seed/n-w1/800/600",
-      "imageHint": "tiling bathroom"
-    },
-    {
-      "id": "naga-wip-2",
-      "description": "Naganayakanahalli School image 5",
-      "imageUrl": "https://picsum.photos/seed/n-w2/800/600",
-      "imageHint": "installing sink"
-    },
-    {
-      "id": "naga-wip-3",
-      "description": "Naganayakanahalli School image 6",
-      "imageUrl": "https://picsum.photos/seed/n-w3/800/600",
-      "imageHint": "new fans"
-    },
-    {
-      "id": "naga-after-1",
-      "description": "Naganayakanahalli School image 7",
-      "imageUrl": "https://picsum.photos/seed/n-a1/800/600",
-      "imageHint": "shiny floor"
-    },
-    {
-      "id": "naga-after-2",
-      "description": "Naganayakanahalli School image 8",
-      "imageUrl": "https://picsum.photos/seed/n-a2/800/600",
-      "imageHint": "science lab"
-    },
-    {
-      "id": "naga-after-3",
-      "description": "Naganayakanahalli School image 9",
-      "imageUrl": "https://picsum.photos/seed/n-a3/800/600",
-      "imageHint": "happy pupils"
+      "imageUrl": "https://lh3.googleusercontent.com/d/1UCJSWO6mJjnNrAFROaIjsoSucpIiQ-8O",
+      "imageHint": "modern classroom"
     },
     {
       "id": "navya-raju",

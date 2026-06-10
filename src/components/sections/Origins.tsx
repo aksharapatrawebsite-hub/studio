@@ -9,10 +9,10 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 export function Origins() {
   const whyImg = PlaceHolderImages.find(img => img.id === 'why-akshara-patra');
   const teamPhotos = [
-    { id: 'anita-dasappa', name: 'Anitha' },
-    { id: 'dr-dayaprasad', name: 'Dayaprasad' },
-    { id: 'navya-raju', name: 'Navya' },
-    { id: 'naveen-krishna', name: 'Naveen' }
+    { id: 'anita-dasappa', name: 'Anitha Dasappa' },
+    { id: 'dr-dayaprasad', name: 'Dr. Dayaprasad G Kulkarni' },
+    { id: 'navya-raju', name: 'Navya Raju' },
+    { id: 'naveen-krishna', name: 'Naveen Krishna' }
   ].map(member => ({
     ...member,
     img: PlaceHolderImages.find(img => img.id === member.id)
@@ -50,7 +50,7 @@ export function Origins() {
 
               <div className="p-6 md:p-8 bg-white/5 border-l-4 border-accent rounded-r-2xl">
                 <p>
-                  Under the leadership of <strong>Revathi Kamath Madam</strong>, mother of Nithin Kamath and Nikhil Kamath of Zerodha, and in collaboration with <strong>Anitha Dasappa, Dr. Dayaprasad, Navya Raju and Naveen Krishna</strong>, and in association & support of <strong>Billion Hopes Trust</strong>, which has been serving society for the past 14 years, we aim to build a transparent and scalable platform for educational transformation.
+                  Under the leadership of <strong>Revathi Kamath Madam</strong>, mother of Nithin Kamath and Nikhil Kamath of Zerodha, and in collaboration with <strong>Anitha Dasappa, Dr. Dayaprasad G Kulkarni, Navya Raju and Naveen Krishna</strong>, and in association & support of <strong>Billion Hopes Trust</strong>, which has been serving society for the past 14 years, we aim to build a transparent and scalable platform for educational transformation.
                 </p>
               </div>
 
@@ -128,7 +128,7 @@ export function Origins() {
                         <div className="w-full h-full flex items-center justify-center text-accent/30 font-bold text-[8px]">PHOTO</div>
                       )}
                     </div>
-                    <p className="text-[8px] md:text-[9px] font-bold text-center opacity-60 group-hover:opacity-100 transition-opacity uppercase tracking-widest">{member.name}</p>
+                    <p className="text-[7px] md:text-[8px] font-bold text-center opacity-60 group-hover:opacity-100 transition-opacity uppercase tracking-widest leading-tight">{member.name}</p>
                   </div>
                 ))}
               </div>

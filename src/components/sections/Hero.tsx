@@ -24,7 +24,7 @@ export function Hero() {
                 <Sparkles size={12} className="text-accent" />
                 <span className="text-[10px] font-black uppercase tracking-[0.2em]">Quality Education for All</span>
               </div>
-              <h1 className="font-headline text-3xl sm:text-5xl lg:text-7xl font-bold leading-[1.1] text-secondary lg:whitespace-nowrap">
+              <h1 className="font-headline text-2xl sm:text-5xl lg:text-7xl font-bold leading-[1.1] text-secondary lg:whitespace-nowrap">
                 Quality education is every child's right.
               </h1>
               <p className="text-base sm:text-lg md:text-xl text-slate-500 font-light leading-relaxed border-l-0 md:border-l-4 border-accent pl-0 md:pl-10 max-w-2xl mx-auto md:mx-0 text-center md:text-left">
@@ -67,7 +67,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative group animate-in fade-in slide-in-from-right duration-1000 mt-8 lg:mt-0 px-2 sm:px-0">
+          <div className="lg:col-span-5 relative group animate-in fade-in slide-in-from-right duration-1000 mt-16 lg:mt-0 px-2 sm:px-0">
             <div className="absolute -inset-2 md:-inset-8 bg-accent/5 rounded-[2rem] rotate-2 group-hover:rotate-0 transition-transform duration-1000"></div>
             <div className="relative rounded-[1.5rem] overflow-hidden shadow-2xl border-[4px] md:border-[12px] border-white aspect-square bg-slate-100">
               {impactImg && (
@@ -82,14 +82,14 @@ export function Hero() {
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 via-transparent to-transparent"></div>
               
-              <div className="absolute bottom-3 left-3 right-3 sm:bottom-8 sm:left-8 sm:right-8 bg-white/95 backdrop-blur-md p-4 sm:p-8 rounded-xl sm:rounded-2xl shadow-2xl border border-slate-100 text-center">
-                 <p className="text-[7px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-primary mb-1 sm:mb-2">The Inspiration</p>
-                 <p className="font-headline text-sm sm:text-xl italic text-secondary leading-tight">
+              <div className="absolute bottom-2 left-2 right-2 sm:bottom-8 sm:left-8 sm:right-8 bg-white/95 backdrop-blur-md p-3 sm:p-8 rounded-xl sm:rounded-2xl shadow-2xl border border-slate-100 text-center">
+                 <p className="text-[6px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-primary mb-0.5 sm:mb-2">The Inspiration</p>
+                 <p className="font-headline text-[10px] sm:text-xl italic text-secondary leading-tight">
                    "A single act of belief can alter the course of a life forever."
                  </p>
-                 <div className="mt-2 sm:mt-6 space-y-0.5 sm:space-y-1">
-                   <p className="text-[8px] sm:text-xs font-bold text-accent uppercase tracking-widest">— Smt. Revathi Kamath</p>
-                   <p className="text-[6px] sm:text-[9px] font-medium text-slate-400 uppercase tracking-[0.15em]">Philanthropist, Environmentalist & Landscaper</p>
+                 <div className="mt-1 sm:mt-6 space-y-0.5 sm:space-y-1">
+                   <p className="text-[7px] sm:text-xs font-bold text-accent uppercase tracking-widest">— Smt. Revathi Kamath</p>
+                   <p className="text-[5px] sm:text-[9px] font-medium text-slate-400 uppercase tracking-[0.15em]">Philanthropist, Environmentalist & Landscaper</p>
                  </div>
               </div>
             </div>

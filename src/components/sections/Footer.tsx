@@ -48,7 +48,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-3.5 h-3.5 mt-1 text-slate-500" />
-                <p>revathikamath@billionhopes.world</p>
+                <p>info@aksharapatra.com</p>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-3.5 h-3.5 mt-1 text-slate-500" />

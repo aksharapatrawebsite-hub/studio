@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -26,7 +25,7 @@ export function ImpactGallery() {
             getImg('halegeri-before-4'),
             getImg('halegeri-before-5'),
             getImg('halegeri-before-6'),
-            getImg('halegeri-before-1'), // Repeating for demo of 8-image layout if needed
+            getImg('halegeri-before-1'), 
             getImg('halegeri-before-2')
           ]
         },
@@ -81,9 +80,6 @@ export function ImpactGallery() {
             <span className="text-[10px] md:text-sm font-black uppercase tracking-[0.3em]">Timeline of Transformation</span>
           </div>
           <h3 className="font-headline text-3xl md:text-6xl font-bold text-primary italic leading-tight">Project Visual Records</h3>
-          <p className="text-base md:text-xl text-slate-500 font-light leading-relaxed">
-            Witness the exhaustive journey of our school restoration pilots. 4 images per row display for optimized documentation review.
-          </p>
         </div>
 
         <div className="sticky top-[60px] md:top-24 z-20 mb-8 md:mb-12 py-3 md:py-4 flex flex-wrap gap-2 md:gap-3 items-center bg-slate-50/95 backdrop-blur-lg border-y border-slate-200 overflow-x-auto no-scrollbar shadow-sm -mx-4 px-4 md:mx-0 md:px-0">

@@ -57,7 +57,7 @@ export function VisionaryStory() {
 
               <div className="space-y-4 pt-4 md:pt-6">
                 <p className="text-xs sm:text-sm opacity-80 leading-relaxed italic border-l-0 md:border-l-2 border-slate-100 pl-0 md:pl-4 text-center md:text-left">
-                  Guided by the vision of Smt. Revathi Kamath—renowned philanthropist, environmentalist, and landscaper—this initiative builds upon the strong 14-year legacy of the AarogyaSeva Foundation. She is also the proud mother of Nithin Kamath and Nikhil Kamath, founders of Zerodha.
+                  Guided by the vision of Smt. Revathi Kamath—renowned philanthropist, environmentalist, and landscaper—this initiative builds upon the strong 14-year legacy of the AarogyaSeva Foundation.
                 </p>
               </div>
             </div>

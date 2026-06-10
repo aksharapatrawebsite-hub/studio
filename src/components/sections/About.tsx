@@ -22,7 +22,7 @@ export function About() {
                 The inspiration behind this movement is <strong>Smt. Revathi Kamath</strong>, a philanthropist, environmentalist, and renowned landscaper, whose lifelong commitment to sustainable living and education guides our mission.
               </p>
               <p>
-                Smt. Revathi Kamath, the proud mother of <strong>Nithin and Nikhil Kamath (Zerodha)</strong>, has transformed personal philanthropy into a scalable framework for excellence, supported by the 14-year legacy of the <strong>AarogyaSeva Foundation</strong>.
+                Smt. Revathi Kamath has transformed personal philanthropy into a scalable framework for excellence, supported by the 14-year legacy of the <strong>AarogyaSeva Foundation</strong>.
               </p>
               <div className="bg-slate-50 border-l-4 border-accent p-10 shadow-sm relative mx-auto md:mx-0 max-w-xl">
                 <span className="absolute top-4 left-4 text-6xl text-accent/10 font-headline">"</span>

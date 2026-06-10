@@ -17,6 +17,14 @@ export function Origins() {
     img: PlaceHolderImages.find(img => img.id === member.id)
   }));
 
+  const publicShowcase = [
+    "Funds received",
+    "Projects undertaken",
+    "Progress updates",
+    "Impact created",
+    "Utilization reports"
+  ];
+
   return (
     <section id="origins" className="py-16 md:py-32 bg-secondary text-white overflow-hidden relative">
       <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none bg-[url('https://picsum.photos/seed/globe-pattern/1920/1080')] bg-cover"></div>
@@ -47,33 +55,31 @@ export function Origins() {
                 </p>
               </div>
 
-              <div className="pt-4 space-y-4 md:space-y-6">
+              {/* Centered Commitment Block */}
+              <div className="pt-4 text-center space-y-4 md:space-y-6">
                 <p className="text-lg md:text-xl font-headline italic text-accent">Our commitment is simple:</p>
-                <p className="font-bold text-lg md:text-xl">
+                <p className="font-bold text-lg md:text-xl max-w-xl mx-auto border-y border-white/10 py-6">
                   Every contribution received will be accounted for transparently and utilized solely for the intended cause.
                 </p>
               </div>
             </div>
 
+            {/* Side-by-side Features Grid */}
             <div className="pt-8 space-y-6 md:space-y-8 border-t border-white/10">
               <h4 className="flex items-center gap-3 md:gap-4 text-accent font-black text-xs md:text-sm uppercase tracking-widest">
                 <ShieldCheck size={20} className="md:w-6 md:h-6" /> The website will publicly showcase:
               </h4>
-              <div className="grid sm:grid-cols-2 gap-4 md:gap-6">
-                {[
-                  "Funds received",
-                  "Projects undertaken",
-                  "Progress updates",
-                  "Impact created",
-                  "Utilization reports"
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-3 group">
-                    <CheckCircle2 size={16} className="text-accent shrink-0 group-hover:scale-125 transition-transform" />
-                    <span className="text-xs md:text-sm font-medium tracking-wide opacity-90">{item}</span>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 md:gap-6">
+                {publicShowcase.map((item, i) => (
+                  <div key={i} className="flex items-center gap-2.5 group">
+                    <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center text-accent shrink-0 group-hover:bg-accent group-hover:text-white transition-all">
+                      <CheckCircle2 size={12} />
+                    </div>
+                    <span className="text-[10px] md:text-xs font-bold tracking-wide opacity-90">{item}</span>
                   </div>
                 ))}
               </div>
-              <p className="text-base md:text-lg font-light italic opacity-90 pt-4">
+              <p className="text-base md:text-lg font-light italic opacity-90 pt-8 text-center lg:text-left border-t border-white/5">
                 Together, we can bring hope, opportunity, and a brighter future to thousands of children.
               </p>
             </div>
@@ -102,7 +108,7 @@ export function Origins() {
               <div className="grid grid-cols-4 gap-3 md:gap-4">
                 {teamPhotos.map((member, i) => (
                   <div key={member.id} className="space-y-2 group cursor-default">
-                    <div className="relative aspect-square rounded-xl overflow-hidden border-2 border-white/10 group-hover:border-accent transition-colors shadow-lg">
+                    <div className="relative aspect-square rounded-xl overflow-hidden border-2 border-white/10 group-hover:border-accent transition-colors shadow-lg bg-white/5">
                       {member.img ? (
                         <Image 
                           src={member.img.imageUrl} 
@@ -111,7 +117,7 @@ export function Origins() {
                           className="object-cover transition-transform group-hover:scale-110"
                         />
                       ) : (
-                        <div className="w-full h-full bg-white/5 flex items-center justify-center text-accent/30 font-bold text-[8px]">PHOTO</div>
+                        <div className="w-full h-full flex items-center justify-center text-accent/30 font-bold text-[8px]">PHOTO</div>
                       )}
                     </div>
                     <p className="text-[8px] md:text-[9px] font-bold text-center opacity-60 group-hover:opacity-100 transition-opacity uppercase tracking-widest">{member.name}</p>

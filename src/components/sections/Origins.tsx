@@ -48,7 +48,7 @@ export function Origins() {
                 Inspired by the remarkable work of Akshaya Patra in feeding millions of children, our vision is to create an educational movement that empowers lakhs of children through access to quality education, learning resources, and a nurturing environment.
               </p>
 
-              <div className="p-6 md:p-8 bg-white/5 border-l-0 md:border-l-4 border-accent rounded-r-2xl mx-auto md:mx-0">
+              <div className="p-6 md:p-8 bg-white/5 border-l-0 md:border-l-4 border-accent rounded-r-2xl mx-auto md:mx-0 text-center md:text-left">
                 <p>
                   Smt. Revathi Kamath, the proud mother of Nithin and Nikhil Kamath (Zerodha), leads this mission in collaboration with Anitha Dasappa, Dr. Dayaprasad G Kulkarni, Navya Raju, and B.R. Naveen Krishna, and is supported by the 14-year legacy of the Billion Hopes Trust. Together, we aim to build a transparent and scalable platform for educational transformation.
                 </p>
@@ -56,14 +56,14 @@ export function Origins() {
 
               <div className="pt-12 border-t border-white/10">
                 <div className="grid md:grid-cols-12 gap-8 lg:gap-16 items-start">
-                  <div className="md:col-span-5 space-y-6">
-                    <p className="text-lg font-headline italic text-accent">Our commitment is simple:</p>
+                  <div className="md:col-span-5 space-y-6 text-center md:text-left">
+                    <p className="text-lg font-headline italic text-accent mx-auto md:mx-0">Our commitment is simple:</p>
                     <p className="font-bold text-base md:text-lg border-y border-white/10 py-6 leading-relaxed">
                       Every contribution received will be accounted for transparently and utilized solely for the intended cause.
                     </p>
                   </div>
 
-                  <div className="md:col-span-7 space-y-8">
+                  <div className="md:col-span-7 space-y-8 text-center md:text-left">
                     <div className="space-y-6">
                       <h4 className="flex items-center justify-center md:justify-start gap-3 text-accent font-black text-[10px] md:text-xs uppercase tracking-widest">
                         <ShieldCheck size={16} className="text-accent" /> The website will publicly showcase:
@@ -90,7 +90,7 @@ export function Origins() {
             </div>
           </div>
 
-          <div className="relative animate-in fade-in slide-in-from-right duration-1000 lg:pt-16">
+          <div className="relative animate-in fade-in slide-in-from-right duration-1000 lg:pt-16 mx-auto max-w-[600px] lg:max-w-none">
             <div className="relative aspect-[1200/600] rounded-2xl md:rounded-[2rem] overflow-hidden shadow-2xl border-[4px] md:border-[8px] border-white/10 bg-white/5 group mb-12">
               {whyImg && (
                 <Image 

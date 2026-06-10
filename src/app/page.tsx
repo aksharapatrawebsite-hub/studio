@@ -1,5 +1,6 @@
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/sections/Hero';
+import { VisionaryStory } from '@/components/sections/VisionaryStory';
 import { Origins } from '@/components/sections/Origins';
 import { About } from '@/components/sections/About';
 import { Purpose } from '@/components/sections/Purpose';
@@ -18,6 +19,7 @@ export default function Home() {
     <main className="min-h-screen">
       <Navbar />
       <Hero />
+      <VisionaryStory />
       <Origins />
       <About />
       <Purpose />

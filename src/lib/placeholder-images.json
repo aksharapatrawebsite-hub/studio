@@ -169,64 +169,46 @@
       "imageHint": "completed building"
     },
     {
-      "id": "besse-before-1",
-      "description": "Bessegarhalli School image 1",
-      "imageUrl": "https://picsum.photos/seed/b-b1/800/600",
-      "imageHint": "dusty room"
+      "id": "besse-1",
+      "description": "Bessegarhalli School completed view",
+      "imageUrl": "https://lh3.googleusercontent.com/d/1b2Zni8I99hfZqO-xAWVJHFkwv2ERDZWP",
+      "imageHint": "completed school"
     },
     {
-      "id": "besse-before-2",
-      "description": "Bessegarhalli School image 2",
-      "imageUrl": "https://picsum.photos/seed/b-b2/800/600",
-      "imageHint": "broken floor"
+      "id": "besse-2",
+      "description": "Bessegarhalli School classroom",
+      "imageUrl": "https://lh3.googleusercontent.com/d/1J15L7epjNdZ780DF6mDGaHZ5w3q7QAfw",
+      "imageHint": "classroom view"
     },
     {
-      "id": "besse-before-3",
-      "description": "Bessegarhalli School image 3",
-      "imageUrl": "https://picsum.photos/seed/b-b3/800/600",
-      "imageHint": "leakage"
+      "id": "besse-3",
+      "description": "Bessegarhalli School infrastructure",
+      "imageUrl": "https://lh3.googleusercontent.com/d/1Bc5eIbVwrMES3neJF9NzpBmttba4PzMb",
+      "imageHint": "infrastructure work"
     },
     {
-      "id": "besse-wip-1",
-      "description": "Bessegarhalli School image 4",
-      "imageUrl": "https://picsum.photos/seed/b-w1/800/600",
-      "imageHint": "cement mixing"
+      "id": "besse-4",
+      "description": "Bessegarhalli School grounds",
+      "imageUrl": "https://lh3.googleusercontent.com/d/1Ww5gTqt8Nk1X29H6rV-511RkbB5Rthf1",
+      "imageHint": "school grounds"
     },
     {
-      "id": "besse-wip-2",
-      "description": "Bessegarhalli School image 5",
-      "imageUrl": "https://picsum.photos/seed/b-w2/800/600",
-      "imageHint": "brick laying"
+      "id": "besse-5",
+      "description": "Bessegarhalli School learning area",
+      "imageUrl": "https://lh3.googleusercontent.com/d/11HNhy5awZalL7P_4sANotaJTBFL1FOe0",
+      "imageHint": "learning area"
     },
     {
-      "id": "besse-wip-3",
-      "description": "Bessegarhalli School image 6",
-      "imageUrl": "https://picsum.photos/seed/b-w3/800/600",
-      "imageHint": "painting building"
+      "id": "besse-6",
+      "description": "Bessegarhalli School restoration",
+      "imageUrl": "https://lh3.googleusercontent.com/d/1TXMCKHqBfqDZFs7qq2ZYH5lqOzdabp0t",
+      "imageHint": "restoration details"
     },
     {
-      "id": "besse-wip-4",
-      "description": "Bessegarhalli School image",
-      "imageUrl": "https://picsum.photos/seed/b-w4/800/600",
-      "imageHint": "plumbing work"
-    },
-    {
-      "id": "besse-after-1",
-      "description": "Bessegarhalli School image 7",
-      "imageUrl": "https://picsum.photos/seed/b-a1/800/600",
-      "imageHint": "modern school"
-    },
-    {
-      "id": "besse-after-2",
-      "description": "Bessegarhalli School image 8",
-      "imageUrl": "https://picsum.photos/seed/b-a2/800/600",
-      "imageHint": "library"
-    },
-    {
-      "id": "besse-after-3",
-      "description": "Bessegarhalli School image 9",
-      "imageUrl": "https://picsum.photos/seed/b-a3/800/600",
-      "imageHint": "water station"
+      "id": "besse-7",
+      "description": "Bessegarhalli School building",
+      "imageUrl": "https://lh3.googleusercontent.com/d/1iUHPH0LXCSUdeYzRVUMVRxW488k7wypa",
+      "imageHint": "school building"
     },
     {
       "id": "naga-before-1",

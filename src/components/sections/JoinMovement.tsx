@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from 'react';
@@ -11,9 +10,11 @@ import { Loader2, Sparkles, Send, UserPlus, Quote, CheckCircle2, Download, Image
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { useFirestore } from '@/firebase';
 import Image from 'next/image';
+import { useToast } from '@/hooks/use-toast';
 
 export function JoinMovement() {
   const firestore = useFirestore();
+  const { toast } = useToast();
   const [query, setQuery] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isGeneratingPoster, setIsGeneratingPoster] = useState(false);
@@ -22,14 +23,12 @@ export function JoinMovement() {
     note: string;
     data: any;
   } | null>(null);
-  const [isSaved, setIsSaved] = useState(false);
 
   const handleSubmit = async () => {
     if (!query.trim()) return;
     setIsSubmitting(true);
     setResponse(null);
     setPosterUrl(null);
-    setIsSaved(false);
 
     try {
       // 1. Extract data via AI
@@ -48,7 +47,6 @@ export function JoinMovement() {
           personalizedNote: result.personalizedNote,
           createdAt: serverTimestamp(),
         });
-        setIsSaved(true);
       }
 
       // 3. Generate Poster in background
@@ -58,6 +56,11 @@ export function JoinMovement() {
 
     } catch (error) {
       console.error("Error processing join request:", error);
+      toast({
+        variant: "destructive",
+        title: "Registration Error",
+        description: "We couldn't process your request. Please try again with more details.",
+      });
     } finally {
       setIsSubmitting(false);
       setIsGeneratingPoster(false);
@@ -70,6 +73,27 @@ export function JoinMovement() {
     link.href = posterUrl;
     link.download = `Akshara_Patra_Welcome_${response?.data.name || 'Member'}.png`;
     link.click();
+  };
+
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'I joined Akshara Patra!',
+          text: response?.note || 'I just joined the mission to reach 1 Million students by 2027.',
+          url: window.location.href,
+        });
+      } catch (err) {
+        console.log('Share failed:', err);
+      }
+    } else {
+      // Fallback: Copy to clipboard
+      navigator.clipboard.writeText(response?.note || '');
+      toast({
+        title: "Note Copied",
+        description: "Your personalized welcome note has been copied to the clipboard.",
+      });
+    }
   };
 
   return (
@@ -107,7 +131,7 @@ export function JoinMovement() {
                   <div className="bg-accent p-6 flex items-center justify-between text-white">
                     <span className="text-[10px] font-black uppercase tracking-widest flex items-center gap-2">
                       <CheckCircle2 size={14} /> 
-                      Mission Member Extracted
+                      Mission Member Pack Generated
                     </span>
                     <Quote size={24} className="opacity-20" />
                   </div>
@@ -116,30 +140,25 @@ export function JoinMovement() {
                       {response.note}
                     </div>
                     
-                    <div className="pt-8 border-t border-slate-100 grid grid-cols-2 gap-6">
-                      <div>
-                        <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1">Extracted Name</p>
-                        <p className="font-bold text-secondary">{response.data.name}</p>
-                      </div>
-                      <div>
-                        <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1">Location</p>
-                        <p className="font-bold text-secondary">{response.data.state}, {response.data.country}</p>
-                      </div>
+                    <div className="flex gap-4">
+                      <Button onClick={handleShare} variant="outline" className="flex-1 rounded-xl h-12 text-[10px] font-black uppercase tracking-widest border-slate-200">
+                        <Share2 className="mr-2 h-4 w-4" /> Share Note
+                      </Button>
                     </div>
 
                     {/* AI Generated Poster Section */}
-                    <div className="space-y-4 pt-4">
+                    <div className="space-y-4 pt-4 border-t border-slate-100">
                       <div className="flex items-center justify-between">
                          <h4 className="text-[10px] font-black uppercase tracking-widest text-primary flex items-center gap-2">
                            <ImageIcon size={14} className="text-accent" />
-                           Personalized Welcome Poster
+                           Your Social Media Welcome Poster
                          </h4>
                       </div>
                       
                       {isGeneratingPoster ? (
                         <div className="aspect-video bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center gap-3 animate-pulse">
                           <Loader2 className="animate-spin text-accent" />
-                          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Generating your poster...</p>
+                          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Generating your custom poster...</p>
                         </div>
                       ) : posterUrl ? (
                         <div className="space-y-4">
@@ -155,13 +174,13 @@ export function JoinMovement() {
                             <Button onClick={handleDownload} className="flex-1 rounded-xl h-12 text-[10px] font-black uppercase tracking-widest bg-accent hover:bg-accent/90">
                               <Download className="mr-2 h-4 w-4" /> Save Poster
                             </Button>
-                            <Button variant="outline" onClick={() => { setResponse(null); setQuery(''); }} className="flex-1 rounded-xl h-12 text-[10px] font-black uppercase tracking-widest border-slate-200">
-                              Try Another
+                            <Button variant="ghost" onClick={() => { setResponse(null); setQuery(''); }} className="flex-1 rounded-xl h-12 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-primary">
+                              New Registration
                             </Button>
                           </div>
                         </div>
                       ) : (
-                        <p className="text-[10px] text-slate-400 italic">Poster generation skipped or failed.</p>
+                        <p className="text-[10px] text-slate-400 italic">Something went wrong with poster generation.</p>
                       )}
                     </div>
                   </CardContent>
@@ -174,7 +193,7 @@ export function JoinMovement() {
                     <Sparkles size={32} />
                   </div>
                   <h3 className="font-headline text-3xl font-bold text-white">AI Member Registration</h3>
-                  <p className="text-sm text-white/70">Enter your details naturally and receive a personalized welcome post.</p>
+                  <p className="text-sm text-white/70">Enter your details naturally and receive a personalized welcome pack.</p>
                 </div>
 
                 <div className="space-y-6">
@@ -201,7 +220,7 @@ export function JoinMovement() {
 
                 <div className="text-center">
                   <p className="text-[9px] font-black uppercase tracking-[0.3em] text-white/40">
-                    AI will extract your details and generate a shareable welcome poster
+                    AI will extract your details, write a personal note from Smt. Revathi Kamath, and generate your social media poster
                   </p>
                 </div>
               </Card>

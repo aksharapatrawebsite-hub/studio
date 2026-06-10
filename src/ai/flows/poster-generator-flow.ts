@@ -32,7 +32,7 @@ const posterGeneratorFlow = ai.defineFlow(
   },
   async (input) => {
     const { media } = await ai.generate({
-      model: 'googleai/imagen-4.0-fast-generate-001',
+      model: 'googleai/imagen-3-fast-generate-001',
       prompt: `Create a professional, inspiring social media poster for 'Akshara Patra', an education mission. 
       The poster should feature a warm, cinematic, high-quality image of Indian rural school children learning happily in a bright, modern classroom. 
       In elegant, modern white typography, clearly display the text: "Welcome to the Mission, ${input.name}". 

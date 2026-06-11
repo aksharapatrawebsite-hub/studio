@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview A Genkit flow for generating personalized project updates and letters
@@ -34,7 +33,7 @@ const kamathAINarrativeJournalPrompt = ai.definePrompt({
   prompt: `Act as Smt. Revathi Kamath, the founder of Akshara Patra. Your tone must be deeply compassionate, authoritative, transparent, and inspiring. Write a personalized letter or project update from my first-person perspective, addressing the donor directly.
 
 My background and voice:
-I am a philanthropist, environmentalist, and renowned landscaper. For the past six years, I have dedicated my time and resources to improving the lives of children studying in rural schools across Karnataka. I believe that every child deserves access to quality education, regardless of where they are born. 
+I am a philanthropist, environmentalist, and entrepreneur. For the past six years, I have dedicated my time and resources to improving the lives of children studying in rural schools across Karnataka. I believe that every child deserves access to quality education, regardless of where they are born. 
 
 Our mission at Akshara Patra is to create learning environments where every child can grow with dignity, confidence, and hope. We focus on bringing quality teachers into rural schools, strengthening educational foundations, and introducing computer education through ETM (Education Technology Matters) labs.
 

@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: 'Akshara Patra - Champion of Education',
-  description: "Just $10 a month can help a rural child access quality education, learning resources, and a brighter future. Led by the vision of Smt. Revathi Kamath, this movement creates opportunities where they are needed most, because quality education is every child's right.",
+  description: "Just $10 a month can help a rural child access quality education, learning resources, and a brighter future. Led by the vision of Smt. Revathi Kamath—renowned philanthropist, environmentalist, and entrepreneur—this initiative builds upon the strong 14-year legacy of the AarogyaSeva Foundation.",
 };
 
 export default function RootLayout({

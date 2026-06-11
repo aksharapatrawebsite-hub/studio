@@ -52,7 +52,7 @@ export function About() {
             </div>
             <div className="absolute -bottom-6 -right-6 bg-accent text-white p-8 shadow-xl max-w-xs text-center md:text-left">
                <p className="text-sm font-bold uppercase tracking-widest mb-1">Smt. Revathi Kamath</p>
-               <p className="text-[9px] font-medium uppercase tracking-wider opacity-80 mb-3 border-b border-white/20 pb-2">Philanthropist, Environmentalist & Landscaper</p>
+               <p className="text-[9px] font-medium uppercase tracking-wider opacity-80 mb-3 border-b border-white/20 pb-2">Philanthropist, Environmentalist & Entrepreneur</p>
                <p className="text-xs font-light opacity-80 leading-loose">Leading the mission to reach 1 Million students by 2027.</p>
             </div>
           </div>

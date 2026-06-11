@@ -11,12 +11,10 @@ export function VisionaryStory() {
 
   return (
     <section id="story" className="py-16 md:py-32 bg-white relative overflow-hidden">
-      {/* Aesthetic skew - Desktop only */}
       <div className="absolute top-0 right-0 w-1/4 h-full bg-slate-50 -skew-x-12 translate-x-1/2 pointer-events-none hidden md:block"></div>
       
       <div className="container mx-auto px-4 sm:px-8 relative z-10 max-w-7xl text-center md:text-left">
         <div className="grid lg:grid-cols-12 gap-10 md:gap-24 items-start">
-          {/* Narrative Content */}
           <div className="lg:col-span-7 space-y-6 md:space-y-10 pt-4 md:pt-10">
             <div className="space-y-3 md:space-y-4">
               <h2 className="text-[10px] md:text-xs font-bold text-accent uppercase tracking-[0.5em]">The Inspiration</h2>
@@ -55,13 +53,12 @@ export function VisionaryStory() {
                 <div className="hidden md:block h-px w-12 bg-accent"></div>
                 <div className="flex flex-col">
                   <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-accent">Smt. Revathi Kamath</span>
-                  <span className="text-[8px] md:text-[10px] font-medium uppercase tracking-[0.15em] text-accent/70 mt-1">Philanthropist, Environmentalist & Landscaper</span>
+                  <span className="text-[8px] md:text-[10px] font-medium uppercase tracking-[0.15em] text-accent/70 mt-1">Philanthropist, Environmentalist & Entrepreneur</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Visual Showcase Area */}
           <div className="lg:col-span-5 relative mt-12 lg:mt-32 space-y-8 md:space-y-16">
             <div className="relative group">
               <div className="absolute -inset-3 md:-inset-6 border border-slate-100 translate-x-3 translate-y-3 sm:translate-x-6 sm:translate-y-6 -z-10 rounded-2xl transition-transform duration-500 hidden md:block"></div>

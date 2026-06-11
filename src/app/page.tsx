@@ -6,6 +6,7 @@ import { Purpose } from '@/components/sections/Purpose';
 import { ImpactGallery } from '@/components/sections/ImpactGallery';
 import { LegacyTimeline } from '@/components/sections/LegacyTimeline';
 import { JoinMovement } from '@/components/sections/JoinMovement';
+import { Journal } from '@/components/sections/Journal';
 import { Team } from '@/components/sections/Team';
 import { Footer } from '@/components/sections/Footer';
 import { Button } from '@/components/ui/button';
@@ -21,7 +22,7 @@ export default function Home() {
       {/* Introduction Section */}
       <VisionaryStory />
       
-      {/* Visual Documentation - Placed after madam's intro as requested */}
+      {/* Visual Documentation */}
       <ImpactGallery />
       
       {/* Mission Logic and Origins */}
@@ -30,15 +31,16 @@ export default function Home() {
       {/* Strategic Pillars */}
       <Purpose />
       
-      {/* Investment/Sponsorship - Now directly following Pillars as requested */}
-      
       {/* Impact Model & Timeline */}
       <LegacyTimeline />
+      
+      {/* Narrative Journal - Restored */}
+      <Journal />
       
       {/* Engagement Sections */}
       <JoinMovement />
       
-      {/* Core Team Section - Added here below the AI generator */}
+      {/* Core Team Section */}
       <Team />
       
       {/* Dynamic CTA Section */}

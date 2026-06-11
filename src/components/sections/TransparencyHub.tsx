@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -37,8 +36,7 @@ export function TransparencyHub() {
           <Card className="lg:col-span-7 border border-slate-100 shadow-xl bg-white rounded-2xl md:rounded-[4rem] overflow-hidden flex flex-col">
             <CardHeader className="p-6 md:p-16 bg-slate-50/50 border-b border-slate-100">
               <div className="flex flex-col md:flex-row justify-between md:items-center gap-3">
-                <CardTitle className="font-headline text-xl md:text-4xl font-bold text-primary">Resource Distribution</CardTitle>
-                <div className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-[9px] md:text-[11px] font-black uppercase tracking-widest w-fit">Allocation Focus</div>
+                <CardTitle className="font-headline text-xl md:text-4xl font-bold text-primary">Mission Impact Areas</CardTitle>
               </div>
             </CardHeader>
             <CardContent className="p-6 md:p-16 flex-1 flex flex-col">

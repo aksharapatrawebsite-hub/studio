@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { School, Users, Droplets, BookOpen, ShieldCheck, ArrowRight } from 'lucide-react';
 
@@ -6,31 +5,26 @@ export function LegacyTimeline() {
   const distributionItems = [
     {
       school: "Hallegere Village School",
-      allocation: "Strategic Allocation",
       purpose: "Dedicated Quality Teacher Appointment & Training",
       icon: <Users className="text-accent" size={20} />
     },
     {
       school: "Besagarahalli School",
-      allocation: "Strategic Allocation",
       purpose: "Dedicated Quality Teacher Appointment & Training",
       icon: <Users className="text-accent" size={20} />
     },
     {
       school: "Naganayakanahalli School",
-      allocation: "Operational Support",
       purpose: "Teacher Assistance & Classroom Resources",
       icon: <Users className="text-accent" size={20} />
     },
     {
       school: "Unified Health & Hygiene",
-      allocation: "Priority Resource",
       purpose: "Toilet maintenance, hygiene kits, and safe drinking water systems.",
       icon: <Droplets className="text-accent" size={20} />
     },
     {
       school: "Student Resources",
-      allocation: "Priority Resource",
       purpose: "Books, uniforms, and examination fee support for all students.",
       icon: <BookOpen className="text-accent" size={20} />
     }
@@ -95,11 +89,11 @@ export function LegacyTimeline() {
             <div className="bg-white text-secondary rounded-[1.5rem] md:rounded-[2.5rem] shadow-2xl overflow-hidden border-none p-5 sm:p-8 md:p-12 space-y-8 md:space-y-10 text-center md:text-left">
               <div className="space-y-3 md:space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <p className="text-[9px] md:text-[10px] font-black text-primary uppercase tracking-[0.3em] md:tracking-[0.4em]">Strategic Resource Allocation</p>
+                  <p className="text-[9px] md:text-[10px] font-black text-primary uppercase tracking-[0.3em] md:tracking-[0.4em]">Resource Impact Focus</p>
                 </div>
                 <h3 className="font-headline text-2xl md:text-4xl font-bold text-secondary">Impact Distribution</h3>
                 <p className="text-slate-500 font-light text-xs md:text-sm leading-relaxed max-w-md mx-auto md:mx-0">
-                  Every contribution is part of a collective effort to execute our monthly strategic plan across our primary school sites.
+                  Every contribution is part of a collective effort to execute our monthly mission across our primary school sites.
                 </p>
               </div>
 
@@ -112,7 +106,6 @@ export function LegacyTimeline() {
                     <div className="flex-1 space-y-1">
                       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
                         <h5 className="font-bold text-secondary text-xs sm:text-sm md:text-base leading-tight">{item.school}</h5>
-                        <span className="text-primary font-black text-[11px] sm:text-sm">{item.allocation}</span>
                       </div>
                       <p className="text-[10px] md:text-xs text-slate-400 font-medium leading-relaxed uppercase tracking-wider">
                         {item.purpose}
@@ -128,7 +121,7 @@ export function LegacyTimeline() {
                   <p className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em]">100% Accountable Utilization</p>
                 </div>
                 <p className="text-[8px] md:text-[10px] text-slate-400 font-medium italic px-2">
-                  Resources are allocated to ensure direct impact on student success and institutional growth.
+                  Resources are focused on ensuring direct impact on student success and institutional growth.
                 </p>
               </div>
             </div>

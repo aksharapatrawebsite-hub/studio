@@ -8,6 +8,7 @@ import { LegacyTimeline } from '@/components/sections/LegacyTimeline';
 import { JoinMovement } from '@/components/sections/JoinMovement';
 import { Journal } from '@/components/sections/Journal';
 import { Team } from '@/components/sections/Team';
+import { Sponsorship } from '@/components/sections/Sponsorship';
 import { Footer } from '@/components/sections/Footer';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -31,10 +32,13 @@ export default function Home() {
       {/* Strategic Pillars */}
       <Purpose />
       
+      {/* Investment Section - Added below Purpose */}
+      <Sponsorship />
+      
       {/* Impact Model & Timeline */}
       <LegacyTimeline />
       
-      {/* Narrative Journal - Restored */}
+      {/* Narrative Journal */}
       <Journal />
       
       {/* Engagement Sections */}

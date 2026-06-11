@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -30,7 +29,7 @@ export function Sponsorship() {
                 <span className="text-[10px] font-black uppercase tracking-[0.2em]">Goal for 2027: 1 Lakh Students</span>
               </div>
               <h2 className="font-headline text-4xl sm:text-5xl md:text-7xl font-bold leading-tight">
-                Invest in <br className="hidden sm:block" /> <span className="text-accent italic font-normal">Human Potential.</span>
+                Invest in <br className="hidden sm:block" /> <span className="text-accent italic font-normal">Children's Education.</span>
               </h2>
               <p className="text-base sm:text-xl font-light text-primary-foreground/80 leading-relaxed max-w-2xl mx-auto md:mx-0">
                 Akshara-Patra is more than a project; it's a bridge. We need your help to reach globally and transform the future of thousands of rural children.

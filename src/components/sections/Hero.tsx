@@ -23,13 +23,13 @@ export function Hero() {
             <div className="space-y-4 md:space-y-8">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/5 text-primary border border-primary/10 mb-2 mx-auto md:mx-0">
                 <Sparkles size={12} className="text-accent" />
-                <span className="text-[10px] font-black uppercase tracking-[0.2em]">Quality Education for All</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.2em]">Our Mission</span>
               </div>
               <h1 className="font-headline text-3xl sm:text-5xl lg:text-7xl font-bold leading-tight text-secondary text-center md:text-left">
-                Quality education <br className="hidden lg:block" /> is every child's right.
+                Quality education is <br className="hidden lg:block" /> every child's right.
               </h1>
               <p className="text-base sm:text-lg md:text-xl text-slate-500 font-light leading-relaxed border-l-0 md:border-l-4 border-accent pl-0 md:pl-10 max-w-2xl mx-auto md:mx-0">
-                Just $10 a month can help a rural child access quality education, learning resources, and a brighter future. Led by the vision of Smt. Revathi Kamath, this movement creates opportunities where they are needed most, building upon the 14-year legacy of the AarogyaSeva Foundation.
+                Just $10 a month can help a rural child access quality education, learning resources, and a brighter future. Led by the vision of Smt. Revathi Kamath, this movement creates opportunities where they are needed most, because quality education is every child's right.
               </p>
             </div>
 

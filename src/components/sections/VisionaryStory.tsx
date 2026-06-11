@@ -1,10 +1,9 @@
-
 "use client";
 
 import React from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Monitor, Quote as QuoteIcon } from 'lucide-react';
+import { Monitor } from 'lucide-react';
 
 export function VisionaryStory() {
   const legacyImg = PlaceHolderImages.find(img => img.id === 'visionary-legacy-image');
@@ -15,10 +14,10 @@ export function VisionaryStory() {
       {/* Aesthetic skew - Desktop only */}
       <div className="absolute top-0 right-0 w-1/4 h-full bg-slate-50 -skew-x-12 translate-x-1/2 pointer-events-none hidden md:block"></div>
       
-      <div className="container mx-auto px-4 sm:px-8 relative z-10 max-w-7xl">
+      <div className="container mx-auto px-4 sm:px-8 relative z-10 max-w-7xl text-center md:text-left">
         <div className="grid lg:grid-cols-12 gap-10 md:gap-24 items-start">
           {/* Narrative Content */}
-          <div className="lg:col-span-7 space-y-6 md:space-y-10 pt-4 md:pt-10 text-center md:text-left">
+          <div className="lg:col-span-7 space-y-6 md:space-y-10 pt-4 md:pt-10">
             <div className="space-y-3 md:space-y-4">
               <h2 className="text-[10px] md:text-xs font-bold text-accent uppercase tracking-[0.5em]">The Inspiration</h2>
               <h3 className="font-headline text-3xl sm:text-5xl md:text-6xl font-bold text-primary leading-tight">
@@ -42,7 +41,7 @@ export function VisionaryStory() {
                 As technology continues to shape our world, I have also worked to introduce computer education, digital classrooms, and <strong>ETM (Education Technology Matters)</strong> labs, ensuring that rural children have access to the same learning opportunities available to students in urban areas.
               </p>
               
-              <div className="bg-slate-50 border-l-4 border-accent p-6 md:p-10 rounded-r-2xl text-center md:text-left">
+              <div className="bg-slate-50 border-l-4 border-accent p-6 md:p-10 rounded-r-2xl text-center md:text-left mx-auto md:mx-0 max-w-2xl">
                 <p className="text-primary italic font-headline text-lg md:text-2xl leading-relaxed">
                   "Education is more than academics. It builds confidence, creates opportunities, and empowers children to shape their own future."
                 </p>
@@ -63,8 +62,8 @@ export function VisionaryStory() {
           </div>
 
           {/* Visual Showcase Area */}
-          <div className="lg:col-span-5 relative group mt-12 lg:mt-32 space-y-8 md:space-y-16">
-            <div className="relative">
+          <div className="lg:col-span-5 relative mt-12 lg:mt-32 space-y-8 md:space-y-16">
+            <div className="relative group">
               <div className="absolute -inset-3 md:-inset-6 border border-slate-100 translate-x-3 translate-y-3 sm:translate-x-6 sm:translate-y-6 -z-10 rounded-2xl transition-transform duration-500 hidden md:block"></div>
               
               <div className="w-full relative rounded-2xl md:rounded-[2rem] overflow-hidden shadow-2xl border-[6px] md:border-[12px] border-white bg-slate-100 aspect-[4/3] md:aspect-[1600/1200]">

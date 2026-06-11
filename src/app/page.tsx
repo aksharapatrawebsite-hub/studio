@@ -5,8 +5,6 @@ import { Origins } from '@/components/sections/Origins';
 import { Purpose } from '@/components/sections/Purpose';
 import { ImpactGallery } from '@/components/sections/ImpactGallery';
 import { LegacyTimeline } from '@/components/sections/LegacyTimeline';
-import { Journal } from '@/components/sections/Journal';
-import { Sponsorship } from '@/components/sections/Sponsorship';
 import { JoinMovement } from '@/components/sections/JoinMovement';
 import { Team } from '@/components/sections/Team';
 import { Footer } from '@/components/sections/Footer';
@@ -33,13 +31,11 @@ export default function Home() {
       <Purpose />
       
       {/* Investment/Sponsorship - Now directly following Pillars as requested */}
-      <Sponsorship />
       
       {/* Impact Model & Timeline */}
       <LegacyTimeline />
       
       {/* Engagement Sections */}
-      <Journal />
       <JoinMovement />
       
       {/* Core Team Section - Added here below the AI generator */}

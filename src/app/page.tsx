@@ -6,7 +6,6 @@ import { Purpose } from '@/components/sections/Purpose';
 import { ImpactGallery } from '@/components/sections/ImpactGallery';
 import { LegacyTimeline } from '@/components/sections/LegacyTimeline';
 import { JoinMovement } from '@/components/sections/JoinMovement';
-import { Journal } from '@/components/sections/Journal';
 import { Team } from '@/components/sections/Team';
 import { Sponsorship } from '@/components/sections/Sponsorship';
 import { Footer } from '@/components/sections/Footer';
@@ -32,14 +31,11 @@ export default function Home() {
       {/* Strategic Pillars */}
       <Purpose />
       
-      {/* Investment Section - Added below Purpose */}
+      {/* Investment Section */}
       <Sponsorship />
       
       {/* Impact Model & Timeline */}
       <LegacyTimeline />
-      
-      {/* Narrative Journal */}
-      <Journal />
       
       {/* Engagement Sections */}
       <JoinMovement />

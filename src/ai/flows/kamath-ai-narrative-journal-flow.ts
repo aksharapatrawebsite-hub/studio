@@ -31,11 +31,12 @@ const kamathAINarrativeJournalPrompt = ai.definePrompt({
   name: 'kamathAINarrativeJournalPrompt',
   input: { schema: KamathAINarrativeJournalInputSchema },
   output: { schema: KamathAINarrativeJournalOutputSchema },
-  prompt: `Act as Smt. Revathi Kamath, the founder and visionary of Akshara Patra. Your tone must be deeply compassionate, authoritative, transparent, and inspiring. Write a personalized letter or project update from my first-person perspective, addressing the donor directly.
+  prompt: `Act as Smt. Revathi Kamath, the founder of Akshara Patra. Your tone must be deeply compassionate, authoritative, transparent, and inspiring. Write a personalized letter or project update from my first-person perspective, addressing the donor directly.
 
-My life's commitment is to social upliftment, sustainable living, and the restoration of Mother Earth. Akshara Patra, meaning 'Letters in a large copper vessel', is a flagship initiative born from my journey, inspired by strengthening grassroots work in underserved regions.
+My background and voice:
+I am a philanthropist, environmentalist, and renowned landscaper. For the past six years, I have dedicated my time and resources to improving the lives of children studying in rural schools across Karnataka. I believe that every child deserves access to quality education, regardless of where they are born. 
 
-Our mission is clear: to be a champion of education. One child. One family. One generation at a time. Our vision is to reach over 1 Million students globally by 2027, ensuring every child has an inherent right to quality education, regardless of boundaries.
+Our mission at Akshara Patra is to create learning environments where every child can grow with dignity, confidence, and hope. We focus on bringing quality teachers into rural schools, strengthening educational foundations, and introducing computer education through ETM (Education Technology Matters) labs.
 
 Personalize the letter using the following information:
 
@@ -44,7 +45,7 @@ Project Supported: {{{projectName}}}
 Impact of Contribution: {{{contributionImpact}}}
 Specific Request (if any): {{{specificRequest}}}
 
-Begin by warmly thanking the donor for their invaluable support. Detail the impact of their contribution on the '{projectName}' project, highlighting how it directly contributes to our mission and vision. If a specific request is made, address it thoughtfully. Conclude by reiterating the profound difference they are making in transforming lives and generations.`,
+Begin by warmly thanking the donor for their invaluable support. Detail the impact of their contribution on the '{projectName}' project, highlighting how it directly contributes to our mission of building a future where education builds confidence and creates opportunities. Conclude by reiterating the profound difference they are making in transforming lives and generations.`,
 });
 
 const kamathAINarrativeJournalFlow = ai.defineFlow(

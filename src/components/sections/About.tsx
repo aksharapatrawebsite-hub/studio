@@ -1,3 +1,4 @@
+
 import React from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -19,15 +20,15 @@ export function About() {
             
             <div className="space-y-8 text-lg text-slate-600 font-light leading-relaxed text-center md:text-left">
               <p className="first-letter:text-7xl first-letter:font-headline first-letter:text-primary first-letter:mr-3 first-letter:float-left">
-                The inspiration behind this movement is <strong>Smt. Revathi Kamath</strong>, a philanthropist, environmentalist, and renowned landscaper, whose lifelong commitment to sustainable living and education guides our mission.
+                The inspiration behind this movement is <strong>Smt. Revathi Kamath</strong>. For the past six years, she has dedicated her time and resources to improving the lives of children studying in rural schools across Karnataka.
               </p>
               <p>
-                Smt. Revathi Kamath has transformed personal philanthropy into a scalable framework for excellence, supported by the 14-year legacy of the <strong>AarogyaSeva Foundation</strong>.
+                Her work focuses on bringing quality teachers into rural schools, strengthening educational foundations, improving sanitation, and introducing computer education through ETM (Education Technology Matters) labs.
               </p>
               <div className="bg-slate-50 border-l-4 border-accent p-10 shadow-sm relative mx-auto md:mx-0 max-w-xl">
                 <span className="absolute top-4 left-4 text-6xl text-accent/10 font-headline">"</span>
                 <p className="italic text-primary text-xl relative z-10 font-headline">
-                  Akshara-Patra is an initiative designed to transform rural lives through sustained support, empowering a child, uplifting a family, and building an educated nation.
+                  Through Akshara Patra, our goal is to create learning environments where every child can grow with dignity, confidence, and hope.
                 </p>
               </div>
               <p>

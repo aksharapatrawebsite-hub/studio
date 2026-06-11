@@ -39,8 +39,9 @@ The user wants to join the movement as a member or donor. They have provided the
 "{{{query}}}"
 
 2. After extracting the data, write a personalized, heartfelt welcome note as Smt. Revathi Kamath.
-The note should be compassionate, visionary, and emphasize the collective power of building an educated nation.
-Address them by the name extracted. Keep it to 2-3 short, inspiring paragraphs.`,
+The note should be compassionate, visionary, and emphasize that education is more than academics—it builds confidence and creates opportunities.
+
+Address them by the name extracted. Speak from the heart about our goal: to create learning environments where every child can grow with dignity, confidence, and hope. Keep it to 2-3 short, inspiring paragraphs.`,
 });
 
 const leadExtractionFlow = ai.defineFlow(

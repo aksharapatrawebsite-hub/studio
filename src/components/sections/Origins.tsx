@@ -18,14 +18,6 @@ export function Origins() {
     img: PlaceHolderImages.find(img => img.id === member.id)
   }));
 
-  const publicShowcase = [
-    "Funds received",
-    "Projects undertaken",
-    "Progress updates",
-    "Impact created",
-    "Utilization reports"
-  ];
-
   return (
     <section id="origins" className="py-16 md:py-40 bg-secondary text-white overflow-hidden relative">
       <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none bg-[url('https://picsum.photos/seed/globe-pattern/1920/1080')] bg-cover"></div>
@@ -54,29 +46,6 @@ export function Origins() {
                 <p className="font-bold text-lg md:text-3xl leading-tight md:leading-snug relative z-10">
                   Every contribution received will be accounted for transparently and utilized solely for the intended cause.
                 </p>
-              </div>
-
-              <div className="pt-12 md:pt-20 border-t border-white/10">
-                <div className="space-y-12">
-                  <div className="space-y-8">
-                    <h4 className="flex items-center justify-center md:justify-start gap-4 text-accent font-black text-[10px] md:text-sm uppercase tracking-[0.4em] mb-6">
-                      <ShieldCheck size={20} className="text-accent" /> THE WEBSITE WILL PUBLICLY SHOWCASE:
-                    </h4>
-                    
-                    <div className="flex justify-center md:justify-start">
-                      <div className="inline-flex flex-col gap-y-6 text-left">
-                        {publicShowcase.map((item, i) => (
-                          <div key={i} className="flex items-center gap-5 group">
-                            <div className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-accent/20 flex items-center justify-center text-accent shrink-0 group-hover:bg-accent group-hover:text-white transition-all">
-                              <CheckCircle2 size={14} />
-                            </div>
-                            <span className="text-sm md:text-lg font-bold tracking-wide opacity-90">{item}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>

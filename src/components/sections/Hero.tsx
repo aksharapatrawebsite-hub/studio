@@ -70,7 +70,7 @@ export function Hero() {
           </div>
 
           {/* Image Area */}
-          <div className="lg:col-span-5 relative group animate-in fade-in slide-in-from-right duration-1000 mt-12 lg:mt-0 px-2 sm:px-0">
+          <div className="lg:col-span-5 relative group animate-in fade-in slide-in-from-right duration-1000 mt-16 lg:mt-0 px-2 sm:px-0">
             {/* Artistic border offset */}
             <div className="absolute -inset-2 md:-inset-8 bg-accent/5 rounded-[2rem] rotate-2 group-hover:rotate-0 transition-transform duration-1000 hidden md:block"></div>
             

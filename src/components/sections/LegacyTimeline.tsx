@@ -6,31 +6,31 @@ export function LegacyTimeline() {
   const distributionItems = [
     {
       school: "Hallegere Village School",
-      allocation: "Primary Support",
+      allocation: "Strategic Allocation",
       purpose: "Dedicated Quality Teacher Appointment & Training",
       icon: <Users className="text-accent" size={20} />
     },
     {
       school: "Besagarahalli School",
-      allocation: "Primary Support",
+      allocation: "Strategic Allocation",
       purpose: "Dedicated Quality Teacher Appointment & Training",
       icon: <Users className="text-accent" size={20} />
     },
     {
       school: "Naganayakanahalli School",
-      allocation: "Strategic Support",
+      allocation: "Operational Support",
       purpose: "Teacher Assistance & Classroom Resources",
       icon: <Users className="text-accent" size={20} />
     },
     {
       school: "Unified Health & Hygiene",
-      allocation: "Essential Utility",
+      allocation: "Priority Resource",
       purpose: "Toilet maintenance, hygiene kits, and safe drinking water systems.",
       icon: <Droplets className="text-accent" size={20} />
     },
     {
       school: "Student Resources",
-      allocation: "Essential Resource",
+      allocation: "Priority Resource",
       purpose: "Books, uniforms, and examination fee support for all students.",
       icon: <BookOpen className="text-accent" size={20} />
     }
@@ -50,7 +50,7 @@ export function LegacyTimeline() {
       description: 'Supporting dedicated tutors who bring modern educational standards to rural classrooms.' 
     },
     { 
-      title: '1M Students by 2027', 
+      title: 'Global Transformation', 
       description: 'Joining a global movement of transparency and measurable social upliftment.' 
     }
   ];
@@ -72,7 +72,7 @@ export function LegacyTimeline() {
                 How Your Support <br/>
                 <span className="text-accent italic font-normal">Builds the Future.</span>
               </h2>
-              <p className="text-base sm:text-xl text-primary-foreground/80 font-light leading-relaxed max-w-xl mx-auto md:mx-0">
+              <p className="text-base sm:xl text-primary-foreground/80 font-light leading-relaxed max-w-xl mx-auto md:mx-0">
                 Your commitment fuels a radical transformation. This support allows us to appoint dedicated, high-quality teachers and maintain world-class infrastructure for children who need it most.
               </p>
             </div>
@@ -99,7 +99,7 @@ export function LegacyTimeline() {
                 </div>
                 <h3 className="font-headline text-2xl md:text-4xl font-bold text-secondary">Impact Distribution</h3>
                 <p className="text-slate-500 font-light text-xs md:text-sm leading-relaxed max-w-md mx-auto md:mx-0">
-                  Every contribution is part of a collective effort to execute our monthly strategic plan across our three primary school sites.
+                  Every contribution is part of a collective effort to execute our monthly strategic plan across our primary school sites.
                 </p>
               </div>
 

@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -36,8 +37,8 @@ export function TransparencyHub() {
           <Card className="lg:col-span-7 border border-slate-100 shadow-xl bg-white rounded-2xl md:rounded-[4rem] overflow-hidden flex flex-col">
             <CardHeader className="p-6 md:p-16 bg-slate-50/50 border-b border-slate-100">
               <div className="flex flex-col md:flex-row justify-between md:items-center gap-3">
-                <CardTitle className="font-headline text-xl md:text-4xl font-bold text-primary">Financial Distribution</CardTitle>
-                <div className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-[9px] md:text-[11px] font-black uppercase tracking-widest w-fit">Allocation per School</div>
+                <CardTitle className="font-headline text-xl md:text-4xl font-bold text-primary">Resource Distribution</CardTitle>
+                <div className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-[9px] md:text-[11px] font-black uppercase tracking-widest w-fit">Allocation Focus</div>
               </div>
             </CardHeader>
             <CardContent className="p-6 md:p-16 flex-1 flex flex-col">
@@ -83,32 +84,32 @@ export function TransparencyHub() {
               <div className="space-y-6 md:space-y-12 relative z-10">
                 <div className="space-y-2">
                    <h4 className="font-headline text-2xl sm:text-3xl md:text-5xl font-bold leading-tight">The Power of Ten</h4>
-                   <p className="text-[10px] md:text-sm text-accent font-black uppercase tracking-[0.3em] md:tracking-[0.4em]">Current Campaign: $1,000 Milestone</p>
+                   <p className="text-[10px] md:text-sm text-accent font-black uppercase tracking-[0.3em] md:tracking-[0.4em]">Current Phase: Founding Members</p>
                 </div>
                 
                 <div className="space-y-4 md:space-y-6">
                   <div className="flex justify-between text-[10px] md:text-[13px] font-black text-accent uppercase tracking-widest">
-                    <span>Progress to $1,000</span>
+                    <span>Milestone Progress</span>
                     <span>100 Visionaries Needed</span>
                   </div>
                   <Progress value={25} className="h-3 md:h-4 bg-white/10" />
-                  <p className="text-[10px] md:text-xs text-slate-400 font-light italic text-right">Join the first 100 people to contribute $10.</p>
+                  <p className="text-[10px] md:text-xs text-slate-400 font-light italic text-right">Join the first 100 pioneers to commit to this mission.</p>
                 </div>
 
                 <div className="pt-8 md:pt-10 border-t border-white/10 space-y-6 md:space-y-8">
-                  <h4 className="font-black text-[10px] md:text-[13px] uppercase tracking-widest text-slate-400">Campaign Logistics</h4>
+                  <h4 className="font-black text-[10px] md:text-[13px] uppercase tracking-widest text-slate-400">Impact Roadmap</h4>
                   <ul className="space-y-4 md:space-y-6">
                     <li className="flex gap-4 md:gap-5 text-sm md:text-base font-light text-slate-300">
                        <Target className="w-5 h-5 md:w-6 md:h-6 text-accent shrink-0" />
-                       <span className="leading-snug">Goal: 100 people giving $10 each</span>
+                       <span className="leading-snug">Goal: Build a community of 100 dedicated supporters</span>
                     </li>
                     <li className="flex gap-4 md:gap-5 text-sm md:text-base font-light text-slate-300">
                        <Heart className="w-5 h-5 md:w-6 md:h-6 text-accent shrink-0" />
-                       <span className="leading-snug">Impact: Funding next phase of ETM Labs</span>
+                       <span className="leading-snug">Focus: Launching the next phase of ETM Labs</span>
                     </li>
                     <li className="flex gap-4 md:gap-5 text-sm md:text-base font-light text-slate-300">
                        <FileText className="w-5 h-5 md:w-6 md:h-6 text-accent shrink-0" />
-                       <span className="leading-snug">Reporting: Live utilization updates sent to all 100 pioneers</span>
+                       <span className="leading-snug">Reporting: Transparent utilization updates for all founding members</span>
                     </li>
                   </ul>
                 </div>
@@ -118,8 +119,8 @@ export function TransparencyHub() {
             <Card className="bg-accent text-white p-6 md:p-12 rounded-2xl md:rounded-[3rem] shadow-xl hover:-translate-y-1 transition-transform group border-none">
                <div className="flex items-center justify-between">
                  <div className="space-y-1 md:space-y-3">
-                   <p className="text-[9px] md:text-[12px] font-black uppercase tracking-[0.4em] md:tracking-[0.5em] opacity-80">Immediate Milestone</p>
-                   <p className="text-xl md:text-4xl font-headline font-bold">First $1,000 Target</p>
+                   <p className="text-[9px] md:text-[12px] font-black uppercase tracking-[0.4em] md:tracking-[0.5em] opacity-80">Strategic Goal</p>
+                   <p className="text-xl md:text-4xl font-headline font-bold">Community Milestone</p>
                  </div>
                  <div className="h-12 w-12 md:h-20 md:w-20 rounded-xl md:rounded-3xl bg-white/20 flex items-center justify-center font-bold text-xl md:text-4xl group-hover:scale-110 transition-transform shadow-lg">🎯</div>
                </div>

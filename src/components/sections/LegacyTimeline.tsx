@@ -6,48 +6,48 @@ export function LegacyTimeline() {
   const distributionItems = [
     {
       school: "Hallegere Village School",
-      allocation: "₹20,000 / month",
-      purpose: "Quality Teacher Appointment",
+      allocation: "Primary Support",
+      purpose: "Dedicated Quality Teacher Appointment & Training",
       icon: <Users className="text-accent" size={20} />
     },
     {
       school: "Besagarahalli School",
-      allocation: "₹20,000 / month",
-      purpose: "Quality Teacher Appointment",
+      allocation: "Primary Support",
+      purpose: "Dedicated Quality Teacher Appointment & Training",
       icon: <Users className="text-accent" size={20} />
     },
     {
       school: "Naganayakanahalli School",
-      allocation: "₹10,000 / month",
-      purpose: "Quality Teacher Appointment",
+      allocation: "Strategic Support",
+      purpose: "Teacher Assistance & Classroom Resources",
       icon: <Users className="text-accent" size={20} />
     },
     {
       school: "Unified Health & Hygiene",
-      allocation: "Remainder Fund",
+      allocation: "Essential Utility",
       purpose: "Toilet maintenance, hygiene kits, and safe drinking water systems.",
       icon: <Droplets className="text-accent" size={20} />
     },
     {
       school: "Student Resources",
-      allocation: "Remainder Fund",
-      purpose: "Books, uniforms, and examination fee support.",
+      allocation: "Essential Resource",
+      purpose: "Books, uniforms, and examination fee support for all students.",
       icon: <BookOpen className="text-accent" size={20} />
     }
   ];
 
   const impactSteps = [
     { 
-      title: '$10 Monthly Support', 
-      description: 'A small commitment that provides a lifetime of opportunity for a rural child.' 
+      title: 'Sustainable Monthly Support', 
+      description: 'A consistent commitment that provides a lifetime of opportunity for a rural child.' 
     },
     { 
       title: 'Direct Education Funding', 
-      description: 'Your contribution goes directly to quality education resources and teacher support.' 
+      description: 'Contributions go directly to quality education resources and teacher support.' 
     },
     { 
       title: 'Institutional Adoption', 
-      description: 'Funding the salaries of expert tutors who bring modern standards to rural classrooms.' 
+      description: 'Supporting dedicated tutors who bring modern educational standards to rural classrooms.' 
     },
     { 
       title: '1M Students by 2027', 
@@ -73,7 +73,7 @@ export function LegacyTimeline() {
                 <span className="text-accent italic font-normal">Builds the Future.</span>
               </h2>
               <p className="text-base sm:text-xl text-primary-foreground/80 font-light leading-relaxed max-w-xl mx-auto md:mx-0">
-                For just <span className="text-white font-bold italic">$10 every month</span>, you fuel a radical transformation. Your commitment allows us to appoint dedicated, high-quality teachers and maintain world-class infrastructure.
+                Your commitment fuels a radical transformation. This support allows us to appoint dedicated, high-quality teachers and maintain world-class infrastructure for children who need it most.
               </p>
             </div>
             
@@ -90,17 +90,16 @@ export function LegacyTimeline() {
             </div>
           </div>
 
-          {/* Right Column: Financial Distribution Flow */}
+          {/* Right Column: Strategic Distribution Flow */}
           <div className="space-y-6 md:space-y-8 mt-4 lg:mt-0">
             <div className="bg-white text-secondary rounded-[1.5rem] md:rounded-[2.5rem] shadow-2xl overflow-hidden border-none p-5 sm:p-8 md:p-12 space-y-8 md:space-y-10 text-center md:text-left">
               <div className="space-y-3 md:space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <p className="text-[9px] md:text-[10px] font-black text-primary uppercase tracking-[0.3em] md:tracking-[0.4em]">Milestone Distribution</p>
-                  <span className="px-3 py-1 bg-primary/5 text-primary rounded-full text-[9px] md:text-[10px] font-bold mx-auto sm:mx-0">$1,000 USD / Milestone</span>
+                  <p className="text-[9px] md:text-[10px] font-black text-primary uppercase tracking-[0.3em] md:tracking-[0.4em]">Strategic Resource Allocation</p>
                 </div>
-                <h3 className="font-headline text-2xl md:text-4xl font-bold text-secondary">The Power of $1,000</h3>
+                <h3 className="font-headline text-2xl md:text-4xl font-bold text-secondary">Impact Distribution</h3>
                 <p className="text-slate-500 font-light text-xs md:text-sm leading-relaxed max-w-md mx-auto md:mx-0">
-                  Every 100 visionaries who contribute $10 allow us to execute this monthly strategic plan across our three primary school sites.
+                  Every contribution is part of a collective effort to execute our monthly strategic plan across our three primary school sites.
                 </p>
               </div>
 
@@ -129,7 +128,7 @@ export function LegacyTimeline() {
                   <p className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em]">100% Accountable Utilization</p>
                 </div>
                 <p className="text-[8px] md:text-[10px] text-slate-400 font-medium italic px-2">
-                  Surplus funds are allocated to emergency school repairs and girl child scholarship funds.
+                  Resources are allocated to ensure direct impact on student success and institutional growth.
                 </p>
               </div>
             </div>

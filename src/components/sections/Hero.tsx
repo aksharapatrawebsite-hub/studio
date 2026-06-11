@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -30,7 +29,7 @@ export function Hero() {
                 Quality education <br className="hidden lg:block" /> is every child's right.
               </h1>
               <p className="text-base sm:text-lg md:text-xl text-slate-500 font-light leading-relaxed border-l-0 md:border-l-4 border-accent pl-0 md:pl-10 max-w-2xl mx-auto md:mx-0">
-                Guided by the vision of Smt. Revathi Kamath—renowned philanthropist, environmentalist, and landscaper—this initiative builds upon the strong 14-year legacy of the AarogyaSeva Foundation.
+                Just $10 a month can help a rural child access quality education, learning resources, and a brighter future. Led by the vision of Smt. Revathi Kamath, this movement creates opportunities where they are needed most, building upon the 14-year legacy of the AarogyaSeva Foundation.
               </p>
             </div>
 

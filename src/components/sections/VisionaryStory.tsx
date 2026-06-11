@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -60,7 +59,7 @@ export function VisionaryStory() {
 
               <div className="pt-4 md:pt-8">
                 <p className="text-xs md:text-sm opacity-80 leading-relaxed italic border-l-0 md:border-l-4 border-slate-100 pl-0 md:pl-8 text-center md:text-left max-w-2xl">
-                  Guided by the vision of Smt. Revathi Kamath—renowned philanthropist, environmentalist, and landscaper—this initiative builds upon the strong 14-year legacy of the AarogyaSeva Foundation.
+                  Just $10 a month can help a rural child access quality education, learning resources, and a brighter future. Led by the vision of Smt. Revathi Kamath, this movement creates opportunities where they are needed most, building upon the 14-year legacy of the AarogyaSeva Foundation.
                 </p>
               </div>
             </div>

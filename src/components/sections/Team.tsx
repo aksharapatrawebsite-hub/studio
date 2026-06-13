@@ -8,6 +8,12 @@ import { Linkedin, Mail, Phone } from 'lucide-react';
 export function Team() {
   const team = [
     {
+      name: 'Manu Gowda',
+      role: 'Entrepreneur, Educationist, Environmentalist & Social Changemaker',
+      bio: 'Manu Gowda is an entrepreneur, educationist, environmentalist, and social changemaker committed to creating a greener, more sustainable, and knowledge-driven society. He is actively involved in educational initiatives, lake rejuvenation, afforestation, and community development projects, inspiring people to contribute towards environmental conservation and social responsibility. Through his leadership, vision, and dedication to public service, Manu continues to drive positive change for present and future generations.',
+      image: PlaceHolderImages.find(img => img.id === 'manu-gowda')!
+    },
+    {
       name: 'Anitha Dasappa',
       role: 'Chief Operating Officer (COO)',
       bio: 'Environmental Engineer with over 25 years of experience across both the government and non-government sectors. She is a dedicated education advocate committed to advancing equitable opportunities and empowering communities through education, guided by the belief that it is a powerful driver of social transformation and sustainable development. Working alongside founder Mrs. Revathi Kamath, she provides strategic leadership in expanding educational initiatives.',
@@ -36,7 +42,7 @@ export function Team() {
 
   return (
     <section id="team" className="py-24 bg-slate-50">
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
           <h2 className="text-sm font-bold text-accent uppercase tracking-[0.2em]">Our Core Team</h2>
           <h3 className="font-headline text-4xl font-bold italic text-primary">The Hands Behind the Movement</h3>
@@ -45,11 +51,11 @@ export function Team() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 md:gap-8">
           {team.map((member, i) => (
-            <Card key={i} className="border-none shadow-lg group hover:-translate-y-2 transition-transform duration-300 bg-white rounded-2xl overflow-hidden">
-              <CardContent className="p-0">
-                <div className="relative aspect-square overflow-hidden">
+            <Card key={i} className="border-none shadow-lg group hover:-translate-y-2 transition-transform duration-300 bg-white rounded-2xl overflow-hidden flex flex-col">
+              <CardContent className="p-0 flex flex-col h-full">
+                <div className="relative aspect-square overflow-hidden shrink-0">
                   {member.image ? (
                     <Image 
                       src={member.image.imageUrl} 
@@ -61,26 +67,26 @@ export function Team() {
                   ) : (
                     <div className="w-full h-full bg-slate-100 flex items-center justify-center text-slate-300 uppercase tracking-widest font-black text-[10px]">Photo</div>
                   )}
-                  <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-4">
-                    <div className="flex gap-4">
-                      <button className="p-2 bg-white rounded-full text-primary hover:bg-accent hover:text-white transition-colors">
-                        <Linkedin className="w-5 h-5" />
+                  <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-3">
+                    <div className="flex gap-2">
+                      <button className="p-1.5 bg-white rounded-full text-primary hover:bg-accent hover:text-white transition-colors">
+                        <Linkedin className="w-4 h-4" />
                       </button>
-                      <button className="p-2 bg-white rounded-full text-primary hover:bg-accent hover:text-white transition-colors">
-                        <Mail className="w-5 h-5" />
+                      <button className="p-1.5 bg-white rounded-full text-primary hover:bg-accent hover:text-white transition-colors">
+                        <Mail className="w-4 h-4" />
                       </button>
                     </div>
                     {member.phone && (
-                      <div className="px-4 py-2 bg-white rounded-full text-[10px] font-bold text-primary flex items-center gap-2">
-                        <Phone size={12} /> {member.phone}
+                      <div className="px-3 py-1.5 bg-white rounded-full text-[9px] font-bold text-primary flex items-center gap-1.5">
+                        <Phone size={10} /> {member.phone}
                       </div>
                     )}
                   </div>
                 </div>
-                <div className="p-6 space-y-2 text-center">
-                  <h4 className="font-headline text-xl font-bold text-primary">{member.name}</h4>
-                  <p className="text-[10px] font-bold text-accent uppercase tracking-widest leading-tight h-12 flex items-center justify-center">{member.role}</p>
-                  <p className="text-sm text-muted-foreground font-light line-clamp-3">{member.bio}</p>
+                <div className="p-5 space-y-2 text-center flex-1 flex flex-col">
+                  <h4 className="font-headline text-lg font-bold text-primary leading-tight">{member.name}</h4>
+                  <p className="text-[9px] font-bold text-accent uppercase tracking-widest leading-tight min-h-10 flex items-center justify-center">{member.role}</p>
+                  <p className="text-xs text-muted-foreground font-light line-clamp-4 flex-1">{member.bio}</p>
                 </div>
               </CardContent>
             </Card>

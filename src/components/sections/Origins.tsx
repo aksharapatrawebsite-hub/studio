@@ -9,6 +9,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 export function Origins() {
   const whyImg = PlaceHolderImages.find(img => img.id === 'why-akshara-patra');
   const teamPhotos = [
+    { id: 'manu-gowda', name: 'Manu Gowda' },
     { id: 'anita-dasappa', name: 'Anitha Dasappa' },
     { id: 'dr-dayaprasad', name: 'Dr. Dayaprasad G Kulkarni' },
     { id: 'navya-raju', name: 'Navya Raju' },
@@ -75,10 +76,10 @@ export function Origins() {
                 <Users size={20} />
                 <span className="text-[11px] md:text-sm font-black uppercase tracking-[0.3em]">Our Team on the Ground</span>
               </div>
-              <div className="grid grid-cols-4 gap-4 md:gap-8">
+              <div className="grid grid-cols-5 gap-3 md:gap-6">
                 {teamPhotos.map((member, i) => (
-                  <div key={member.id} className="space-y-3 group cursor-default">
-                    <div className="relative aspect-square rounded-2xl overflow-hidden border-2 md:border-4 border-white/10 group-hover:border-accent transition-colors shadow-2xl bg-white/5">
+                  <div key={member.id} className="space-y-2 group cursor-default">
+                    <div className="relative aspect-square rounded-xl md:rounded-2xl overflow-hidden border-2 md:border-4 border-white/10 group-hover:border-accent transition-colors shadow-2xl bg-white/5">
                       {member.img ? (
                         <Image 
                           src={member.img.imageUrl} 
@@ -88,10 +89,10 @@ export function Origins() {
                           data-ai-hint={member.img.imageHint}
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-accent/30 font-bold text-[10px]">PHOTO</div>
+                        <div className="w-full h-full flex items-center justify-center text-accent/30 font-bold text-[8px]">PHOTO</div>
                       )}
                     </div>
-                    <p className="text-[8px] md:text-[11px] font-bold text-center opacity-60 group-hover:opacity-100 transition-opacity uppercase tracking-widest leading-tight">{member.name}</p>
+                    <p className="text-[7px] md:text-[9px] font-bold text-center opacity-60 group-hover:opacity-100 transition-opacity uppercase tracking-widest leading-tight">{member.name}</p>
                   </div>
                 ))}
               </div>

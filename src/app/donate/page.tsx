@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from 'react';
@@ -158,7 +157,7 @@ export default function DonatePage() {
             <Card className="border-none shadow-2xl rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-white">
               <CardHeader className="bg-slate-50 p-6 md:p-12 border-b border-slate-100">
                 <CardTitle className="font-headline text-2xl md:text-4xl font-bold text-primary">
-                  {step === 1 ? "Make a Gift" : "Proceed to Payment"}
+                  {step === 1 ? "Donate Now" : "Proceed to Payment"}
                 </CardTitle>
                 <CardDescription className="text-slate-500 font-light text-sm md:text-base mt-2">
                   {step === 1 

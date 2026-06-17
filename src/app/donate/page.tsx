@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/sections/Footer';
 import { Button } from '@/components/ui/button';
@@ -27,6 +27,12 @@ export default function DonatePage() {
     phone: ''
   });
 
+  // Update default amount when region changes
+  const handleRegionSelect = (region: 'indian' | 'international') => {
+    setPaymentRegion(region);
+    setAmount(region === 'indian' ? '500' : '10');
+  };
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.id]: e.target.value });
   };
@@ -38,6 +44,15 @@ export default function DonatePage() {
         variant: "destructive",
         title: "Selection Required",
         description: "Please choose between Indian or International payments.",
+      });
+      return;
+    }
+
+    if (paymentRegion === 'indian' && Number(amount) < 500) {
+      toast({
+        variant: "destructive",
+        title: "Minimum Amount",
+        description: "The minimum donation for Indian payments is ₹500.",
       });
       return;
     }
@@ -69,12 +84,24 @@ export default function DonatePage() {
     }
   };
 
-  const donationOptions = [
-    { value: '10', label: '$10', desc: 'Support one child for a month' },
-    { value: '25', label: '$25', desc: 'Classroom essentials & resources' },
-    { value: '50', label: '$50', desc: 'Teacher aid & digital tools' },
-    { value: '120', label: '$120', desc: 'Annual child sponsorship' },
-  ];
+  const getPresets = () => {
+    if (paymentRegion === 'indian') {
+      return [
+        { value: '500', label: '500' },
+        { value: '1000', label: '1000' },
+        { value: '2000', label: '2000' },
+        { value: '5000', label: '5000' },
+      ];
+    }
+    return [
+      { value: '10', label: '10' },
+      { value: '25', label: '25' },
+      { value: '50', label: '50' },
+      { value: '120', label: '120' },
+    ];
+  };
+
+  const currencySymbol = paymentRegion === 'indian' ? '₹' : '$';
 
   return (
     <main className="min-h-screen bg-slate-50/50">
@@ -99,13 +126,13 @@ export default function DonatePage() {
                 <span className="text-primary italic font-normal">Children's Education.</span>
               </h1>
               <p className="text-base sm:text-lg text-slate-500 font-light leading-relaxed">
-                Your contribution directly funds school restoration, quality teaching, and digital learning for rural children. Every dollar is accounted for with radical transparency.
+                Your contribution directly funds school restoration, quality teaching, and digital learning for rural children. Every gift is accounted for with radical transparency.
               </p>
             </div>
 
             <div className="space-y-6 border-t border-slate-200 pt-8 hidden sm:block">
               {[
-                { title: "80G Tax Exempt", desc: "Donations qualify for NRI tax benefits (Section 80G)." },
+                { title: "80G Tax Exempt", desc: "Donations qualify for Indian tax benefits (Section 80G)." },
                 { title: "Radical Transparency", desc: "Quarterly utilization reports sent to your email." },
                 { title: "100% Impact", desc: "Every cent goes to the cause. Administration is separately funded." }
               ].map((item, i) => (
@@ -157,7 +184,7 @@ export default function DonatePage() {
                       <div className="grid grid-cols-2 gap-4">
                         <button
                           type="button"
-                          onClick={() => setPaymentRegion('indian')}
+                          onClick={() => handleRegionSelect('indian')}
                           className={`p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-2 ${paymentRegion === 'indian' ? 'border-primary bg-primary/5 text-primary' : 'border-slate-100 text-slate-400 hover:border-primary/20'}`}
                         >
                           <CreditCard size={24} />
@@ -165,7 +192,7 @@ export default function DonatePage() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => setPaymentRegion('international')}
+                          onClick={() => handleRegionSelect('international')}
                           className={`p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-2 ${paymentRegion === 'international' ? 'border-primary bg-primary/5 text-primary' : 'border-slate-100 text-slate-400 hover:border-primary/20'}`}
                         >
                           <Globe size={24} />
@@ -175,29 +202,31 @@ export default function DonatePage() {
                     </div>
 
                     {/* Amount Selection */}
-                    <div className="space-y-4">
-                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Select Amount</Label>
+                    <div className={`space-y-4 transition-all duration-300 ${!paymentRegion ? 'opacity-50 pointer-events-none' : 'opacity-100'}`}>
+                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Select Amount ({paymentRegion === 'indian' ? 'INR' : 'USD'})</Label>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4">
-                        {donationOptions.map((opt) => (
+                        {getPresets().map((opt) => (
                           <button
                             key={opt.value}
                             type="button"
                             onClick={() => setAmount(opt.value)}
                             className={`p-4 rounded-xl md:rounded-2xl border-2 transition-all flex flex-col items-center gap-1 group ${amount === opt.value ? 'border-primary bg-primary/5 text-primary' : 'border-slate-100 text-slate-400 hover:border-primary/30'}`}
                           >
-                            <span className="text-base md:text-lg font-black">${opt.label}</span>
+                            <span className="text-base md:text-lg font-black">{currencySymbol}{opt.label}</span>
                           </button>
                         ))}
                       </div>
                       <div className="relative mt-4">
-                        <div className="absolute inset-y-0 left-4 flex items-center text-slate-400 font-bold">$</div>
+                        <div className="absolute inset-y-0 left-4 flex items-center text-slate-400 font-bold">{currencySymbol}</div>
                         <Input 
                           placeholder="Other amount" 
                           type="number" 
                           className="pl-8 h-12 md:h-14 rounded-xl md:rounded-2xl" 
+                          value={amount}
                           onChange={(e) => setAmount(e.target.value)}
                         />
                       </div>
+                      {paymentRegion === 'indian' && <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1">Minimum donation: ₹500</p>}
                     </div>
 
                     {/* Personal Details */}
@@ -239,7 +268,7 @@ export default function DonatePage() {
                         </div>
                         <div>
                           <h4 className="font-bold text-lg">Region: {paymentRegion === 'indian' ? 'Domestic (India)' : 'International'}</h4>
-                          <p className="text-sm text-slate-400 uppercase font-black tracking-widest">Amount: ${amount}</p>
+                          <p className="text-sm text-slate-400 uppercase font-black tracking-widest">Amount: {currencySymbol}{amount}</p>
                         </div>
                       </div>
                       
@@ -265,7 +294,7 @@ export default function DonatePage() {
                       ) : (
                         <Button asChild className="w-full h-16 rounded-2xl bg-primary text-white font-bold text-lg shadow-xl">
                           <a href="#" className="flex items-center justify-center gap-3">
-                            Open Payment Link <ExternalLink size={18} />
+                            Open International Payment Link <ExternalLink size={18} />
                           </a>
                         </Button>
                       )}

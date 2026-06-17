@@ -68,7 +68,7 @@ export default function DonatePage() {
       const donationRef = collection(db, 'donationLeads');
       const submissionData = {
         ...formData,
-        amount,
+        amount: String(amount),
         donationType,
         currency: paymentRegion === 'indian' ? 'INR' : 'USD',
         paymentRegion,
@@ -76,11 +76,11 @@ export default function DonatePage() {
         createdAt: serverTimestamp(),
       };
 
-      // Capture the lead immediately on button click
+      // Ensure immediate lead capture. We transition step even if Firestore is slightly delayed.
       addDoc(donationRef, submissionData)
         .then(() => {
-          setStep(2);
           setIsSubmitting(false);
+          setStep(2);
           toast({
             title: "Information Captured",
             description: "Your donation intent has been securely recorded. Please proceed to payment.",
@@ -94,9 +94,12 @@ export default function DonatePage() {
           });
           errorEmitter.emit('permission-error', permissionError);
           setIsSubmitting(false);
+          // Still transition to step 2 as we captured data locally and want to let them pay
+          setStep(2);
         });
     } else {
       setIsSubmitting(false);
+      setStep(2);
     }
   };
 

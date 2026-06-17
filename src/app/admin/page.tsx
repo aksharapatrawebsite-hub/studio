@@ -9,8 +9,7 @@ import {
   LayoutDashboard, Users, Heart, DollarSign, FileDown, 
   Search, IndianRupee, Globe, TrendingUp, 
   MessageSquare, LogOut, Loader2,
-  ShieldCheck, CreditCard, CalendarDays, BarChart3,
-  Contact2
+  ShieldCheck, CreditCard, CalendarDays, BarChart3
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -140,11 +139,11 @@ export default function AdminDashboard() {
   };
 
   const handleExportActive = () => {
-    if (activeTab === 'total') exportToCSV(donationCategories.total, 'Total_Donation_Leads');
-    else if (activeTab === 'indian') exportToCSV(donationCategories.indian, 'Indian_Donation_Leads');
-    else if (activeTab === 'international') exportToCSV(donationCategories.international, 'International_Donation_Leads');
-    else if (activeTab === 'monthly') exportToCSV(donationCategories.monthly, 'Monthly_Donor_Leads');
-    else if (activeTab === 'leads') exportToCSV(memberLeads || [], 'Member_Signup_Leads');
+    if (activeTab === 'total') exportToCSV(donationCategories.total, 'Total_Donations');
+    else if (activeTab === 'indian') exportToCSV(donationCategories.indian, 'Indian_Donations');
+    else if (activeTab === 'international') exportToCSV(donationCategories.international, 'International_Donations');
+    else if (activeTab === 'monthly') exportToCSV(donationCategories.monthly, 'Monthly_Recurring_Donors');
+    else if (activeTab === 'leads') exportToCSV(memberLeads || [], 'Member_Leads');
     else if (activeTab === 'queries') exportToCSV(paymentQueries || [], 'Payment_Queries');
   };
 
@@ -315,19 +314,19 @@ export default function AdminDashboard() {
             <Tabs defaultValue="total" className="w-full" onValueChange={setActiveTab}>
               <TabsList className="w-full justify-start h-auto bg-slate-50 border-b border-slate-100 p-2 gap-2 overflow-x-auto no-scrollbar">
                 <TabsTrigger value="total" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
-                  <BarChart3 className="mr-2 w-3.5 h-3.5" /> All Donation Leads
+                  <BarChart3 className="mr-2 w-3.5 h-3.5" /> Total Donations
                 </TabsTrigger>
                 <TabsTrigger value="indian" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
-                  <CreditCard className="mr-2 w-3.5 h-3.5" /> Indian Leads
+                  <CreditCard className="mr-2 w-3.5 h-3.5" /> Indian Donations
                 </TabsTrigger>
                 <TabsTrigger value="international" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
-                  <Globe className="mr-2 w-3.5 h-3.5" /> International
+                  <Globe className="mr-2 w-3.5 h-3.5" /> International Donations
                 </TabsTrigger>
                 <TabsTrigger value="monthly" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
-                  <CalendarDays className="mr-2 w-3.5 h-3.5" /> Monthly Sponsors
+                  <CalendarDays className="mr-2 w-3.5 h-3.5" /> Monthly Recurring
                 </TabsTrigger>
                 <TabsTrigger value="leads" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
-                  <Users className="mr-2 w-3.5 h-3.5" /> Member Signups
+                  <Users className="mr-2 w-3.5 h-3.5" /> Member Leads
                 </TabsTrigger>
                 <TabsTrigger value="queries" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
                   <MessageSquare className="mr-2 w-3.5 h-3.5" /> Payment Queries

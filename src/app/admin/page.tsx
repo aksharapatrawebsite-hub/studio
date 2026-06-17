@@ -4,12 +4,12 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFirestore, useCollection } from '@/firebase';
-import { collection, query, orderBy, updateDoc, doc } from 'firebase/firestore';
+import { collection, query, orderBy } from 'firebase/firestore';
 import { 
   LayoutDashboard, Users, Heart, DollarSign, FileDown, 
-  Search, Filter, IndianRupee, Globe, TrendingUp, 
-  CheckCircle2, AlertCircle, MessageSquare, LogOut, Loader2,
-  ShieldCheck
+  Search, IndianRupee, Globe, TrendingUp, 
+  MessageSquare, LogOut, Loader2,
+  ShieldCheck, CreditCard, CalendarDays, BarChart3
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -28,6 +28,7 @@ export default function AdminDashboard() {
   const { toast } = useToast();
   const [isAuthed, setIsAuthed] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [activeTab, setActiveTab] = useState('total');
 
   // Check Auth
   useEffect(() => {
@@ -55,30 +56,40 @@ export default function AdminDashboard() {
     return query(collection(db, 'paymentQueries'), orderBy('createdAt', 'desc'));
   }, [db]);
 
-  const { data: donations, loading: loadingDonations } = useCollection(donationsQuery);
+  const { data: allDonations, loading: loadingDonations } = useCollection(donationsQuery);
   const { data: memberLeads, loading: loadingLeads } = useCollection(leadsQuery);
   const { data: paymentQueries, loading: loadingQueries } = useCollection(queriesQuery);
 
+  // Filtered Donation Data
+  const donationCategories = useMemo(() => {
+    const donations = allDonations || [];
+    const indian = donations.filter(d => d.paymentRegion === 'indian');
+    const international = donations.filter(d => d.paymentRegion === 'international');
+    const monthly = donations.filter(d => d.donationType === 'monthly');
+
+    return {
+      total: donations,
+      indian,
+      international,
+      monthly
+    };
+  }, [allDonations]);
+
   // Statistics
   const stats = useMemo(() => {
-    const totalDonations = donations || [];
-    const indian = totalDonations.filter(d => d.paymentRegion === 'indian');
-    const international = totalDonations.filter(d => d.paymentRegion === 'international');
-    const monthly = totalDonations.filter(d => d.donationType === 'monthly');
-
-    const totalINR = indian.reduce((acc, curr) => acc + Number(curr.amount || 0), 0);
-    const totalUSD = international.reduce((acc, curr) => acc + Number(curr.amount || 0), 0);
+    const totalINR = donationCategories.indian.reduce((acc, curr) => acc + Number(curr.amount || 0), 0);
+    const totalUSD = donationCategories.international.reduce((acc, curr) => acc + Number(curr.amount || 0), 0);
 
     return {
       totalLeads: memberLeads?.length || 0,
-      totalDonors: totalDonations.length,
-      indianDonations: indian.length,
-      internationalDonations: international.length,
-      monthlyDonors: monthly.length,
+      totalDonors: allDonations?.length || 0,
+      indianDonations: donationCategories.indian.length,
+      internationalDonations: donationCategories.international.length,
+      monthlyDonors: donationCategories.monthly.length,
       totalINR,
       totalUSD
     };
-  }, [donations, memberLeads]);
+  }, [allDonations, donationCategories, memberLeads]);
 
   const handleLogout = () => {
     localStorage.removeItem('admin_auth');
@@ -86,11 +97,28 @@ export default function AdminDashboard() {
   };
 
   const exportToCSV = (data: any[], filename: string) => {
-    if (!data.length) return;
-    const headers = Object.keys(data[0]).filter(k => k !== 'id').join(',');
-    const rows = data.map(obj => 
+    if (!data.length) {
+      toast({
+        title: "No Data",
+        description: `There are no records to export for ${filename}.`,
+      });
+      return;
+    }
+    
+    // Clean data for CSV
+    const cleanedData = data.map(item => {
+      const newItem = { ...item };
+      // Convert Firebase timestamps to readable strings
+      if (newItem.createdAt && typeof newItem.createdAt.toDate === 'function') {
+        newItem.createdAt = newItem.createdAt.toDate().toISOString();
+      }
+      delete newItem.id; // Remove the internal ID
+      return newItem;
+    });
+
+    const headers = Object.keys(cleanedData[0]).join(',');
+    const rows = cleanedData.map(obj => 
       Object.keys(obj)
-        .filter(k => k !== 'id')
         .map(key => `"${String(obj[key] || '').replace(/"/g, '""')}"`)
         .join(',')
     ).join('\n');
@@ -99,17 +127,82 @@ export default function AdminDashboard() {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `${filename}_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute("download", `${filename}_Report_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+
+    toast({
+      title: "Export Successful",
+      description: `${filename} report has been downloaded.`,
+    });
+  };
+
+  const handleExportActive = () => {
+    if (activeTab === 'total') exportToCSV(donationCategories.total, 'Total_Donations');
+    else if (activeTab === 'indian') exportToCSV(donationCategories.indian, 'Indian_Donations');
+    else if (activeTab === 'international') exportToCSV(donationCategories.international, 'International_Donations');
+    else if (activeTab === 'monthly') exportToCSV(donationCategories.monthly, 'Monthly_Donors');
+    else if (activeTab === 'leads') exportToCSV(memberLeads || [], 'Member_Leads');
+    else if (activeTab === 'queries') exportToCSV(paymentQueries || [], 'Payment_Queries');
   };
 
   if (!isAuthed) return null;
 
+  const DonationTable = ({ data }: { data: any[] }) => {
+    const filtered = data.filter(d => 
+      d.name?.toLowerCase().includes(searchTerm.toLowerCase()) || 
+      d.email?.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
+    return (
+      <Table>
+        <TableHeader className="bg-slate-50/50">
+          <TableRow className="border-slate-50">
+            <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Date</TableHead>
+            <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Donor Name</TableHead>
+            <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Amount</TableHead>
+            <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Region</TableHead>
+            <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Type</TableHead>
+            <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Status</TableHead>
+            <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Contact</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {loadingDonations ? (
+            <TableRow><TableCell colSpan={7} className="h-32 text-center"><Loader2 className="animate-spin mx-auto text-primary" /></TableCell></TableRow>
+          ) : filtered.length === 0 ? (
+            <TableRow><TableCell colSpan={7} className="h-32 text-center text-slate-400">No records found matching criteria.</TableCell></TableRow>
+          ) : filtered.map((donation: any) => (
+            <TableRow key={donation.id} className="hover:bg-slate-50/50 transition-colors">
+              <TableCell className="text-xs font-medium">
+                {donation.createdAt?.toDate ? donation.createdAt.toDate().toLocaleDateString() : 'Pending'}
+              </TableCell>
+              <TableCell className="text-xs font-bold text-secondary">{donation.name}</TableCell>
+              <TableCell className="text-xs font-black">
+                {donation.currency === 'INR' ? '₹' : '$'}{donation.amount}
+              </TableCell>
+              <TableCell>
+                <Badge variant="outline" className={`text-[8px] uppercase font-black ${donation.paymentRegion === 'indian' ? 'border-primary/20 text-primary' : 'border-accent/20 text-accent'}`}>
+                  {donation.paymentRegion}
+                </Badge>
+              </TableCell>
+              <TableCell className="text-[9px] font-bold uppercase tracking-wider text-slate-500">{donation.donationType}</TableCell>
+              <TableCell>
+                 <Badge className={`text-[8px] font-black uppercase ${donation.status === 'completed' ? 'bg-emerald-500' : 'bg-slate-200 text-slate-500'}`}>
+                   {donation.status || 'pending'}
+                 </Badge>
+              </TableCell>
+              <TableCell className="text-[10px] text-slate-400">{donation.email}<br/>{donation.phone}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    );
+  };
+
   return (
     <main className="min-h-screen bg-slate-50">
-      {/* Sidebar-style Header */}
       <header className="bg-secondary text-white py-4 px-6 md:px-12 flex items-center justify-between sticky top-0 z-50">
         <div className="flex items-center gap-4">
           <div className="w-10 h-10 bg-accent rounded-xl flex items-center justify-center shadow-lg">
@@ -191,81 +284,61 @@ export default function AdminDashboard() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <CardTitle className="font-headline text-2xl font-bold">Data Management Hub</CardTitle>
-                <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Manage donors, leads and inquiries</CardDescription>
+                <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-slate-400">View filtered reports and export data</CardDescription>
               </div>
               <div className="flex flex-wrap gap-3">
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
                   <Input 
-                    placeholder="Search records..." 
+                    placeholder="Search name or email..." 
                     className="pl-10 h-10 w-full sm:w-64 rounded-xl" 
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
                 </div>
-                <Button onClick={() => exportToCSV(donations || [], 'Donations')} variant="outline" className="h-10 rounded-xl text-[10px] font-black uppercase tracking-widest border-slate-200">
-                  <FileDown size={16} className="mr-2" /> Export CSV
+                <Button onClick={handleExportActive} variant="outline" className="h-10 rounded-xl text-[10px] font-black uppercase tracking-widest border-slate-200">
+                  <FileDown size={16} className="mr-2" /> Export {activeTab.charAt(0).toUpperCase() + activeTab.slice(1)} CSV
                 </Button>
               </div>
             </div>
           </CardHeader>
           <CardContent className="p-0">
-            <Tabs defaultValue="donations" className="w-full">
-              <TabsList className="w-full justify-start h-auto bg-slate-50 border-b border-slate-100 p-2 gap-2">
-                <TabsTrigger value="donations" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest">
-                  Donation Intents
+            <Tabs defaultValue="total" className="w-full" onValueChange={setActiveTab}>
+              <TabsList className="w-full justify-start h-auto bg-slate-50 border-b border-slate-100 p-2 gap-2 overflow-x-auto no-scrollbar">
+                <TabsTrigger value="total" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
+                  <BarChart3 className="mr-2 w-3.5 h-3.5" /> Total Donations
                 </TabsTrigger>
-                <TabsTrigger value="leads" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest">
-                  Member Leads
+                <TabsTrigger value="indian" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
+                  <CreditCard className="mr-2 w-3.5 h-3.5" /> Indian Donations
                 </TabsTrigger>
-                <TabsTrigger value="queries" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest">
-                  Payment Queries
+                <TabsTrigger value="international" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
+                  <Globe className="mr-2 w-3.5 h-3.5" /> International
+                </TabsTrigger>
+                <TabsTrigger value="monthly" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
+                  <CalendarDays className="mr-2 w-3.5 h-3.5" /> Monthly Donors
+                </TabsTrigger>
+                <TabsTrigger value="leads" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
+                  <Users className="mr-2 w-3.5 h-3.5" /> Member Leads
+                </TabsTrigger>
+                <TabsTrigger value="queries" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
+                  <MessageSquare className="mr-2 w-3.5 h-3.5" /> Queries
                 </TabsTrigger>
               </TabsList>
 
-              <TabsContent value="donations" className="p-0 animate-in fade-in duration-300">
-                <Table>
-                  <TableHeader className="bg-slate-50/50">
-                    <TableRow className="border-slate-50">
-                      <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Date</TableHead>
-                      <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Donor Name</TableHead>
-                      <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Amount</TableHead>
-                      <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Region</TableHead>
-                      <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Type</TableHead>
-                      <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Status</TableHead>
-                      <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Email/Phone</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {loadingDonations ? (
-                      <TableRow><TableCell colSpan={7} className="h-32 text-center"><Loader2 className="animate-spin mx-auto text-primary" /></TableCell></TableRow>
-                    ) : donations?.length === 0 ? (
-                      <TableRow><TableCell colSpan={7} className="h-32 text-center text-slate-400">No records found.</TableCell></TableRow>
-                    ) : donations?.map((donation: any) => (
-                      <TableRow key={donation.id} className="hover:bg-slate-50/50 transition-colors">
-                        <TableCell className="text-xs font-medium">
-                          {donation.createdAt?.toDate?.() ? donation.createdAt.toDate().toLocaleDateString() : 'Pending'}
-                        </TableCell>
-                        <TableCell className="text-xs font-bold text-secondary">{donation.name}</TableCell>
-                        <TableCell className="text-xs font-black">
-                          {donation.currency === 'INR' ? '₹' : '$'}{donation.amount}
-                        </TableCell>
-                        <TableCell>
-                          <Badge variant="outline" className={`text-[8px] uppercase font-black ${donation.paymentRegion === 'indian' ? 'border-primary/20 text-primary' : 'border-accent/20 text-accent'}`}>
-                            {donation.paymentRegion}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="text-[9px] font-bold uppercase tracking-wider text-slate-500">{donation.donationType}</TableCell>
-                        <TableCell>
-                           <Badge className={`text-[8px] font-black uppercase ${donation.status === 'completed' ? 'bg-emerald-500' : 'bg-slate-200 text-slate-500'}`}>
-                             {donation.status || 'pending'}
-                           </Badge>
-                        </TableCell>
-                        <TableCell className="text-[10px] text-slate-400">{donation.email}<br/>{donation.phone}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
+              <TabsContent value="total" className="p-0 animate-in fade-in duration-300">
+                <DonationTable data={donationCategories.total} />
+              </TabsContent>
+
+              <TabsContent value="indian" className="p-0 animate-in fade-in duration-300">
+                <DonationTable data={donationCategories.indian} />
+              </TabsContent>
+
+              <TabsContent value="international" className="p-0 animate-in fade-in duration-300">
+                <DonationTable data={donationCategories.international} />
+              </TabsContent>
+
+              <TabsContent value="monthly" className="p-0 animate-in fade-in duration-300">
+                <DonationTable data={donationCategories.monthly} />
               </TabsContent>
 
               <TabsContent value="leads" className="p-0 animate-in fade-in duration-300">
@@ -284,10 +357,10 @@ export default function AdminDashboard() {
                       <TableRow><TableCell colSpan={5} className="h-32 text-center"><Loader2 className="animate-spin mx-auto text-primary" /></TableCell></TableRow>
                     ) : memberLeads?.length === 0 ? (
                       <TableRow><TableCell colSpan={5} className="h-32 text-center text-slate-400">No member leads yet.</TableCell></TableRow>
-                    ) : memberLeads?.map((lead: any) => (
+                    ) : memberLeads?.filter(l => l.name?.toLowerCase().includes(searchTerm.toLowerCase())).map((lead: any) => (
                       <TableRow key={lead.id} className="hover:bg-slate-50/50 transition-colors">
                         <TableCell className="text-xs font-medium">
-                          {lead.createdAt?.toDate?.() ? lead.createdAt.toDate().toLocaleDateString() : 'Pending'}
+                          {lead.createdAt?.toDate ? lead.createdAt.toDate().toLocaleDateString() : 'Pending'}
                         </TableCell>
                         <TableCell className="text-xs font-bold text-secondary">{lead.name}</TableCell>
                         <TableCell className="text-[9px] font-bold uppercase tracking-wider text-slate-500">{lead.state}, {lead.country}</TableCell>
@@ -315,10 +388,10 @@ export default function AdminDashboard() {
                       <TableRow><TableCell colSpan={5} className="h-32 text-center"><Loader2 className="animate-spin mx-auto text-primary" /></TableCell></TableRow>
                     ) : paymentQueries?.length === 0 ? (
                       <TableRow><TableCell colSpan={5} className="h-32 text-center text-slate-400">No payment queries found.</TableCell></TableRow>
-                    ) : paymentQueries?.map((query: any) => (
+                    ) : paymentQueries?.filter(q => q.name?.toLowerCase().includes(searchTerm.toLowerCase())).map((query: any) => (
                       <TableRow key={query.id} className="hover:bg-slate-50/50 transition-colors">
                         <TableCell className="text-xs font-medium">
-                          {query.createdAt?.toDate?.() ? query.createdAt.toDate().toLocaleDateString() : 'Pending'}
+                          {query.createdAt?.toDate ? query.createdAt.toDate().toLocaleDateString() : 'Pending'}
                         </TableCell>
                         <TableCell className="text-xs font-bold text-secondary">{query.name}<br/><span className="text-[9px] font-normal text-slate-400">{query.email}</span></TableCell>
                         <TableCell className="text-xs text-slate-500 italic">{query.query}</TableCell>

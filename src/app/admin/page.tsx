@@ -4,11 +4,12 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFirestore, useCollection } from '@/firebase';
-import { collection, query, orderBy, getDocs, updateDoc, doc } from 'firebase/firestore';
+import { collection, query, orderBy, updateDoc, doc } from 'firebase/firestore';
 import { 
   LayoutDashboard, Users, Heart, DollarSign, FileDown, 
   Search, Filter, IndianRupee, Globe, TrendingUp, 
-  CheckCircle2, AlertCircle, MessageSquare, LogOut, Loader2
+  CheckCircle2, AlertCircle, MessageSquare, LogOut, Loader2,
+  ShieldCheck
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -242,7 +243,9 @@ export default function AdminDashboard() {
                       <TableRow><TableCell colSpan={7} className="h-32 text-center text-slate-400">No records found.</TableCell></TableRow>
                     ) : donations?.map((donation: any) => (
                       <TableRow key={donation.id} className="hover:bg-slate-50/50 transition-colors">
-                        <TableCell className="text-xs font-medium">{donation.createdAt?.toDate().toLocaleDateString()}</TableCell>
+                        <TableCell className="text-xs font-medium">
+                          {donation.createdAt?.toDate?.() ? donation.createdAt.toDate().toLocaleDateString() : 'Pending'}
+                        </TableCell>
                         <TableCell className="text-xs font-bold text-secondary">{donation.name}</TableCell>
                         <TableCell className="text-xs font-black">
                           {donation.currency === 'INR' ? '₹' : '$'}{donation.amount}
@@ -283,7 +286,9 @@ export default function AdminDashboard() {
                       <TableRow><TableCell colSpan={5} className="h-32 text-center text-slate-400">No member leads yet.</TableCell></TableRow>
                     ) : memberLeads?.map((lead: any) => (
                       <TableRow key={lead.id} className="hover:bg-slate-50/50 transition-colors">
-                        <TableCell className="text-xs font-medium">{lead.createdAt?.toDate().toLocaleDateString()}</TableCell>
+                        <TableCell className="text-xs font-medium">
+                          {lead.createdAt?.toDate?.() ? lead.createdAt.toDate().toLocaleDateString() : 'Pending'}
+                        </TableCell>
                         <TableCell className="text-xs font-bold text-secondary">{lead.name}</TableCell>
                         <TableCell className="text-[9px] font-bold uppercase tracking-wider text-slate-500">{lead.state}, {lead.country}</TableCell>
                         <TableCell className="text-xs">{lead.phone}</TableCell>
@@ -312,7 +317,9 @@ export default function AdminDashboard() {
                       <TableRow><TableCell colSpan={5} className="h-32 text-center text-slate-400">No payment queries found.</TableCell></TableRow>
                     ) : paymentQueries?.map((query: any) => (
                       <TableRow key={query.id} className="hover:bg-slate-50/50 transition-colors">
-                        <TableCell className="text-xs font-medium">{query.createdAt?.toDate().toLocaleDateString()}</TableCell>
+                        <TableCell className="text-xs font-medium">
+                          {query.createdAt?.toDate?.() ? query.createdAt.toDate().toLocaleDateString() : 'Pending'}
+                        </TableCell>
                         <TableCell className="text-xs font-bold text-secondary">{query.name}<br/><span className="text-[9px] font-normal text-slate-400">{query.email}</span></TableCell>
                         <TableCell className="text-xs text-slate-500 italic">{query.query}</TableCell>
                         <TableCell>

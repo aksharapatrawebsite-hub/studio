@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -5,7 +6,7 @@ import { Logo } from './Logo';
 import { Button } from '@/components/ui/button';
 import { 
   Menu, X, Phone, ShieldCheck, Facebook, Instagram, Twitter, 
-  ChevronDown, BookOpen, Heart, Users, School 
+  ChevronDown, BookOpen, Heart, Users, School, Lock 
 } from 'lucide-react';
 import Link from 'next/link';
 import {
@@ -55,7 +56,7 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 w-full bg-white border-b border-slate-100 shadow-sm">
-      {/* Top Bar - Optimized for visibility in both views */}
+      {/* Top Bar */}
       <div className="bg-secondary text-white flex items-center py-2 md:py-3 px-3 md:px-8">
         <div className="container mx-auto flex justify-between items-center max-w-7xl">
           <div className="flex items-center gap-4 md:gap-8 text-[9px] md:text-[11px] font-black uppercase tracking-widest">
@@ -71,6 +72,10 @@ export function Navbar() {
             <Link href="#" className="hover:text-accent transition-colors"><Facebook size={14} /></Link>
             <Link href="#" className="hover:text-accent transition-colors"><Instagram size={14} /></Link>
             <Link href="#" className="hover:text-accent transition-colors"><Twitter size={14} /></Link>
+            <Link href="/login" className="hover:text-accent transition-colors flex items-center gap-1.5 border-l border-white/10 pl-4">
+              <Lock size={12} className="text-accent" />
+              <span className="text-[8px] font-black uppercase tracking-[0.2em] hidden sm:inline">Admin</span>
+            </Link>
           </div>
         </div>
       </div>
@@ -153,6 +158,9 @@ export function Navbar() {
             <div className="pt-8 flex flex-col gap-4">
               <Button asChild className="w-full h-16 rounded-2xl text-base bg-accent hover:bg-accent/90" onClick={() => setIsMobileMenuOpen(false)}>
                 <Link href="/donate">Donate Today</Link>
+              </Button>
+              <Button asChild variant="outline" className="w-full h-12 rounded-xl text-xs" onClick={() => setIsMobileMenuOpen(false)}>
+                <Link href="/login">Admin Login</Link>
               </Button>
             </div>
           </div>

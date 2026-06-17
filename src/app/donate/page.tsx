@@ -7,6 +7,7 @@ import { Footer } from '@/components/sections/Footer';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Heart, ShieldCheck, CheckCircle2, ArrowLeft, Loader2, Sparkles, Globe, CreditCard, ExternalLink, CalendarDays, Zap } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -14,6 +15,8 @@ import Link from 'next/link';
 import { useFirestore } from '@/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { cn } from '@/lib/utils';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 export default function DonatePage() {
   const { toast } = useToast();
@@ -26,7 +29,8 @@ export default function DonatePage() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    phone: ''
+    phone: '',
+    mailingAddress: ''
   });
 
   const handleRegionSelect = (region: 'indian' | 'international') => {
@@ -34,7 +38,7 @@ export default function DonatePage() {
     setAmount(region === 'indian' ? '500' : '10');
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.id]: e.target.value });
   };
 
@@ -60,27 +64,33 @@ export default function DonatePage() {
 
     setIsSubmitting(true);
 
-    try {
-      if (db) {
-        await addDoc(collection(db, 'donationLeads'), {
-          ...formData,
-          amount,
-          donationType,
-          currency: paymentRegion === 'indian' ? 'INR' : 'USD',
-          paymentRegion,
-          status: 'pending',
-          createdAt: serverTimestamp(),
+    if (db) {
+      const donationRef = collection(db, 'donationLeads');
+      const submissionData = {
+        ...formData,
+        amount,
+        donationType,
+        currency: paymentRegion === 'indian' ? 'INR' : 'USD',
+        paymentRegion,
+        status: 'pending',
+        createdAt: serverTimestamp(),
+      };
+
+      addDoc(donationRef, submissionData)
+        .then(() => {
+          setStep(2);
+          setIsSubmitting(false);
+        })
+        .catch(async (error) => {
+          const permissionError = new FirestorePermissionError({
+            path: donationRef.path,
+            operation: 'create',
+            requestResourceData: submissionData,
+          });
+          errorEmitter.emit('permission-error', permissionError);
+          setIsSubmitting(false);
         });
-      }
-      setStep(2);
-    } catch (error) {
-      console.error("Error saving donation lead:", error);
-      toast({
-        variant: "destructive",
-        title: "System Error",
-        description: "Could not initiate donation. Please try again.",
-      });
-    } finally {
+    } else {
       setIsSubmitting(false);
     }
   };
@@ -152,7 +162,7 @@ export default function DonatePage() {
                 </CardTitle>
                 <CardDescription className="text-slate-500 font-light text-sm md:text-base mt-2">
                   {step === 1 
-                    ? "Choose how you'd like to support our mission." 
+                    ? "Please provide your legal details for our transparent reporting." 
                     : "Your information is securely recorded. Choose your gateway to complete the gift."}
                 </CardDescription>
               </CardHeader>
@@ -254,10 +264,10 @@ export default function DonatePage() {
 
                     {/* Personal Details */}
                     <div className="space-y-6 pt-6 border-t border-slate-100">
-                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Donor Information</Label>
+                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Mandatory Donor Information</Label>
                       <div className="space-y-4">
                         <div className="space-y-2">
-                          <Label htmlFor="name" className="text-[10px] font-bold">Full Name</Label>
+                          <Label htmlFor="name" className="text-[10px] font-bold">Full Legal Name</Label>
                           <Input id="name" value={formData.name} onChange={handleInputChange} placeholder="Rahul Kumar" className="h-12 rounded-xl" required />
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -269,6 +279,11 @@ export default function DonatePage() {
                             <Label htmlFor="phone" className="text-[10px] font-bold">Phone Number</Label>
                             <Input id="phone" value={formData.phone} onChange={handleInputChange} placeholder="+91 98765 43210" className="h-12 rounded-xl" required />
                           </div>
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="mailingAddress" className="text-[10px] font-bold">Full Mailing Address</Label>
+                          <Textarea id="mailingAddress" value={formData.mailingAddress} onChange={handleInputChange} placeholder="Street, City, State, ZIP/PIN, Country" className="min-h-[100px] rounded-xl" required />
+                          <p className="text-[8px] text-slate-400 font-bold uppercase tracking-widest">Required for tax-exempt receipts and verification.</p>
                         </div>
                       </div>
                     </div>
@@ -298,6 +313,12 @@ export default function DonatePage() {
                         </div>
                       </div>
                       
+                      <div className="pt-4 border-t border-slate-200">
+                         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Legal Records</p>
+                         <p className="text-xs text-slate-600 mt-1">Donor: <span className="font-bold">{formData.name}</span></p>
+                         <p className="text-xs text-slate-600">Date: <span className="font-bold">{new Date().toLocaleDateString()}</span></p>
+                      </div>
+
                       <p className="text-sm text-slate-500 leading-relaxed italic">
                         "Your intent is recorded. Proceeding will take you to our secure payment gateway partner."
                       </p>

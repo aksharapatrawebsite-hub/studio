@@ -18,19 +18,21 @@
     },
     "DonationLead": {
       "title": "Donation Lead",
-      "description": "Record of intent to donate, captured before payment redirection.",
+      "description": "Mandatory record of intent to donate, captured for legal cross-verification.",
       "type": "object",
       "properties": {
-        "name": { "type": "string" },
+        "name": { "type": "string", "description": "Full legal name of the donor." },
         "email": { "type": "string" },
         "phone": { "type": "string" },
+        "mailingAddress": { "type": "string", "description": "Full mailing address for receipting purposes." },
         "amount": { "type": "string" },
+        "donationType": { "type": "string", "enum": ["monthly", "one-time"] },
         "currency": { "type": "string", "enum": ["INR", "USD"] },
         "paymentRegion": { "type": "string", "enum": ["indian", "international"] },
         "status": { "type": "string", "enum": ["pending", "completed"] },
-        "createdAt": { "type": "string", "format": "date-time" }
+        "createdAt": { "type": "string", "format": "date-time", "description": "Date of Donation intent." }
       },
-      "required": ["name", "email", "amount", "paymentRegion", "createdAt"]
+      "required": ["name", "email", "amount", "paymentRegion", "mailingAddress", "createdAt"]
     }
   },
   "auth": {

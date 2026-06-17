@@ -1,18 +1,19 @@
 
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/sections/Footer';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Heart, ShieldCheck, CheckCircle2, ArrowLeft, Loader2, Sparkles, Globe, CreditCard, ExternalLink } from 'lucide-react';
+import { Heart, ShieldCheck, CheckCircle2, ArrowLeft, Loader2, Sparkles, Globe, CreditCard, ExternalLink, CalendarDays, Zap } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useFirestore } from '@/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { cn } from '@/lib/utils';
 
 export default function DonatePage() {
   const { toast } = useToast();
@@ -20,6 +21,7 @@ export default function DonatePage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [step, setStep] = useState(1); // 1: Details, 2: Payment Redirect
   const [paymentRegion, setPaymentRegion] = useState<'indian' | 'international' | null>(null);
+  const [donationType, setDonationType] = useState<'monthly' | 'one-time'>('monthly');
   const [amount, setAmount] = useState('10');
   const [formData, setFormData] = useState({
     name: '',
@@ -27,7 +29,6 @@ export default function DonatePage() {
     phone: ''
   });
 
-  // Update default amount when region changes
   const handleRegionSelect = (region: 'indian' | 'international') => {
     setPaymentRegion(region);
     setAmount(region === 'indian' ? '500' : '10');
@@ -61,10 +62,10 @@ export default function DonatePage() {
 
     try {
       if (db) {
-        // Capture data in Firestore before redirecting
         await addDoc(collection(db, 'donationLeads'), {
           ...formData,
           amount,
+          donationType,
           currency: paymentRegion === 'indian' ? 'INR' : 'USD',
           paymentRegion,
           status: 'pending',
@@ -89,7 +90,7 @@ export default function DonatePage() {
       return [
         { value: '500', label: '500' },
         { value: '1000', label: '1000' },
-        { value: '2000', label: '2000' },
+        { value: '2500', label: '2500' },
         { value: '5000', label: '5000' },
       ];
     }
@@ -97,7 +98,7 @@ export default function DonatePage() {
       { value: '10', label: '10' },
       { value: '25', label: '25' },
       { value: '50', label: '50' },
-      { value: '120', label: '120' },
+      { value: '100', label: '100' },
     ];
   };
 
@@ -114,12 +115,11 @@ export default function DonatePage() {
         </Link>
 
         <div className="grid lg:grid-cols-12 gap-8 md:gap-12 items-start">
-          {/* Left Column: Context & Trust */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-4 md:space-y-6">
               <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-primary/5 text-primary border border-primary/10">
                 <Heart size={14} className="text-accent fill-accent" />
-                <span className="text-[10px] font-black uppercase tracking-[0.2em]">Change a Life Today</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.2em]">Quality Education is every child's right</span>
               </div>
               <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold text-secondary leading-tight">
                 Invest in <br/>
@@ -128,24 +128,6 @@ export default function DonatePage() {
               <p className="text-base sm:text-lg text-slate-500 font-light leading-relaxed">
                 Your contribution directly funds school restoration, quality teaching, and digital learning for rural children. Every gift is accounted for with radical transparency.
               </p>
-            </div>
-
-            <div className="space-y-6 border-t border-slate-200 pt-8 hidden sm:block">
-              {[
-                { title: "80G Tax Exempt", desc: "Donations qualify for Indian tax benefits (Section 80G)." },
-                { title: "Radical Transparency", desc: "Quarterly utilization reports sent to your email." },
-                { title: "100% Impact", desc: "Every cent goes to the cause. Administration is separately funded." }
-              ].map((item, i) => (
-                <div key={i} className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-accent shrink-0">
-                    <CheckCircle2 size={18} />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-secondary text-sm">{item.title}</h4>
-                    <p className="text-xs text-slate-400 font-light mt-1">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
             </div>
 
             <Card className="bg-secondary text-white border-none shadow-xl rounded-[2rem] overflow-hidden">
@@ -162,7 +144,6 @@ export default function DonatePage() {
             </Card>
           </div>
 
-          {/* Right Column: Donation Form */}
           <div className="lg:col-span-7">
             <Card className="border-none shadow-2xl rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-white">
               <CardHeader className="bg-slate-50 p-6 md:p-12 border-b border-slate-100">
@@ -171,13 +152,46 @@ export default function DonatePage() {
                 </CardTitle>
                 <CardDescription className="text-slate-500 font-light text-sm md:text-base mt-2">
                   {step === 1 
-                    ? "Fill in your details to initiate your contribution." 
+                    ? "Choose how you'd like to support our mission." 
                     : "Your information is securely recorded. Choose your gateway to complete the gift."}
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-6 md:p-12">
                 {step === 1 ? (
                   <form onSubmit={handleDetailsSubmit} className="space-y-8 md:space-y-10">
+                    
+                    {/* Donation Type Selection */}
+                    <div className="space-y-4">
+                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Contribution Frequency</Label>
+                      <div className="grid grid-cols-2 gap-4">
+                        <button
+                          type="button"
+                          onClick={() => setDonationType('monthly')}
+                          className={cn(
+                            "p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-2 relative overflow-hidden group",
+                            donationType === 'monthly' ? "border-primary bg-primary/5 text-primary" : "border-slate-100 text-slate-400 hover:border-primary/20"
+                          )}
+                        >
+                          <CalendarDays size={20} />
+                          <span className="text-xs font-bold uppercase">Monthly</span>
+                          {donationType === 'monthly' && (
+                            <div className="absolute top-0 right-0 bg-accent text-[8px] font-black text-white px-2 py-0.5 rounded-bl-lg uppercase tracking-tighter">Recommended</div>
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDonationType('one-time')}
+                          className={cn(
+                            "p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-2",
+                            donationType === 'one-time' ? "border-primary bg-primary/5 text-primary" : "border-slate-100 text-slate-400 hover:border-primary/20"
+                          )}
+                        >
+                          <Zap size={20} />
+                          <span className="text-xs font-bold uppercase">One-Time</span>
+                        </button>
+                      </div>
+                    </div>
+
                     {/* Payment Region Selection */}
                     <div className="space-y-4">
                       <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Select Payment Region</Label>
@@ -185,24 +199,30 @@ export default function DonatePage() {
                         <button
                           type="button"
                           onClick={() => handleRegionSelect('indian')}
-                          className={`p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-2 ${paymentRegion === 'indian' ? 'border-primary bg-primary/5 text-primary' : 'border-slate-100 text-slate-400 hover:border-primary/20'}`}
+                          className={cn(
+                            "p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-2",
+                            paymentRegion === 'indian' ? "border-primary bg-primary/5 text-primary" : "border-slate-100 text-slate-400 hover:border-primary/20"
+                          )}
                         >
-                          <CreditCard size={24} />
+                          <CreditCard size={20} />
                           <span className="text-xs font-bold uppercase">Indian Payments</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => handleRegionSelect('international')}
-                          className={`p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-2 ${paymentRegion === 'international' ? 'border-primary bg-primary/5 text-primary' : 'border-slate-100 text-slate-400 hover:border-primary/20'}`}
+                          className={cn(
+                            "p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-2",
+                            paymentRegion === 'international' ? "border-primary bg-primary/5 text-primary" : "border-slate-100 text-slate-400 hover:border-primary/20"
+                          )}
                         >
-                          <Globe size={24} />
+                          <Globe size={20} />
                           <span className="text-xs font-bold uppercase">International</span>
                         </button>
                       </div>
                     </div>
 
                     {/* Amount Selection */}
-                    <div className={`space-y-4 transition-all duration-300 ${!paymentRegion ? 'opacity-50 pointer-events-none' : 'opacity-100'}`}>
+                    <div className={cn("space-y-4 transition-all duration-300", !paymentRegion ? 'opacity-50 pointer-events-none' : 'opacity-100')}>
                       <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Select Amount ({paymentRegion === 'indian' ? 'INR' : 'USD'})</Label>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4">
                         {getPresets().map((opt) => (
@@ -210,7 +230,10 @@ export default function DonatePage() {
                             key={opt.value}
                             type="button"
                             onClick={() => setAmount(opt.value)}
-                            className={`p-4 rounded-xl md:rounded-2xl border-2 transition-all flex flex-col items-center gap-1 group ${amount === opt.value ? 'border-primary bg-primary/5 text-primary' : 'border-slate-100 text-slate-400 hover:border-primary/30'}`}
+                            className={cn(
+                              "p-4 rounded-xl md:rounded-2xl border-2 transition-all flex flex-col items-center gap-1 group",
+                              amount === opt.value ? "border-primary bg-primary/5 text-primary" : "border-slate-100 text-slate-400 hover:border-primary/30"
+                            )}
                           >
                             <span className="text-base md:text-lg font-black">{currencySymbol}{opt.label}</span>
                           </button>
@@ -267,8 +290,11 @@ export default function DonatePage() {
                           {paymentRegion === 'indian' ? <CreditCard /> : <Globe />}
                         </div>
                         <div>
-                          <h4 className="font-bold text-lg">Region: {paymentRegion === 'indian' ? 'Domestic (India)' : 'International'}</h4>
-                          <p className="text-sm text-slate-400 uppercase font-black tracking-widest">Amount: {currencySymbol}{amount}</p>
+                          <h4 className="font-bold text-lg">
+                            {donationType === 'monthly' ? 'Monthly Commitment' : 'One-Time Gift'}
+                          </h4>
+                          <p className="text-sm text-slate-400 uppercase font-black tracking-widest">Region: {paymentRegion === 'indian' ? 'Domestic (India)' : 'International'}</p>
+                          <p className="text-xl font-black text-primary mt-1">{currencySymbol}{amount}</p>
                         </div>
                       </div>
                       

@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Logo } from '../Logo';
 import { Facebook, Instagram, Mail, Phone, MapPin, Twitter } from 'lucide-react';
@@ -61,7 +60,7 @@ export function Footer() {
           <div className="space-y-5 text-center md:text-left">
             <h4 className="text-sm font-bold uppercase tracking-widest text-accent">Philanthropy</h4>
             <p className="text-xs text-slate-300 font-light leading-relaxed">
-              Donations are Tax-Exempt under 501(c)(3). Stewardship by AarogyaSeva USA.
+              Donations are Tax-Exempt under 501(c)(3) & 80G. Stewardship by AarogyaSeva USA.
             </p>
             <div className="pt-2">
               <Button asChild className="w-full py-3 bg-accent text-white rounded-md font-bold text-xs uppercase tracking-widest hover:bg-accent/90 transition-all shadow-md">

@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useEffect, useState, useMemo } from 'react';
@@ -32,7 +31,7 @@ export default function AdminDashboard() {
 
   // Check Auth
   useEffect(() => {
-    const auth = localStorage.getItem('admin_auth');
+    const auth = typeof window !== 'undefined' ? localStorage.getItem('admin_auth') : null;
     if (auth !== 'true') {
       router.push('/login');
     } else {
@@ -163,7 +162,7 @@ export default function AdminDashboard() {
             <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Donor Name</TableHead>
             <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Amount</TableHead>
             <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Region</TableHead>
-            <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Type</TableHead>
+            <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Frequency</TableHead>
             <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Status</TableHead>
             <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Contact</TableHead>
           </TableRow>
@@ -187,7 +186,11 @@ export default function AdminDashboard() {
                   {donation.paymentRegion}
                 </Badge>
               </TableCell>
-              <TableCell className="text-[9px] font-bold uppercase tracking-wider text-slate-500">{donation.donationType}</TableCell>
+              <TableCell>
+                <Badge variant="secondary" className="text-[8px] font-bold uppercase tracking-wider">
+                  {donation.donationType || 'One-Time'}
+                </Badge>
+              </TableCell>
               <TableCell>
                  <Badge className={`text-[8px] font-black uppercase ${donation.status === 'completed' ? 'bg-emerald-500' : 'bg-slate-200 text-slate-500'}`}>
                    {donation.status || 'pending'}
@@ -255,7 +258,7 @@ export default function AdminDashboard() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="w-12 h-12 bg-orange-500/5 text-orange-500 rounded-xl flex items-center justify-center">
-                  <Users size={24} />
+                  <CalendarDays size={24} />
                 </div>
               </div>
               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Monthly Sponsors</p>
@@ -297,7 +300,7 @@ export default function AdminDashboard() {
                   />
                 </div>
                 <Button onClick={handleExportActive} variant="outline" className="h-10 rounded-xl text-[10px] font-black uppercase tracking-widest border-slate-200">
-                  <FileDown size={16} className="mr-2" /> Export {activeTab.charAt(0).toUpperCase() + activeTab.slice(1)} CSV
+                  <FileDown size={16} className="mr-2" /> Export CSV
                 </Button>
               </div>
             </div>
@@ -315,7 +318,7 @@ export default function AdminDashboard() {
                   <Globe className="mr-2 w-3.5 h-3.5" /> International
                 </TabsTrigger>
                 <TabsTrigger value="monthly" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
-                  <CalendarDays className="mr-2 w-3.5 h-3.5" /> Monthly Donors
+                  <CalendarDays className="mr-2 w-3.5 h-3.5" /> Monthly Recurring
                 </TabsTrigger>
                 <TabsTrigger value="leads" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
                   <Users className="mr-2 w-3.5 h-3.5" /> Member Leads

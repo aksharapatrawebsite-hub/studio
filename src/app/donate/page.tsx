@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -75,10 +76,15 @@ export default function DonatePage() {
         createdAt: serverTimestamp(),
       };
 
+      // Capture the lead immediately on button click
       addDoc(donationRef, submissionData)
         .then(() => {
           setStep(2);
           setIsSubmitting(false);
+          toast({
+            title: "Information Captured",
+            description: "Your donation intent has been securely recorded. Please proceed to payment.",
+          });
         })
         .catch(async (error) => {
           const permissionError = new FirestorePermissionError({

@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useEffect, useState, useMemo } from 'react';
@@ -8,7 +9,8 @@ import {
   LayoutDashboard, Users, Heart, DollarSign, FileDown, 
   Search, IndianRupee, Globe, TrendingUp, 
   MessageSquare, LogOut, Loader2,
-  ShieldCheck, CreditCard, CalendarDays, BarChart3
+  ShieldCheck, CreditCard, CalendarDays, BarChart3,
+  Contact2
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -96,7 +98,7 @@ export default function AdminDashboard() {
   };
 
   const exportToCSV = (data: any[], filename: string) => {
-    if (!data.length) {
+    if (!data || !data.length) {
       toast({
         title: "No Data",
         description: `There are no records to export for ${filename}.`,
@@ -138,11 +140,11 @@ export default function AdminDashboard() {
   };
 
   const handleExportActive = () => {
-    if (activeTab === 'total') exportToCSV(donationCategories.total, 'Total_Donations');
-    else if (activeTab === 'indian') exportToCSV(donationCategories.indian, 'Indian_Donations');
-    else if (activeTab === 'international') exportToCSV(donationCategories.international, 'International_Donations');
-    else if (activeTab === 'monthly') exportToCSV(donationCategories.monthly, 'Monthly_Donors');
-    else if (activeTab === 'leads') exportToCSV(memberLeads || [], 'Member_Leads');
+    if (activeTab === 'total') exportToCSV(donationCategories.total, 'Total_Donation_Leads');
+    else if (activeTab === 'indian') exportToCSV(donationCategories.indian, 'Indian_Donation_Leads');
+    else if (activeTab === 'international') exportToCSV(donationCategories.international, 'International_Donation_Leads');
+    else if (activeTab === 'monthly') exportToCSV(donationCategories.monthly, 'Monthly_Donor_Leads');
+    else if (activeTab === 'leads') exportToCSV(memberLeads || [], 'Member_Signup_Leads');
     else if (activeTab === 'queries') exportToCSV(paymentQueries || [], 'Payment_Queries');
   };
 
@@ -164,7 +166,7 @@ export default function AdminDashboard() {
             <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Region</TableHead>
             <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Frequency</TableHead>
             <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Status</TableHead>
-            <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Contact</TableHead>
+            <TableHead className="text-[9px] font-black uppercase tracking-widest text-slate-400">Contact / Address</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -193,10 +195,14 @@ export default function AdminDashboard() {
               </TableCell>
               <TableCell>
                  <Badge className={`text-[8px] font-black uppercase ${donation.status === 'completed' ? 'bg-emerald-500' : 'bg-slate-200 text-slate-500'}`}>
-                   {donation.status || 'pending'}
+                   {donation.status || 'Initiated'}
                  </Badge>
               </TableCell>
-              <TableCell className="text-[10px] text-slate-400">{donation.email}<br/>{donation.phone}</TableCell>
+              <TableCell className="text-[9px] text-slate-400">
+                <span className="font-bold text-slate-600">{donation.email}</span><br/>
+                {donation.phone}<br/>
+                <span className="italic">{donation.mailingAddress}</span>
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>
@@ -232,11 +238,11 @@ export default function AdminDashboard() {
                 <div className="w-12 h-12 bg-primary/5 text-primary rounded-xl flex items-center justify-center">
                   <IndianRupee size={24} />
                 </div>
-                <Badge variant="outline" className="text-[9px] border-primary/20 text-primary uppercase font-black">Indian</Badge>
+                <Badge variant="outline" className="text-[9px] border-primary/20 text-primary uppercase font-black">Domestic</Badge>
               </div>
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Indian Funds</p>
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Indian Leads</p>
               <h3 className="text-2xl font-black text-secondary">₹{stats.totalINR.toLocaleString()}</h3>
-              <p className="text-[9px] text-slate-400 mt-2">From {stats.indianDonations} donations</p>
+              <p className="text-[9px] text-slate-400 mt-2">From {stats.indianDonations} intents</p>
             </CardContent>
           </Card>
 
@@ -246,11 +252,11 @@ export default function AdminDashboard() {
                 <div className="w-12 h-12 bg-accent/5 text-accent rounded-xl flex items-center justify-center">
                   <Globe size={24} />
                 </div>
-                <Badge variant="outline" className="text-[9px] border-accent/20 text-accent uppercase font-black">International</Badge>
+                <Badge variant="outline" className="text-[9px] border-accent/20 text-accent uppercase font-black">Global</Badge>
               </div>
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Global Funds</p>
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Global Leads</p>
               <h3 className="text-2xl font-black text-secondary">${stats.totalUSD.toLocaleString()}</h3>
-              <p className="text-[9px] text-slate-400 mt-2">From {stats.internationalDonations} donations</p>
+              <p className="text-[9px] text-slate-400 mt-2">From {stats.internationalDonations} intents</p>
             </CardContent>
           </Card>
 
@@ -263,7 +269,7 @@ export default function AdminDashboard() {
               </div>
               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Monthly Sponsors</p>
               <h3 className="text-2xl font-black text-secondary">{stats.monthlyDonors}</h3>
-              <p className="text-[9px] text-slate-400 mt-2">Active recurring support</p>
+              <p className="text-[9px] text-slate-400 mt-2">Active recurring intents</p>
             </CardContent>
           </Card>
 
@@ -274,9 +280,9 @@ export default function AdminDashboard() {
                   <TrendingUp size={24} />
                 </div>
               </div>
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">New Member Leads</p>
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">AI Member Leads</p>
               <h3 className="text-2xl font-black text-secondary">{stats.totalLeads}</h3>
-              <p className="text-[9px] text-slate-400 mt-2">AI-extracted inquiries</p>
+              <p className="text-[9px] text-slate-400 mt-2">Natural language inquiries</p>
             </CardContent>
           </Card>
         </div>
@@ -286,8 +292,8 @@ export default function AdminDashboard() {
           <CardHeader className="p-6 md:p-10 border-b border-slate-50">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <CardTitle className="font-headline text-2xl font-bold">Data Management Hub</CardTitle>
-                <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-slate-400">View filtered reports and export data</CardDescription>
+                <CardTitle className="font-headline text-2xl font-bold">Data Hub & Lead Management</CardTitle>
+                <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Real-time donation intents and member signups</CardDescription>
               </div>
               <div className="flex flex-wrap gap-3">
                 <div className="relative">
@@ -309,22 +315,22 @@ export default function AdminDashboard() {
             <Tabs defaultValue="total" className="w-full" onValueChange={setActiveTab}>
               <TabsList className="w-full justify-start h-auto bg-slate-50 border-b border-slate-100 p-2 gap-2 overflow-x-auto no-scrollbar">
                 <TabsTrigger value="total" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
-                  <BarChart3 className="mr-2 w-3.5 h-3.5" /> Total Donations
+                  <BarChart3 className="mr-2 w-3.5 h-3.5" /> All Donation Leads
                 </TabsTrigger>
                 <TabsTrigger value="indian" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
-                  <CreditCard className="mr-2 w-3.5 h-3.5" /> Indian Donations
+                  <CreditCard className="mr-2 w-3.5 h-3.5" /> Indian Leads
                 </TabsTrigger>
                 <TabsTrigger value="international" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
                   <Globe className="mr-2 w-3.5 h-3.5" /> International
                 </TabsTrigger>
                 <TabsTrigger value="monthly" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
-                  <CalendarDays className="mr-2 w-3.5 h-3.5" /> Monthly Recurring
+                  <CalendarDays className="mr-2 w-3.5 h-3.5" /> Monthly Sponsors
                 </TabsTrigger>
                 <TabsTrigger value="leads" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
-                  <Users className="mr-2 w-3.5 h-3.5" /> Member Leads
+                  <Users className="mr-2 w-3.5 h-3.5" /> Member Signups
                 </TabsTrigger>
                 <TabsTrigger value="queries" className="rounded-xl px-6 py-3 data-[state=active]:bg-white data-[state=active]:shadow-sm text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
-                  <MessageSquare className="mr-2 w-3.5 h-3.5" /> Queries
+                  <MessageSquare className="mr-2 w-3.5 h-3.5" /> Payment Queries
                 </TabsTrigger>
               </TabsList>
 

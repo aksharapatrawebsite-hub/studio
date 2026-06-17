@@ -65,10 +65,7 @@ export function Navbar() {
               <span>+1 (312) 785-8867</span>
             </span>
             <span className="flex items-center gap-1.5 opacity-95">
-              <ShieldCheck className="text-accent w-3.5 h-3.5" /> 80G TAX EXEMPT
-            </span>
-            <span className="flex items-center gap-1.5 opacity-95">
-              <ShieldCheck className="text-accent w-3.5 h-3.5" /> FCRA REGISTERED
+              <ShieldCheck className="text-accent w-3.5 h-3.5" /> 501(c)(3) TAX EXEMPT
             </span>
           </div>
           <div className="flex items-center gap-4 md:gap-6 border-l border-white/20 pl-4 md:pl-6">

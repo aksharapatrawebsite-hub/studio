@@ -8,28 +8,65 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Heart, ShieldCheck, CheckCircle2, ArrowLeft, Loader2, Sparkles } from 'lucide-react';
+import { Heart, ShieldCheck, CheckCircle2, ArrowLeft, Loader2, Sparkles, Globe, CreditCard, ExternalLink } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
+import { useFirestore } from '@/firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
 export default function DonatePage() {
   const { toast } = useToast();
+  const db = useFirestore();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [frequency, setFrequency] = useState('monthly');
+  const [step, setStep] = useState(1); // 1: Details, 2: Payment Redirect
+  const [paymentRegion, setPaymentRegion] = useState<'indian' | 'international' | null>(null);
   const [amount, setAmount] = useState('10');
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: ''
+  });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData({ ...formData, [e.target.id]: e.target.value });
+  };
+
+  const handleDetailsSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate payment gateway connection
-    setTimeout(() => {
-      setIsSubmitting(false);
+    if (!paymentRegion) {
       toast({
-        title: "Donation UI Connected",
-        description: "Integration with Stripe is ready for the next phase. This form is now functional.",
+        variant: "destructive",
+        title: "Selection Required",
+        description: "Please choose between Indian or International payments.",
       });
-    }, 2000);
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      if (db) {
+        // Capture data in Firestore before redirecting
+        await addDoc(collection(db, 'donationLeads'), {
+          ...formData,
+          amount,
+          currency: paymentRegion === 'indian' ? 'INR' : 'USD',
+          paymentRegion,
+          status: 'pending',
+          createdAt: serverTimestamp(),
+        });
+      }
+      setStep(2);
+    } catch (error) {
+      console.error("Error saving donation lead:", error);
+      toast({
+        variant: "destructive",
+        title: "System Error",
+        description: "Could not initiate donation. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const donationOptions = [
@@ -59,7 +96,7 @@ export default function DonatePage() {
               </div>
               <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold text-secondary leading-tight">
                 Invest in <br/>
-                <span className="text-primary italic font-normal">Education.</span>
+                <span className="text-primary italic font-normal">Children's Education.</span>
               </h1>
               <p className="text-base sm:text-lg text-slate-500 font-light leading-relaxed">
                 Your contribution directly funds school restoration, quality teaching, and digital learning for rural children. Every dollar is accounted for with radical transparency.
@@ -88,7 +125,7 @@ export default function DonatePage() {
               <CardContent className="p-6 md:p-8 space-y-6">
                 <ShieldCheck className="text-accent w-10 h-10" />
                 <p className="italic text-base md:text-lg font-headline opacity-90">
-                  "One child. One family. One generation at a time. This is the promise we build together."
+                  "Education is more than academics. It builds confidence, creates opportunities, and empowers children to shape their own future."
                 </p>
                 <div className="flex items-center gap-4">
                   <div className="h-px w-8 bg-accent"></div>
@@ -102,94 +139,152 @@ export default function DonatePage() {
           <div className="lg:col-span-7">
             <Card className="border-none shadow-2xl rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-white">
               <CardHeader className="bg-slate-50 p-6 md:p-12 border-b border-slate-100">
-                <CardTitle className="font-headline text-2xl md:text-4xl font-bold text-primary">Make a Gift</CardTitle>
+                <CardTitle className="font-headline text-2xl md:text-4xl font-bold text-primary">
+                  {step === 1 ? "Make a Gift" : "Proceed to Payment"}
+                </CardTitle>
                 <CardDescription className="text-slate-500 font-light text-sm md:text-base mt-2">
-                  Select your contribution amount and frequency.
+                  {step === 1 
+                    ? "Fill in your details to initiate your contribution." 
+                    : "Your information is securely recorded. Choose your gateway to complete the gift."}
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-6 md:p-12">
-                <form onSubmit={handleSubmit} className="space-y-8 md:space-y-10">
-                  {/* Frequency Toggle */}
-                  <div className="space-y-4">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Contribution Frequency</Label>
-                    <div className="grid grid-cols-2 gap-3 p-1.5 bg-slate-50 rounded-2xl border border-slate-100">
-                      <button 
-                        type="button"
-                        onClick={() => setFrequency('monthly')}
-                        className={`py-3 rounded-xl text-[10px] md:text-xs font-bold transition-all ${frequency === 'monthly' ? 'bg-white shadow-md text-primary' : 'text-slate-400'}`}
-                      >
-                        Monthly
-                      </button>
-                      <button 
-                        type="button"
-                        onClick={() => setFrequency('one-time')}
-                        className={`py-3 rounded-xl text-[10px] md:text-xs font-bold transition-all ${frequency === 'one-time' ? 'bg-white shadow-md text-primary' : 'text-slate-400'}`}
-                      >
-                        One-Time
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Amount Selection */}
-                  <div className="space-y-4">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Select Amount</Label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4">
-                      {donationOptions.map((opt) => (
+                {step === 1 ? (
+                  <form onSubmit={handleDetailsSubmit} className="space-y-8 md:space-y-10">
+                    {/* Payment Region Selection */}
+                    <div className="space-y-4">
+                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Select Payment Region</Label>
+                      <div className="grid grid-cols-2 gap-4">
                         <button
-                          key={opt.value}
                           type="button"
-                          onClick={() => setAmount(opt.value)}
-                          className={`p-4 rounded-xl md:rounded-2xl border-2 transition-all flex flex-col items-center gap-1 group ${amount === opt.value ? 'border-primary bg-primary/5 text-primary' : 'border-slate-100 text-slate-400 hover:border-primary/30'}`}
+                          onClick={() => setPaymentRegion('indian')}
+                          className={`p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-2 ${paymentRegion === 'indian' ? 'border-primary bg-primary/5 text-primary' : 'border-slate-100 text-slate-400 hover:border-primary/20'}`}
                         >
-                          <span className="text-base md:text-lg font-black">{opt.label}</span>
+                          <CreditCard size={24} />
+                          <span className="text-xs font-bold uppercase">Indian Payments</span>
                         </button>
-                      ))}
-                    </div>
-                    <div className="relative mt-4">
-                      <div className="absolute inset-y-0 left-4 flex items-center text-slate-400 font-bold">$</div>
-                      <Input 
-                        placeholder="Other amount" 
-                        type="number" 
-                        className="pl-8 h-12 md:h-14 rounded-xl md:rounded-2xl" 
-                        onChange={(e) => setAmount(e.target.value)}
-                      />
-                    </div>
-                    <p className="text-[9px] md:text-[10px] text-slate-400 font-medium italic mt-2">
-                      {donationOptions.find(o => o.value === amount)?.desc || "Every gift makes a difference."}
-                    </p>
-                  </div>
-
-                  {/* Personal Details */}
-                  <div className="space-y-6 pt-6 border-t border-slate-100">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Donor Information</Label>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div className="space-y-2">
-                        <Label htmlFor="name" className="text-[10px] font-bold">Full Name</Label>
-                        <Input id="name" placeholder="Rahul Kumar" className="h-12 rounded-xl" required />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="email" className="text-[10px] font-bold">Email Address</Label>
-                        <Input id="email" type="email" placeholder="rahul@example.com" className="h-12 rounded-xl" required />
+                        <button
+                          type="button"
+                          onClick={() => setPaymentRegion('international')}
+                          className={`p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-2 ${paymentRegion === 'international' ? 'border-primary bg-primary/5 text-primary' : 'border-slate-100 text-slate-400 hover:border-primary/20'}`}
+                        >
+                          <Globe size={24} />
+                          <span className="text-xs font-bold uppercase">International</span>
+                        </button>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Submit Button */}
-                  <Button type="submit" disabled={isSubmitting} className="w-full h-16 rounded-2xl text-lg shadow-xl hover:translate-y-[-2px] transition-all bg-accent hover:bg-accent/90">
-                    {isSubmitting ? (
-                      <Loader2 className="animate-spin mr-3" />
-                    ) : (
-                      <Sparkles className="mr-3 text-white" />
-                    )}
-                    {isSubmitting ? "Connecting Gateway..." : `Donate ${amount ? '$' + amount : ''} Now`}
-                  </Button>
+                    {/* Amount Selection */}
+                    <div className="space-y-4">
+                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Select Amount</Label>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4">
+                        {donationOptions.map((opt) => (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            onClick={() => setAmount(opt.value)}
+                            className={`p-4 rounded-xl md:rounded-2xl border-2 transition-all flex flex-col items-center gap-1 group ${amount === opt.value ? 'border-primary bg-primary/5 text-primary' : 'border-slate-100 text-slate-400 hover:border-primary/30'}`}
+                          >
+                            <span className="text-base md:text-lg font-black">${opt.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                      <div className="relative mt-4">
+                        <div className="absolute inset-y-0 left-4 flex items-center text-slate-400 font-bold">$</div>
+                        <Input 
+                          placeholder="Other amount" 
+                          type="number" 
+                          className="pl-8 h-12 md:h-14 rounded-xl md:rounded-2xl" 
+                          onChange={(e) => setAmount(e.target.value)}
+                        />
+                      </div>
+                    </div>
 
-                  <div className="text-center">
-                    <p className="text-[8px] md:text-[9px] font-black uppercase tracking-[0.3em] text-slate-300">
-                      SECURE 256-BIT SSL ENCRYPTED PAYMENT
-                    </p>
+                    {/* Personal Details */}
+                    <div className="space-y-6 pt-6 border-t border-slate-100">
+                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Donor Information</Label>
+                      <div className="space-y-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="name" className="text-[10px] font-bold">Full Name</Label>
+                          <Input id="name" value={formData.name} onChange={handleInputChange} placeholder="Rahul Kumar" className="h-12 rounded-xl" required />
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-2">
+                            <Label htmlFor="email" className="text-[10px] font-bold">Email Address</Label>
+                            <Input id="email" value={formData.email} onChange={handleInputChange} type="email" placeholder="rahul@example.com" className="h-12 rounded-xl" required />
+                          </div>
+                          <div className="space-y-2">
+                            <Label htmlFor="phone" className="text-[10px] font-bold">Phone Number</Label>
+                            <Input id="phone" value={formData.phone} onChange={handleInputChange} placeholder="+91 98765 43210" className="h-12 rounded-xl" required />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <Button type="submit" disabled={isSubmitting} className="w-full h-16 rounded-2xl text-lg shadow-xl hover:translate-y-[-2px] transition-all bg-accent hover:bg-accent/90">
+                      {isSubmitting ? (
+                        <Loader2 className="animate-spin mr-3" />
+                      ) : (
+                        <Sparkles className="mr-3 text-white" />
+                      )}
+                      {isSubmitting ? "Initiating..." : `Next: Finalize Payment`}
+                    </Button>
+                  </form>
+                ) : (
+                  <div className="space-y-10 py-4 animate-in fade-in zoom-in duration-500">
+                    <div className="p-8 bg-slate-50 rounded-[2rem] border border-slate-100 space-y-6">
+                      <div className="flex items-center gap-4 text-primary">
+                        <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
+                          {paymentRegion === 'indian' ? <CreditCard /> : <Globe />}
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-lg">Region: {paymentRegion === 'indian' ? 'Domestic (India)' : 'International'}</h4>
+                          <p className="text-sm text-slate-400 uppercase font-black tracking-widest">Amount: ${amount}</p>
+                        </div>
+                      </div>
+                      
+                      <p className="text-sm text-slate-500 leading-relaxed italic">
+                        "Your intent is recorded. Proceeding will take you to our secure payment gateway partner."
+                      </p>
+                    </div>
+
+                    <div className="space-y-4">
+                      {paymentRegion === 'indian' ? (
+                        <div className="grid gap-4">
+                          <Button asChild className="w-full h-16 rounded-2xl bg-[#0070e0] hover:bg-[#0070e0]/90 text-white font-bold text-lg">
+                            <a href="#" className="flex items-center justify-center gap-3">
+                              Pay via Razorpay <ExternalLink size={18} />
+                            </a>
+                          </Button>
+                          <Button asChild variant="outline" className="w-full h-16 rounded-2xl border-slate-200 text-slate-500 font-bold">
+                            <a href="#" className="flex items-center justify-center gap-3">
+                              Pay via Cashfree <ExternalLink size={18} />
+                            </a>
+                          </Button>
+                        </div>
+                      ) : (
+                        <Button asChild className="w-full h-16 rounded-2xl bg-primary text-white font-bold text-lg shadow-xl">
+                          <a href="#" className="flex items-center justify-center gap-3">
+                            Open Payment Link <ExternalLink size={18} />
+                          </a>
+                        </Button>
+                      )}
+                      
+                      <button 
+                        onClick={() => setStep(1)}
+                        className="w-full text-center text-xs font-bold text-slate-400 uppercase tracking-widest hover:text-primary transition-colors mt-4"
+                      >
+                        Edit Information
+                      </button>
+                    </div>
+
+                    <div className="text-center pt-4">
+                      <p className="text-[8px] md:text-[9px] font-black uppercase tracking-[0.3em] text-slate-300">
+                        SECURE 256-BIT SSL ENCRYPTED CONNECTION
+                      </p>
+                    </div>
                   </div>
-                </form>
+                )}
               </CardContent>
             </Card>
           </div>

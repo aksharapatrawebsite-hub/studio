@@ -15,6 +15,22 @@
         "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of when the lead was captured." }
       },
       "required": ["name", "phone", "createdAt"]
+    },
+    "DonationLead": {
+      "title": "Donation Lead",
+      "description": "Record of intent to donate, captured before payment redirection.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "amount": { "type": "string" },
+        "currency": { "type": "string", "enum": ["INR", "USD"] },
+        "paymentRegion": { "type": "string", "enum": ["indian", "international"] },
+        "status": { "type": "string", "enum": ["pending", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "amount", "paymentRegion", "createdAt"]
     }
   },
   "auth": {
@@ -24,6 +40,10 @@
     "/memberLeads/{leadId}": {
       "schema": "MemberLead",
       "description": "Collection of prospective members extracted from natural language queries."
+    },
+    "/donationLeads/{donationId}": {
+      "schema": "DonationLead",
+      "description": "Records of users who initiated a donation process."
     }
   }
 }
